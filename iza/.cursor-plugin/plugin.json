@@ -1,0 +1,22 @@
+{
+  "name": "iza",
+  "version": "0.3.0",
+  "description": "Iza: agente de design. Crítica de gosto, sistemas de design, tipografia, movimento, acessibilidade e UX de IA. / Design agent: taste critique, design systems, type, motion, accessibility, AI UX.",
+  "author": {
+    "name": "Fernanda Faria",
+    "url": "https://github.com/fernandafaria"
+  },
+  "repository": "https://github.com/fernandafaria/agentes",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "design",
+    "critique",
+    "design-systems",
+    "typography",
+    "motion",
+    "accessibility",
+    "ai-ux"
+  ],
+  "homepage": "https://github.com/fernandafaria/agentes"
+}

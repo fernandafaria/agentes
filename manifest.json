@@ -1,0 +1,46 @@
+{
+  "version": "0.3.0",
+  "status": "public; v0.3.0 under review (local commit, not pushed)",
+  "public_repo": "fernandafaria/agentes",
+  "repo_url": "https://github.com/fernandafaria/agentes",
+  "license": "MIT",
+  "author": "Fernanda Faria",
+  "agents": {
+    "aspasia": {
+      "role": "product",
+      "skills": 24,
+      "lenses": 16,
+      "subagents": [
+        "aspasia",
+        "juiz",
+        "critico-de-lente"
+      ]
+    },
+    "iza": {
+      "role": "design",
+      "skills": 51,
+      "skills_own": 47,
+      "skills_third_party_mit": 4,
+      "lenses": 27,
+      "subagents": [
+        "iza",
+        "critico-de-lente"
+      ]
+    }
+  },
+  "by_reference": {
+    "lennys_podcast": "fontes/lennys-podcast/README.md (not MIT, raw files not re-hosted)"
+  },
+  "excluded_categories": [
+    "internal code (runtime, rag, evals runners, knowledge base, memory)",
+    "lineage/souls/sources reference files naming real people",
+    "internal integration notes (wiring)",
+    "original souls (replaced by original archetype lenses)",
+    "RESEARCH-STACK.md (internal stack map)",
+    "2 skills tied to the internal synthetic-interview pipeline"
+  ],
+  "docs": [
+    "docs/sistemas-multiagentes.md",
+    "REVISAO-QUALIDADE.md"
+  ]
+}

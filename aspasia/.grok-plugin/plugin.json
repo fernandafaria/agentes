@@ -1,0 +1,20 @@
+{
+  "name": "aspasia",
+  "version": "0.3.0",
+  "description": "Aspasia: agente de produto. Se uma ideia merece existir, PMF, posicionamento, discovery e trade-offs. / Product agent: should-this-exist, PMF, positioning, discovery, trade-offs.",
+  "author": {
+    "name": "Fernanda Faria",
+    "url": "https://github.com/fernandafaria"
+  },
+  "repository": "https://github.com/fernandafaria/agentes",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "product",
+    "strategy",
+    "positioning",
+    "pmf",
+    "discovery"
+  ],
+  "homepage": "https://github.com/fernandafaria/agentes"
+}

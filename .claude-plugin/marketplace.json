@@ -1,0 +1,24 @@
+{
+  "name": "fernandafaria-agentes",
+  "owner": {
+    "name": "Fernanda Faria",
+    "url": "https://github.com/fernandafaria"
+  },
+  "plugins": [
+    {
+      "name": "aspasia",
+      "source": "./aspasia",
+      "description": "Aspasia: agente de produto. Se uma ideia merece existir, PMF, posicionamento, discovery e trade-offs. / Product agent: should-this-exist, PMF, positioning, discovery, trade-offs."
+    },
+    {
+      "name": "iza",
+      "source": "./iza",
+      "description": "Iza: agente de design. Crítica de gosto, sistemas de design, tipografia, movimento, acessibilidade e UX de IA. / Design agent: taste critique, design systems, type, motion, accessibility, AI UX."
+    }
+  ],
+  "metadata": {
+    "description": "Aspasia (produto) e Iza (design) / product and design agents",
+    "homepage": "https://github.com/fernandafaria/agentes",
+    "license": "MIT"
+  }
+}

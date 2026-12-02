@@ -1,0 +1,8 @@
+# transcricoes brutas do Lenny's Podcast (baixadas localmente, nunca enviadas)
+fontes/lennys-podcast/dados/
+# ferramentas de build e trabalho
+agentes-publicos-work/
+build_pilot.py
+*.py
+__pycache__/
+.DS_Store
