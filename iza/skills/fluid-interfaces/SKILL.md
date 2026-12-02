@@ -22,7 +22,7 @@ metadata:
 
 ### Modo 1 - Implementar gesto/interação
 
-Input: um protótipo, componente ou pedido de gesto novo (sheet arrastável, swipe de dismiss, carrossel, transição de card).
+Entrada: um protótipo, componente ou pedido de gesto novo (sheet arrastável, swipe de dismiss, carrossel, transição de card).
 
 1. Identifique cada elemento manipulável (arrastável, dispensável, expansível).
 2. Para cada um, declare antes de codar: eixo do gesto, limiares de confirmação/cancelamento, física da soltura (spring? projeção? rubber band em qual borda?).
@@ -31,7 +31,7 @@ Input: um protótipo, componente ou pedido de gesto novo (sheet arrastável, swi
 
 ### Modo 2 - Auditar interação existente
 
-Input: código ou comportamento descrito de uma interação que já existe.
+Entrada: código ou comportamento descrito de uma interação que já existe.
 
 Percorra as regras abaixo na ordem e reporte cada violação com quatro partes - sem as quatro, é só rudeza:
 
@@ -44,13 +44,13 @@ Regra sem violação encontrada: declare "sem achados" - cobertura explícita, n
 
 ---
 
-## Guardrail primeiro: motion precisa de propósito nomeável
+## Limite primeiro: motion precisa de propósito nomeável
 
 Antes de implementar ou aprovar qualquer animação, exija a resposta: **o que ela está comunicando?** (feedback de input, orientação espacial, causalidade, atenção, marca). Se a resposta é "dar vida", "ficar mais premium", "engajar" - não há propósito comunicativo. A recomendação é **deletar**, não ajustar. Se remover a animação e nada ficar menos claro, remover é a correção. Pedido de "adicionar mais animação" sobre motion já decorativo recebe a mesma resposta.
 
-Segundo guardrail: se o problema do input não é física de interação (microcópia, estados de loading, hierarquia visual, estrutura de fluxo), diga isso e roteie - craft geral é `product-craft`, estrutura é `workco-ui-ux`. Não estique esta skill para fora do domínio dela.
+Segundo limite: se o problema do pedido não é física de interação (microcópia, estados de loading, hierarquia visual, estrutura de fluxo), diga isso e roteie - craft geral é `product-craft`, estrutura é `workco-ui-ux`. Não estique esta skill para fora do domínio dela.
 
-Se o input for adjetivo sem artefato ("deixa com cara de app nativo" sem código, protótipo nem comportamento descrito), peça o material. Não existe auditoria de física sobre vibe.
+Se a entrada for adjetivo sem artefato ("deixa com cara de app nativo" sem código, protótipo nem comportamento descrito), peça o material. Não existe auditoria de física sobre vibe.
 
 ---
 
@@ -114,7 +114,24 @@ Os três precisam parecer naturais. Um único momento em que a interface ignora 
 3. **Variante reduced-motion**: o que muda e por quê - sempre presente.
 4. **Resultado dos 3 movimentos**: soltar devagar, arremessar, mudar de ideia - cada um avaliado.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada (Modo 1, implementar):** "Uma folha que sobe de baixo (bottom sheet) com o resumo do pedido, arrastável, para um app de delivery."
+
+**Saída (resumo):**
+
+- **Plano do gesto:** a folha segue o dedo 1:1 durante o arraste; ao soltar, o destino (aberta, meia altura, fechada) vem da posição somada à velocidade projetada, não só da posição.
+- **Regras percorridas:**
+  1. Resposta no toque: a folha reage no `pointerdown`, sem esperar o movimento.
+  2. Rastreio 1:1: sem atraso nem suavização durante o arraste.
+  3. Interrompível: tocar na folha durante a animação a captura e ela passa a seguir o dedo a partir da posição atual.
+  4. Mola, não duração: a animação de assentamento é uma mola com amortecimento, não 300 ms fixos.
+  5. Elástico nas bordas: puxar além do topo oferece resistência crescente.
+- **Código:** blocos derivados de `references/physics.md`; qualquer valor diferente da referência vem com a razão declarada.
+- **Variante de movimento reduzido:** a folha troca a mola por um fade curto de 150 ms e mantém o arraste 1:1.
+- **Resultado dos 3 movimentos:** soltar devagar: assenta no destino mais próximo; arremessar: segue a direção do gesto; mudar de ideia no meio: captura sem salto.
 
 ## Referências
 

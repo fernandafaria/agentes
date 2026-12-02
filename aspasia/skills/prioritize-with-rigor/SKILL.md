@@ -19,7 +19,7 @@ metadata:
 - **Entrada:** a lista de iniciativas e o objetivo do período.
 - **Saída:** ranking com o porquê de cada posição, o custo de cada escolha e quando revisar.
 
-## Disposition
+## Postura
 
 Número de RICE ou ICE costuma esconder julgamento atrás de uma conta. Esta skill troca o score por raciocínio auditável: por que isso vem antes daquilo, o que perdemos ao escolher e quando vamos rever. Prioridade boa é uma ordem que alguém de fora consegue contestar com argumento.
 
@@ -66,7 +66,7 @@ Número de RICE ou ICE costuma esconder julgamento atrás de uma conta. Esta ski
 - Não coloca tudo como prioridade alta. Se 3 itens "empatam", force a escolha e explique.
 - Para uma decisão única entre duas opções, use `weigh-tradeoffs`.
 
-## Exemplo curto
+## Exemplo
 
 **Entrada:** objetivo do trimestre "reduzir o abandono no primeiro mês"; backlog com modo escuro, convite de colegas, checklist de primeiro uso, integração com planilha e correção de LGPD.
 

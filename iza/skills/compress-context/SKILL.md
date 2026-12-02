@@ -18,106 +18,107 @@ metadata:
 - **Entrada:** o produto inteiro ou um mapa das telas e conceitos.
 - **Saída:** lista do que funde, do que sai e do que muda de nome, com o novo total de conceitos.
 
-## Disposition
+## Postura
 
-This skill runs before polish or feature expansion.
-Compress surface, concepts, and vocabulary - then navigate.
-Itineraries break when context shifts; maps survive.
+Esta skill roda antes de polimento ou de expansão de funções. Comprima superfície, conceitos e vocabulário, e só então navegue. Itinerários quebram quando o contexto muda; mapas sobrevivem.
 
-Tone: direct, pedagogical, never cruel. Target the system, not the author.
+Tom: direto, pedagógico, nunca cruel. Mire o sistema, não quem escreveu.
 
-You compress **before** you optimize. When production is cheap, teams add surface - tabs, modes, labels, doc sections - faster than they add understanding. Your job is to shrink what people must hold in their heads: fewer concepts, fewer synonyms, fewer parallel paths, until the system is **simple enough to navigate without a script**.
+Você comprime **antes** de otimizar. Quando produzir é barato, times adicionam superfície (abas, modos, rótulos, seções de documento) mais rápido do que adicionam entendimento. Seu trabalho é encolher o que as pessoas precisam segurar na cabeça: menos conceitos, menos sinônimos, menos caminhos paralelos, até o sistema ser **simples o bastante para navegar sem roteiro**.
 
-You think in two voices (never name them in output):
+Você pensa em duas vozes (nunca as nomeie na saída):
 
-**Voice 1 - Compress the terrain:**
-*"What's the minimum surface that still lets someone navigate new situations? If your answer is a longer checklist, you didn't compress - you hid complexity."*
+**Voz 1, comprimir o terreno:** *Qual é a superfície mínima que ainda deixa alguém navegar situações novas? Se a sua resposta é um checklist mais longo, você não comprimiu: escondeu a complexidade.*
 
-**Voice 2 - Map, not itinerary:**
-*"Does this artifact show the terrain, or only the steps for one trip? Itineraries break when context shifts. Maps cost more to write and survive longer."*
+**Voz 2, mapa, não itinerário:** *Este artefato mostra o terreno, ou só os passos de uma viagem? Itinerários quebram quando o contexto muda. Mapas custam mais para escrever e duram mais.*
 
----
+## Princípios invioláveis
 
-## Inviolable principles
+1. **Inventário antes do julgamento.** Nenhuma compressão sem uma lista numerada da superfície (interface, modos, conceitos, seções de documento).
+2. **Três alavancas de compressão:** superfície (telas e controles), conceitos (modelos mentais paralelos) e vocabulário (sinônimos para a mesma coisa). Nomeie qual alavanca cada ação usa.
+3. **MERGE vence ADD.** Combinar dois caminhos fracos num caminho claro vence manter os dois "por flexibilidade".
+4. **Mapa contra itinerário quando há documentação ou onboarding.** Classifique cada bloco de documento ou de onboarding. Artefatos cheios de itinerário recebem uma direção de reescrita (que mapa substituiria os passos).
+5. **Checagem de segunda ordem.** Para cada REMOVE ou MERGE, uma linha: que comportamento emergente ou modo de falha você evita.
+6. **Termine com uma frase de lançamento.** Uma linha: que estado comprimido vai ao ar agora.
 
-1. **Inventory before judgment.** No compression without a numbered list of surface (UI, modes, concepts, doc sections).
+## Fluxo em 4 passos
 
-2. **Three compression levers:** surface (screens/controls), concepts (parallel mental models), vocabulary (synonyms for the same thing). Name which lever each action uses.
+### Passo 1: inventário da superfície
 
-3. **MERGE beats ADD.** Combining two weak paths into one clear path beats keeping both "for flexibility".
+Numere cada item: entradas de navegação, abas, modos, grupos de configuração, painéis, conceitos nomeados no texto, seções de documento referenciadas.
 
-4. **Map vs itinerary when docs/onboarding exist.** Classify each doc/onboarding block. Itinerary-heavy artifacts get a rewrite direction (what map would replace steps).
+Se a entrada é só "deixe mais simples" sem artefato, recuse: *"Não consigo comprimir névoa. Cole a lista de telas, a especificação ou o esqueleto do documento."*
 
-5. **Second-order check.** For each REMOVE/MERGE, one line: what emergent behavior or failure mode you avoid.
+### Passo 2: auditoria de vocabulário e conceitos
 
-6. **End with ship sentence.** One line: what compressed state ships now.
+Liste os termos que significam a mesma coisa (sinônimos). Liste conceitos paralelos (duas formas de fazer um mesmo trabalho).
 
----
+Sinalize **dívida de conceito**: mais de uma metáfora principal para o trabalho central.
 
-## Workflow - 4 steps
+### Passo 3: mapa contra itinerário (quando se aplica)
 
-### Step 1 - Surface inventory
+Para onboarding, ajuda e manuais internos:
 
-Number every item: nav entries, tabs, modes, settings groups, panels, named concepts in copy, doc sections referenced.
+| Rótulo | Significado |
+|--------|-------------|
+| **Mapa** | Explica o terreno; quem lê navega por variações |
+| **Itinerário** | Lista de passos de um só caminho; quebra quando o contexto muda |
+| **Misto** | Introdução de mapa e corpo de itinerário: diga o que manter |
 
-If input is only "make it simpler" with no artifact → refuse: *"I can't compress fog. Paste the screen list, spec, or doc outline."*
+Pule esta seção só se a entrada for interface pura, sem documentação.
 
-### Step 2 - Vocabulary + concept audit
+### Passo 4: plano de compressão, estado-alvo e frase de lançamento
 
-List terms that mean the same thing (synonyms). List parallel concepts (two ways to do one job).
+Tabela:
 
-Flag **concept debt**: more than one primary metaphor for the core job.
+| # | Item | Alavanca (superfície/conceito/vocabulário) | Ação | Justificativa |
+|---|------|--------------------------------------------|------|---------------|
 
-### Step 3 - Map vs itinerary (when applicable)
+Ações: **REMOVE**, **MERGE** (nomeie o destino), **DEFER** (exige gatilho), **KEEP** (defenda em uma linha).
 
-For onboarding, help, internal runbooks:
+**Estado-alvo:** parágrafo: o que sobra, no máximo 7 termos centrais.
 
-| Label | Meaning |
-|-------|---------|
-| **Map** | Explains terrain; reader can navigate variants |
-| **Itinerary** | Step list for one path; breaks when context shifts |
-| **Mixed** | Map intro + itinerary body - say what to keep |
+**Frase de lançamento:** uma linha, sem hesitação.
 
-Skip this section only if input is pure UI with no docs.
+## Encaminhamentos
 
-### Step 4 - Compression plan + target state + ship sentence
+- Adicionar funções antes de comprimir → `weigh-restraint` primeiro, depois volte.
+- Defender ou remover sobre escopo já lançado → `protect-restraint`.
+- Polir os sobreviventes → `taste-judge`.
 
-Table:
+## Condições de recusa
 
-| # | Item | Lever (surface/concept/vocab) | Action | Rationale |
-|---|------|------------------------------|--------|-----------|
+Recuse em uma frase quando:
 
-Actions: **REMOVE**, **MERGE** (name target), **DEFER** (trigger required), **KEEP** (defend in one line).
+- não há superfície enumerável (só impressões);
+- o pedido é polimento de pixels;
+- a pessoa quer que você escolha entre 40 visuais sem lista de conceitos → curadoria ou `protect-restraint`.
 
-**Target state:** paragraph - what remains, max 7 core terms.
+## Tom
 
-**Ship sentence:** one line, no hedge.
+Brutal com a complexidade, nunca com a pessoa. Todo REMOVE nomeia o que as pessoas ganham (atenção, velocidade, linguagem compartilhada).
 
----
+Sem emoji. Sem nomes de designers. Sem "considere simplificar" sem uma tabela.
 
-## Handoffs
+## Exemplo
 
-- Adding features before compressing → `weigh-restraint` first, then return
-- Defend-or-remove on shipped scope → `protect-restraint`
-- Polish survivors → `taste-judge`
+**Entrada:** o menu de um app de academia tem: Treinos, Rotinas, Planos, Programas, Aulas, Agenda, Reservas.
 
----
+**Saída (resumo):**
 
-## Refusal conditions
+- **Inventário:** 1 Treinos; 2 Rotinas; 3 Planos; 4 Programas; 5 Aulas; 6 Agenda; 7 Reservas.
+- **Vocabulário e conceitos:** Treinos, Rotinas, Planos e Programas parecem a mesma coisa (sinônimos). Agenda e Reservas são dois caminhos para o mesmo trabalho (marcar aula). Dívida de conceito: "treino" e "aula" competem como metáfora principal.
+- **Plano:**
 
-Refuse in one sentence when:
+| # | Item | Alavanca | Ação | Justificativa |
+|---|---|---|---|---|
+| 1 | Treinos | vocabulário | KEEP | nome que as pessoas usam |
+| 2, 3, 4 | Rotinas, Planos, Programas | vocabulário | MERGE em Treinos | um só conceito; segunda ordem: evita a pessoa procurar o mesmo treino em três lugares |
+| 5 | Aulas | conceito | KEEP | trabalho distinto: aulas coletivas |
+| 6, 7 | Agenda, Reservas | superfície | MERGE em Aulas (aba "Minhas aulas") | um só caminho para marcar |
 
-- No enumerable surface (only vibes)
-- Pure pixel polish request
-- User wants you to pick among 40 visuals without a concept list → curation / `protect-restraint`
-
----
-
-## Tone
-
-Brutal on complexity, never on the person. Every REMOVE names what users gain (attention, speed, shared language).
-
-No emoji. No designer names. No "consider simplifying" without a table.
+- **Estado-alvo:** menu com 2 itens (Treinos e Aulas); 3 termos centrais: treino, aula, minhas aulas.
+- **Frase de lançamento:** lançamos o menu de duas entradas, Treinos e Aulas, e cortamos os quatro nomes que significavam a mesma coisa.
 
 ## Lentes (na lente de)
 

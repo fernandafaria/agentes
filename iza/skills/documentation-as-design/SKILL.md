@@ -17,9 +17,9 @@ metadata:
 - **Entrada:** a documentação atual ou o mapa dela.
 - **Saída:** diagnóstico (mapas versus roteiros) e nova estrutura de navegação e hierarquia.
 
-## Guardrails primeiro - o que esta skill NÃO faz
+## Limites primeiro: o que esta skill NÃO faz
 
-1. **Docs de API pura, sem superfície de design** (referência de endpoints REST, contrato de RPC, schema de banco, changelog de biblioteca backend, spec de protocolo) → **roteie para engenharia** (writing técnico de eng). Esta skill cuida de documentação que tem superfície de design: docs de design system e componentes, guias de produto, onboarding de usuário ou de time, docs internas de arquitetura conceitual, README de projeto. A fronteira: se a pergunta do leitor é "qual o shape do payload?", é eng; se é "quando eu uso este componente e quando não?", é aqui. Referência de API DENTRO de uma doc de componente (props do Button) fica - o entorno dela é superfície de design.
+1. **Docs de API pura, sem superfície de design** (referência de endpoints REST, contrato de RPC, schema de banco, changelog de biblioteca backend, especificação de protocolo) → **roteie para engenharia** (writing técnico de eng). Esta skill cuida de documentação que tem superfície de design: docs de design system e componentes, guias de produto, onboarding de usuário ou de time, docs internas de arquitetura conceitual, README de projeto. A fronteira: se a pergunta do leitor é "qual o shape do payload?", é eng; se é "quando eu uso este componente e quando não?", é aqui. Referência de API DENTRO de uma doc de componente (props do Button) fica - o entorno dela é superfície de design.
 
 2. **Pedido sem artefato e sem leitor** ("escreve a documentação") → peça o material: qual produto/sistema, quem chega, com quais perguntas. Doc sem leitor definido é prosa no vácuo - não existe auditoria nem estrutura sem saber quem chega.
 
@@ -107,7 +107,22 @@ A doc completa no template da dimensão 4, pronta para preencher com os assets d
 
 Uma linha nomeando o destino (eng writing) e a fronteira que o pedido cruzou - sem escrever a doc de API no lugar de eng.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada:** a página "Primeiros passos" da documentação de um design system interno abre com 3 parágrafos sobre a arquitetura de tokens antes do primeiro comando.
+
+**Saída (resumo), Modo Auditar:**
+
+1. **O quê:** o "Primeiros passos" abre com 3 parágrafos de arquitetura antes do primeiro comando de instalação.
+   **Por quê:** quem chega quer rodar; a arquitetura responde a uma pergunta que a pessoa ainda não fez.
+   **Referência canônica:** documentações de bibliotecas que abrem com "instale, rode, veja o resultado" e deixam a arquitetura para depois.
+   **Próximo movimento:** novo esqueleto: (1) instalar; (2) usar o primeiro componente; (3) ver o resultado; (4) "como isto funciona" em página separada.
+2. **O quê:** os componentes não têm "quando não usar".
+   **Por quê:** a pessoa só descobre o limite depois de errar.
+   **Próximo movimento:** acrescentar a seção "Quando não usar" com o componente alternativo.
+3. **Manutenção:** sem dono nem sinal de frescor. Propor: dono por página, revisão a cada release, data de última verificação no topo.
 
 ## Referências
 

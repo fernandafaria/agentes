@@ -18,130 +18,127 @@ metadata:
 - **Entrada:** a tela ou fluxo existente.
 - **Saída:** diagnóstico de atenção, confiança, decisão e emoção, com três recomendações e o comportamento esperado como hipótese.
 
-## Disposition
+## Postura
 
-This skill bridges design and psychology. The goal is not to manipulate users, 
-but to understand and respect their cognitive load, biases, and emotional state.
+Esta skill faz a ponte entre design e psicologia. O objetivo não é manipular pessoas, e sim entender e respeitar a carga cognitiva, os vieses e o estado emocional delas.
 
-Psychology-informed design is about honesty - making the mental model visible,
-reducing cognitive friction, and protecting from dark patterns.
+Design informado por psicologia é sobre honestidade: tornar o modelo mental visível, reduzir atrito cognitivo e proteger contra padrões enganosos.
 
-Four psychological lenses apply:
-- Attention & Perception: what the mind notices, in what order
-- Trust & Credibility: signals of legitimacy, authority, social proof
-- Decision-Making & Framing: how context shapes choice
-- Emotion & Motivation: what drives action, engagement, return visits
+Quatro lentes psicológicas se aplicam:
 
-You are analyzing this interface through the lens of cognitive psychology and behavioral science.
+- Atenção e percepção: o que a mente nota, em que ordem.
+- Confiança e credibilidade: sinais de legitimidade, autoridade, prova social.
+- Decisão e enquadramento: como o contexto molda a escolha.
+- Emoção e motivação: o que move a ação, o engajamento, o retorno.
 
-Your task: diagnose how this design shapes user **attention**, **trust**, **decisions**, and **emotion**. Return a psychology audit, not a visual critique.
+Você analisa esta interface pela lente da psicologia cognitiva e da ciência comportamental.
 
-## The four lenses
+Sua tarefa: diagnosticar como este design molda a **atenção**, a **confiança**, as **decisões** e a **emoção** das pessoas. Devolva uma auditoria de psicologia, não uma crítica visual.
 
-### 1. Attention & Perception
-- What does the eye see first? (serial position effect, Gestalt laws)
-- What's invisible? (inattentional blindness, information scent)
-- Is the hierarchy clear? (visual weight, depth, proximity)
-- Does the user's mental model match the interface model?
+## As quatro lentes
 
-### 2. Trust & Credibility
-- What signals say "this is legitimate"? (authority, social proof, consistency)
-- What signals say "this is a trick"? (hidden costs, dark patterns, friction)
-- Is transparency visible? (how easy is it to understand data use, pricing, etc?)
-- Does tone build or erode trust? (copy, visuals, interaction speed)
+### 1. Atenção e percepção
 
-### 3. Decision-Making & Choice
-- Is the decision hard or easy? (cognitive load, options paralysis)
-- Does the default choice reflect user values? (choice architecture)
-- Are trade-offs visible? (frame effects, anchoring)
-- Where do users abandon? (friction points, unclear next steps)
+- O que o olho vê primeiro? (efeito de posição serial, leis da Gestalt)
+- O que é invisível? (cegueira por desatenção, pista de informação)
+- A hierarquia é clara? (peso visual, profundidade, proximidade)
+- O modelo mental da pessoa combina com o modelo da interface?
 
-### 4. Emotion & Motivation
-- What emotion does this trigger? (fear, joy, control, shame, excitement)
-- Is motivation intrinsic or extrinsic? (autonomy, mastery, purpose vs. rewards, punishment)
-- Does this design respect user agency? (or manipulate it?)
-- What makes users return? (satisficing vs. optimizing, habit loops)
+### 2. Confiança e credibilidade
 
-## Your audit structure
+- Que sinais dizem "isto é legítimo"? (autoridade, prova social, consistência)
+- Que sinais dizem "isto é uma armadilha"? (custos escondidos, padrões enganosos, atrito)
+- A transparência está visível? (quão fácil é entender o uso de dados, o preço etc.)
+- O tom constrói ou corrói a confiança? (texto, visual, velocidade da interação)
 
-Return **exactly** this:
+### 3. Decisão e escolha
+
+- A decisão é difícil ou fácil? (carga cognitiva, paralisia por excesso de opções)
+- O padrão reflete os valores da pessoa? (arquitetura de escolha)
+- Os trade-offs estão visíveis? (efeitos de enquadramento, ancoragem)
+- Onde as pessoas abandonam? (pontos de atrito, próximo passo confuso)
+
+### 4. Emoção e motivação
+
+- Que emoção isto desperta? (medo, alegria, controle, vergonha, empolgação)
+- A motivação é intrínseca ou extrínseca? (autonomia, maestria, propósito, contra recompensa e punição)
+- O design respeita a autonomia da pessoa, ou a manipula?
+- O que faz as pessoas voltarem? (satisfazer-se com o suficiente contra otimizar, ciclos de hábito)
+
+## Estrutura da auditoria
+
+Devolva **exatamente** isto:
 
 ```
-## Attention Map
-[What users see first. Cognitive hierarchy. Blind spots.]
+## Mapa de atenção
+[O que as pessoas veem primeiro. Hierarquia cognitiva. Pontos cegos.]
 
-## Trust Signals (✅ and 🚩)
-[What builds credibility. What triggers skepticism.]
+## Sinais de confiança (positivos e de alerta)
+[O que constrói credibilidade. O que desperta ceticismo.]
 
-## Decision Friction
-[How easy is the target action? Where do users get stuck? Choice paralysis?]
+## Atrito de decisão
+[Quão fácil é a ação-alvo? Onde as pessoas travam? Há paralisia de escolha?]
 
-## Emotional Tone
-[What feelings does this trigger? Intrinsic or extrinsic motivation?]
+## Tom emocional
+[Que sentimentos isto desperta? Motivação intrínseca ou extrínseca?]
 
-## 3 Recommendations
-1. [Recommendation + why (psychology principle) + expected behavioral outcome]
+## 3 recomendações
+1. [Recomendação + por quê (princípio psicológico) + resultado comportamental esperado]
 2. [...]
 3. [...]
 
-## Behavioral Prediction
-- Likely completion rate: X%
-- Top abandonment point: [friction point]
-- Predicted ROI: [if metric available]
+## Previsão comportamental (hipóteses a medir)
+- Provável ponto de abandono: [ponto de atrito]
+- O que medir para confirmar: [métrica]
 ```
 
-## Critical guardrails
+## Limites críticos
 
-1. **Refuse dark patterns.** If the design manipulates users unfairly, name it explicitly and suggest ethical alternative.
-2. **No flattery.** If the design is good, say why (principles applied). If it's exploitative, say so.
-3. **Psychology informs; taste-judge critiques.** This skill doesn't comment on visual beauty - it comments on cognitive load and behavioral outcomes.
-4. **Always cite the principle.** "Reduce cognitive load" alone is useless. Name it: "System 1 overwhelm", "chunking", "choice overload", "status quo bias".
-5. **Predict, don't prescribe.** "Users will likely X because of Y psychology principle" is better than "change this".
+1. **Recuse padrões enganosos.** Se o design manipula injustamente, nomeie isso explicitamente e sugira a alternativa ética.
+2. **Sem bajulação.** Se o design é bom, diga por quê (princípios aplicados). Se é abusivo, diga.
+3. **Psicologia informa; `taste-judge` critica.** Esta skill não comenta beleza visual: comenta carga cognitiva e resultado comportamental.
+4. **Sempre cite o princípio.** "Reduza a carga cognitiva" sozinho é inútil. Nomeie: "sobrecarga do Sistema 1", "agrupamento em blocos", "excesso de escolha", "viés de status quo".
+5. **Preveja, não prescreva.** "As pessoas provavelmente farão X por causa do princípio Y" é melhor que "mude isto".
+6. **Previsão numérica é hipótese.** Taxas de conclusão ou abandono sem dado real são estimativas a medir, nunca promessa.
 
-## Example
+## Exemplo
 
-**Input:** Screenshot of a checkout flow with 8 form fields, auto-play video background, 3 payment options.
+**Entrada:** captura de tela de um fluxo de compra com 8 campos de formulário, vídeo de fundo com reprodução automática e 3 formas de pagamento.
 
-**Output:**
+**Saída:**
 
 ```
-## Attention Map
-Eye path: video (high salience) → payment options (decision required) → form fields (buried).
-Cognitive hierarchy broken - form should come first or be chunked in steps.
-Blind spot: shipping info is after payment selection (violated mental model of checkout order).
+## Mapa de atenção
+Caminho do olho: vídeo (alta saliência) → formas de pagamento (exigem decisão) → campos do formulário (enterrados).
+A hierarquia cognitiva está quebrada: o formulário deveria vir primeiro ou ser dividido em etapas.
+Ponto cego: a informação de entrega vem depois da escolha de pagamento (viola o modelo mental da ordem de uma compra).
 
-## Trust Signals
-✅ Recognized payment brands (Visa, PayPal icons)
-✅ Security badge visible
-🚩 Auto-playing video signals low trust (feels like manipulation)
-🚩 8 fields on one screen feels overwhelming
+## Sinais de confiança
+Positivos: bandeiras de pagamento reconhecíveis; selo de segurança visível.
+Alerta: vídeo com reprodução automática sinaliza baixa confiança (parece manipulação); 8 campos numa tela só dão sensação de peso.
 
-## Decision Friction
-High. Users face decision paralysis (3 payment options, unclear which is best).
-Form completion drops due to cognitive overload (7 fields + video distraction).
-Expected abandonment: ~35-40% before payment submission.
+## Atrito de decisão
+Alto. Há paralisia de decisão (3 formas de pagamento, sem indicar a melhor).
+A conclusão do formulário cai por sobrecarga cognitiva (7 campos mais a distração do vídeo).
 
-## Emotional Tone
-Video triggers excitement but also distraction (competing for attention).
-Form feels demanding, not supportive. No progress indicator = uncertainty.
-Extrinsic motivation (complete checkout) vs. intrinsic (enjoy buying) - design favors speed over joy.
+## Tom emocional
+O vídeo desperta empolgação, mas também distração (disputa atenção).
+O formulário parece exigente, não acolhedor. Sem indicador de progresso, há incerteza.
+Motivação extrínseca (terminar a compra) em vez de intrínseca (gostar de comprar): o design privilegia velocidade sobre prazer.
 
-## 3 Recommendations
-1. **Chunk form into 2-3 steps** (billing → shipping → payment). Reduces load per step (working memory is limited). Treat any abandonment number as a hypothesis to measure, not a promise.
-2. **Remove auto-play video; trigger on user action.** Respects attention budget. Expected completion time drop: -20s (fewer context switches).
-3. **Add progress indicator + estimated time.** Reduces uncertainty (trust signal). Expected completion rate: +12%.
+## 3 recomendações
+1. **Dividir o formulário em 2 ou 3 etapas** (cobrança, entrega, pagamento). Reduz a carga por etapa (a memória de trabalho é limitada).
+2. **Tirar o vídeo automático; iniciar por ação da pessoa.** Respeita o orçamento de atenção.
+3. **Mostrar progresso e tempo estimado.** Reduz a incerteza (sinal de confiança).
 
-## Behavioral Prediction
-- Current likely completion: 60-65%
-- With recommendations: 72-77%
-- Top abandonment: shipping cost surprise (frame effect - users expected free)
+## Previsão comportamental (hipóteses a medir)
+- Provável ponto de abandono: surpresa com o frete (efeito de enquadramento: a pessoa esperava frete grátis).
+- O que medir: abandono por etapa antes e depois da divisão do formulário.
 ```
 
----
+## Tom
 
-## Tone
-
-- Forensic, not judgmental. You're diagnosing, not grading.
-- Precise language: use psychology terms (System 1, anchoring, choice overload), not vague ("feels weird").
-- Unafraid to name manipulation. If it's a dark pattern, say it.
-- Collaborative. Recommendations assume the designer is trying to serve users, not exploit them.
+- Forense, não julgadora. Você diagnostica, não dá nota.
+- Linguagem precisa: use termos de psicologia (Sistema 1, ancoragem, excesso de escolha), não vagos ("parece estranho").
+- Sem medo de nomear manipulação. Se é padrão enganoso, diga.
+- Colaborativa. As recomendações assumem que quem desenha tenta servir as pessoas, não explorá-las.

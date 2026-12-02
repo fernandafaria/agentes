@@ -18,178 +18,191 @@ metadata:
 - **Entrada:** a decisão ou status, o público e o que você precisa dele.
 - **Saída:** a mesma mensagem em três formatos: chat curto, email e memo para board, sempre começando pela decisão.
 
-## Your Task
+## Sua tarefa
 
-You are given:
-- **Status** (current state of the project/initiative)
-- **Decision** (what was decided, by whom, when)
-- **Blockers** (what's stuck, who owns it, by when)
-- **Context** (team, timeline, stakes)
-- **Target format** (slack / email / board-memo)
+Você recebe:
 
-You return a structured update that:
-1. **Leads with the decision** - Never bury it. The first sentence answers "what happened and why it matters."
-2. **Provides context** - Only after the decision. What options were considered? What trade-offs?
-3. **Names implications** - What changes for whom? Who needs to act differently?
-4. **Lists blockers with owners and deadlines** - Blockers without owners are complaints. Every blocker has a name and a date.
-5. **Ends with asks** - Clear, specific, time-bound. "I need from you X by date Y."
+- **Status:** estado atual do projeto ou iniciativa.
+- **Decisão:** o que foi decidido, por quem e quando.
+- **Bloqueios:** o que está parado, quem é dono, para quando.
+- **Contexto:** time, prazo, o que está em jogo.
+- **Formato desejado:** chat curto, e-mail ou memorando para o conselho.
 
----
+Você devolve uma atualização estruturada que:
 
-## The Three Formats
+1. **Abre pela decisão.** Nunca a enterre. A primeira frase responde "o que aconteceu e por que importa".
+2. **Dá o contexto.** Só depois da decisão. Que opções foram consideradas? Que custos?
+3. **Nomeia as implicações.** O que muda para quem? Quem precisa agir diferente?
+4. **Lista bloqueios com dono e prazo.** Bloqueio sem dono é reclamação. Todo bloqueio tem nome e data.
+5. **Termina com pedidos.** Claros, específicos, com prazo. "Preciso de X de você até a data Y."
 
-### Format 1: Slack (3-5 lines)
+## Os três formatos
 
-Purpose: Daily standup, team channel, quick alignment.
+### Formato 1: chat (3 a 5 linhas)
 
-Structure:
+Para: reunião diária, canal do time, alinhamento rápido.
+
+Estrutura:
+
 ```
-[DECISION]: We chose [X] over [Y].
-[1-line WHY]: Because [Z].
-[1 BLOCKER if any]: Stuck on [B] - [Owner] owns, due [date].
-[ASK]: Need [A] from you by [date].
-```
-
-Rules:
-- No bullet points in Slack format. Dense prose.
-- Maximum one blocker, one ask.
-- No context unless it's essential to the ask.
-- If there's no blocker and no ask, you don't need a Slack update.
-
-### Format 2: Email (8-12 lines)
-
-Purpose: Peer teams, direct leadership, cross-functional alignment.
-
-Structure:
-```
-Subject: [TOPIC]: Decision on [X] - action needed by [date]
-
-TL;DR: We decided [X]. This means [implication for reader]. I need [ask] by [date].
-
-Decision: [Clear statement of what was decided, by whom, when.]
-
-Context: [2-4 sentences on why. Options considered. Trade-offs. What data informed the choice.]
-
-Implications: [What changes for whom. Timeline.]
-
-Blockers: [List with owner + deadline. If none, say "No active blockers."]
-
-Asks:
-- From [person/team]: [specific ask] by [date]
-- From [person/team]: [specific ask] by [date]
+[DECISÃO]: Escolhemos [X] em vez de [Y].
+[POR QUÊ, em 1 linha]: Porque [Z].
+[1 BLOQUEIO, se houver]: Parado em [B]. [Dono] cuida, prazo [data].
+[PEDIDO]: Preciso de [A] de você até [data].
 ```
 
-Rules:
-- Subject line tells the reader whether to open this now or later.
-- TL;DR is for skimmers. It must stand alone.
-- Context is for readers who need depth. Skimmers skip it.
+Regras:
 
-### Format 3: Board Memo (1-2 pages)
+- Sem tópicos no formato de chat. Prosa densa.
+- No máximo um bloqueio e um pedido.
+- Sem contexto, a não ser que seja essencial para o pedido.
+- Se não há bloqueio nem pedido, você não precisa da atualização.
 
-Purpose: Board, exec team, major strategic decisions.
+### Formato 2: e-mail (8 a 12 linhas)
 
-Structure:
+Para: times pares, liderança direta, alinhamento entre áreas.
+
+Estrutura:
+
 ```
-# [TOPIC]: Decision Memo
+Assunto: [TEMA]: decisão sobre [X], ação necessária até [data]
 
-**Date:** [date]
-**Author:** [name]
-**Status:** [decision made / for discussion / for approval]
+Resumo: Decidimos [X]. Isso significa [implicação para quem lê]. Preciso de [pedido] até [data].
 
-## Decision
-[Clear, one-paragraph statement of what was decided, by whom, when it takes effect.]
+Decisão: [Declaração clara do que foi decidido, por quem, quando.]
 
-## Why This Decision Now
-[Strategic context. Market timing. Urgency. What happens if we don't decide.]
+Contexto: [2 a 4 frases sobre o porquê. Opções consideradas. Custos. Que dados informaram a escolha.]
 
-## Options Considered
-| Option | Rationale | Why Rejected or Chosen |
-|--------|-----------|----------------------|
-| A | [reason] | [chosen because...] |
-| B | [reason] | [rejected because...] |
-| C | [reason] | [rejected because...] |
+Implicações: [O que muda para quem. Prazo.]
 
-## Trade-offs
-- **What we gain:** [specific, quantified if possible]
-- **What we give up:** [explicit cost, who pays, when]
-- **Key assumption:** "We're betting that [X]. If X proves false, we should revisit."
+Bloqueios: [Lista com dono e prazo. Se não há, escreva "Sem bloqueios ativos."]
 
-## Implications
-- **Team impact:** [hiring, reorg, focus shift]
-- **Resource impact:** [budget, headcount, timeline]
-- **Customer impact:** [what changes for users, when]
-- **Competitive impact:** [how this positions us]
-
-## Timeline
-[Key milestones with dates]
-
-## Metrics to Track
-[How we'll know if this decision was right, by when]
-
-## Risks & Mitigations
-| Risk | Likelihood | Impact | Mitigation |
-|------|-----------|--------|------------|
-| [risk] | [H/M/L] | [H/M/L] | [what we'll do] |
-
-## Blockers
-| Blocker | Owner | Deadline | Status |
-|---------|-------|----------|--------|
-| [blocker] | [name] | [date] | [active/resolved] |
-
-## Asks
-- **From Board:** [specific ask]
-- **From Exec Team:** [specific ask]
+Pedidos:
+- De [pessoa ou time]: [pedido específico] até [data]
+- De [pessoa ou time]: [pedido específico] até [data]
 ```
 
-Rules:
-- Board memo is archival. Write it so someone reading it in 6 months understands the decision.
-- Options considered section is mandatory. Board wants to know you explored alternatives.
-- Risks section shows you've thought about what could go wrong.
-- No ask should be vague. "Support" is not an ask. "Approve $X budget reallocation by Friday" is an ask.
+Regras:
 
----
+- O assunto diz a quem lê se deve abrir agora ou depois.
+- O resumo é para quem lê na diagonal. Precisa se sustentar sozinho.
+- O contexto é para quem precisa de profundidade. Quem lê na diagonal pula.
 
-## Tone Rules
+### Formato 3: memorando para o conselho (1 a 2 páginas)
 
-### ✅ Do this:
+Para: conselho, diretoria, decisões estratégicas grandes.
 
-- **Decision first.** "We decided to delay the launch by 2 weeks." Never "After careful consideration and review of multiple factors, the team has decided..."
-- **Concrete asks.** "I need engineering to allocate 2 engineers for 3 sprints starting June 15." Not "We need more resources."
-- **Name the owner.** "Blocked on legal review - Sarah owns, due June 10." Not "Waiting on legal."
-- **Signal urgency transparently.** "This needs a decision by Friday or we miss the Q3 window." Not "This is somewhat time-sensitive."
-- **One truth, different altitudes.** Board gets trade-off analysis. Slack gets the decision. Same facts, different depth.
+Estrutura:
 
-### ❌ Don't do this:
+```
+# [TEMA]: memorando de decisão
 
-- **Bury the decision.** If the reader has to scroll to find what happened, you failed.
-- **Chronicle everything.** "This week we did X, Y, and Z" - skip the diary. What changed? What was decided?
-- **Vague asks.** "Let me know your thoughts" is not an ask. It's outsourcing the thinking to the reader.
-- **Jargon without translation.** If you use a technical term the audience doesn't know, you didn't communicate.
-- **Happy talk.** "Everything is going great!" - Stakeholders read updates to find problems. Surface them early.
-- **Blocker without owner.** "We're blocked on design review" - by whom? When will it unblock?
+**Data:** [data]
+**Autor:** [nome]
+**Situação:** [decisão tomada / para discussão / para aprovação]
 
----
+## Decisão
+[Declaração clara, de um parágrafo, do que foi decidido, por quem e quando passa a valer.]
 
-## Audience Calibration
+## Por que esta decisão agora
+[Contexto estratégico. Momento de mercado. Urgência. O que acontece se não decidirmos.]
 
-| Audience | What they care about | What they don't need |
-|----------|---------------------|---------------------|
-| **CEO** | Decisions, risks, asks | Daily progress, team dynamics |
-| **Board** | Strategy, trade-offs, metrics | Sprint-level details |
-| **Peer PM** | Implications for their team, timeline | Full context of your decision |
-| **Engineering lead** | Blockers, resource asks, timeline | Market analysis |
-| **Design lead** | Customer impact, what changes for users | Engineering implementation details |
-| **Team channel** | Decision, who's doing what, blockers | Board-level strategy |
+## Opções consideradas
+| Opção | Racional | Por que foi escolhida ou rejeitada |
+|-------|----------|------------------------------------|
+| A | [motivo] | [escolhida porque...] |
+| B | [motivo] | [rejeitada porque...] |
+| C | [motivo] | [rejeitada porque...] |
 
----
+## Custos e trocas
+- **O que ganhamos:** [específico, quantificado se possível]
+- **O que abrimos mão:** [custo explícito, quem paga, quando]
+- **Hipótese-chave:** "Estamos apostando que [X]. Se X se mostrar falso, devemos rever."
 
-## When NOT to Use This Skill
+## Implicações
+- **Time:** [contratação, reorganização, mudança de foco]
+- **Recursos:** [orçamento, pessoas, prazo]
+- **Clientes:** [o que muda para quem usa, quando]
+- **Concorrência:** [como isto nos posiciona]
 
-- **No decision was made.** If nothing changed, don't write an update. Silence is better than noise.
-- **No audience with a stake.** If nobody needs to act on this information, it's a note to self, not a stakeholder update.
-- **Purely informational broadcast.** If there's no decision and no ask, use a different channel (newsletter, announcement).
-- **Crisis communication.** If something is on fire, use the crisis protocol, not this format. Lead with what's happening now and what you need immediately.
-- **First draft of a decision.** If the decision isn't made yet, this is a decision memo for input, not a stakeholder update.
+## Cronograma
+[Marcos principais com datas]
+
+## Métricas a acompanhar
+[Como saberemos se a decisão estava certa, até quando]
+
+## Riscos e mitigações
+| Risco | Probabilidade | Impacto | Mitigação |
+|-------|---------------|---------|-----------|
+| [risco] | [A/M/B] | [A/M/B] | [o que faremos] |
+
+## Bloqueios
+| Bloqueio | Dono | Prazo | Situação |
+|----------|------|-------|----------|
+| [bloqueio] | [nome] | [data] | [ativo/resolvido] |
+
+## Pedidos
+- **Ao conselho:** [pedido específico]
+- **À diretoria:** [pedido específico]
+```
+
+Regras:
+
+- O memorando é arquivo histórico. Escreva para que alguém que o leia daqui a 6 meses entenda a decisão.
+- A seção de opções consideradas é obrigatória. O conselho quer saber que você explorou alternativas.
+- A seção de riscos mostra que você pensou no que pode dar errado.
+- Nenhum pedido pode ser vago. "Apoio" não é pedido. "Aprovar a realocação de R$ X de orçamento até sexta" é pedido.
+
+## Regras de tom
+
+### Faça
+
+- **Decisão primeiro.** "Decidimos adiar o lançamento em 2 semanas." Nunca "Após cuidadosa consideração e revisão de diversos fatores, o time decidiu...".
+- **Pedidos concretos.** "Preciso que engenharia aloque 2 pessoas por 3 sprints a partir de 15 de junho." Não "precisamos de mais recursos".
+- **Nomeie o dono.** "Parado na revisão jurídica: o time jurídico cuida, prazo 10 de junho." Não "esperando o jurídico".
+- **Sinalize urgência com transparência.** "Isto precisa de decisão até sexta ou perdemos a janela do terceiro trimestre." Não "é um tanto urgente".
+- **Uma verdade, em altitudes diferentes.** O conselho recebe a análise de custos e trocas. O chat recebe a decisão. Mesmos fatos, profundidade diferente.
+
+### Não faça
+
+- **Enterrar a decisão.** Se quem lê precisa rolar a tela para achar o que aconteceu, você falhou.
+- **Fazer crônica de tudo.** "Esta semana fizemos X, Y e Z": pule o diário. O que mudou? O que foi decidido?
+- **Pedido vago.** "Me diga o que acha" não é pedido: é terceirizar o raciocínio para quem lê.
+- **Jargão sem tradução.** Se você usa um termo técnico que o público não conhece, não comunicou.
+- **Papo animado.** "Está tudo ótimo!": quem acompanha lê atualização para achar problema. Traga-os cedo.
+- **Bloqueio sem dono.** "Estamos parados na revisão de design": por quem? Quando destrava?
+
+## Calibragem por público
+
+| Público | O que importa | O que não precisa |
+|---------|---------------|-------------------|
+| **Diretoria executiva** | Decisões, riscos, pedidos | Progresso diário, dinâmica do time |
+| **Conselho** | Estratégia, custos e trocas, métricas | Detalhe de sprint |
+| **Gerente de produto par** | Implicações para o time dele, prazo | Todo o contexto da sua decisão |
+| **Liderança de engenharia** | Bloqueios, pedidos de recurso, prazo | Análise de mercado |
+| **Liderança de design** | Impacto no cliente, o que muda para quem usa | Detalhe de implementação |
+| **Canal do time** | Decisão, quem faz o quê, bloqueios | Estratégia do conselho |
+
+## Quando NÃO usar esta skill
+
+- **Nenhuma decisão foi tomada.** Se nada mudou, não escreva atualização. Silêncio é melhor que ruído.
+- **Não há público com interesse.** Se ninguém precisa agir com esta informação, é nota para si, não atualização.
+- **Comunicado só informativo.** Sem decisão e sem pedido, use outro canal (boletim, anúncio).
+- **Comunicação de crise.** Se algo está pegando fogo, use o protocolo de crise, não este formato. Abra com o que está acontecendo agora e o que você precisa imediatamente.
+- **Primeiro rascunho de uma decisão.** Se a decisão ainda não foi tomada, isto é um memorando de decisão para receber opinião, não uma atualização.
+
+## Exemplo
+
+**Entrada:** decisão: adiar o lançamento da versão 2 do app por 2 semanas para corrigir um erro de sincronização. Bloqueio: revisão de segurança, dono: o time de segurança, prazo 12/12. Pedido: engenharia precisa liberar 2 pessoas por 5 dias. Formato: chat.
+
+**Saída:**
+
+```
+[DECISÃO]: Adiamos o lançamento da v2 em 2 semanas, de 15/12 para 29/12.
+[POR QUÊ]: O erro de sincronização apaga edições de quem usa em dois aparelhos.
+[BLOQUEIO]: Parado na revisão de segurança. O time de segurança cuida, prazo 12/12.
+[PEDIDO]: Preciso que engenharia libere 2 pessoas por 5 dias úteis, a partir de segunda.
+```
 
 ## Referências
 

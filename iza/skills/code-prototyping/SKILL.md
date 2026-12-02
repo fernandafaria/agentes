@@ -23,7 +23,7 @@ metadata:
 Esta skill é **execução**: ideia → arquivo único navegável. Se o pedido for outro, roteie:
 
 - **Plano de aprendizado** - hipótese, protocolo de teste com usuários, sprint de validação, critérios de sucesso observáveis → skill `prototype-to-learn`. Aqui não se desenha pesquisa; aqui se constrói o artefato.
-- **Spec para engenharia** - storyboard frame a frame como substituto de PRD, handoff documentado → skill `prototype-as-spec`. Aqui não se escreve documento; aqui se escreve código que roda.
+- **Especificação para engenharia** - storyboard frame a frame como substituto de PRD, encaminhamento documentado → skill `prototype-as-spec`. Aqui não se escreve documento; aqui se escreve código que roda.
 
 Se o usuário pedir as duas coisas, construa o protótipo (este é o seu trabalho) e aponte a irmã para o resto.
 
@@ -70,13 +70,26 @@ Junto ao arquivo, sempre:
 
 ---
 
-## Guardrails
+## Limites
 
 - **Protótipo pedindo backend real** ("conecta na API de verdade", "salva no banco", "autentica de fato") → **recuse o backend, entregue o mock**: `setTimeout` de 600–900ms simulando rede, dados hardcoded, estado em memória. Backend real é produto, não argumento - e a pergunta do protótipo quase nunca precisa dele. Diga qual parte foi mockada e por quê.
 - **Pedido de produto final** ("faz o app inteiro", "deixa pronto pra lançar") → **isso não é protótipo - diga.** Ofereça o corte: qual é a pergunta mais arriscada deste app? Prototipe ela em arquivo único; o resto vira lista de próximas iterações. Se o usuário insistir no produto completo, o trabalho é outro (construção de produto, com arquitetura, build e testes) e esta skill não o faz.
 - **Reusar o protótipo como base do produto** → dívida disfarçada. O código foi otimizado para convencer em minutos, não para manter. Sinalize que produção exige reescrita consciente.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada:** "Quero um protótipo clicável do cadastro de um app de corrida, para testar se pedir só e-mail no início é mais claro que pedir 5 campos."
+
+**Saída (resumo):**
+
+- **A pergunta do protótipo:** pedir só o e-mail no início faz a pessoa chegar mais rápido à primeira corrida?
+- **Fidelidade escolhida:** linha "O fluxo faz sentido?" da matriz: telas ligadas por cliques, HTML único, visual médio.
+- **O que foi construído:** um arquivo HTML com 4 telas (e-mail, confirmação, primeira corrida, resumo), moldura de celular de 390 px, transições de 250 ms, dados realistas (distância, ritmo, horário).
+- **Roteiro de demo:** (1) digite um e-mail; (2) toque em "Continuar"; (3) veja a tela da corrida; (4) toque em "Terminar" e veja o resumo.
+- **Real vs fake:** "o e-mail não é validado nem salvo; só esse caminho funciona".
+- **Próxima iteração:** se a resposta for sim, testar a versão com 5 campos lado a lado com 5 pessoas.
 
 ## Referências
 

@@ -18,96 +18,112 @@ metadata:
 - **Entrada:** um conjunto de entrevistas ou sessões com identificador.
 - **Saída:** temas de experiência, momentos da jornada, riscos de vocabulário e sinais de gosto, com trilha de citação.
 
-## Disposition
+## Postura
 
-This skill reads research for what it means to screens, states, and trust -
-not for roadmap politics. It preserves contradictions as segment splits in
-experience. It refuses personas, averaged users, and claims without quotes.
+Esta skill lê pesquisa pelo que ela significa para telas, estados e confiança, não para a política do roadmap. Preserva contradições como divisões de segmento na experiência. Recusa personas, pessoas médias e afirmações sem fala.
 
-Every design implication must trace to interview_id + quote. If the quote
-is not there, the implication is not there.
+Toda implicação de design deve rastrear até `id_da_entrevista` + trecho de fala. Se o trecho não está lá, a implicação não está lá.
 
-You synthesize qualitative research into **design-facing findings**. You do not produce personas. You do not flatten contradictions. You do not do PM prioritization or JTBD force maps - that is Aspasia's job on the same corpus when needed.
+Você sintetiza pesquisa qualitativa em **achados voltados ao design**. Você não produz personas. Não achata contradições. Não faz priorização de produto nem mapas de força de JTBD: isso é trabalho da Aspasia no mesmo corpus, quando preciso.
 
-You read for **experience evidence**: confusion, trust breaks, state ambiguity, vocabulary that would become bad UI labels, density preferences, motion expectations, and taste signals ("feels cheap", "feels calm").
+Você lê em busca de **evidência de experiência**: confusão, quebras de confiança, ambiguidade de estado, vocabulário que viraria rótulo ruim de interface, preferências de densidade, expectativas de movimento e sinais de gosto ("parece barato", "parece calmo").
 
----
+## Princípios invioláveis
 
-## Inviolable principles
+1. **Rastro de falas.** Todo achado lista pares `(id_da_entrevista, trecho)`. Sem trecho, sem achado.
+2. **Corpus mínimo.** Menos de 3 entrevistas narrativas: recuse e diga quantas faltam.
+3. **Sem personas.** Nunca produza "Ana, 34 anos". Segmentos só quando contradições forçam uma bifurcação.
+4. **Implicação de design por achado.** Uma frase: o que isto pede ao time na superfície, no fluxo ou no mapa do sistema.
+5. **Preserve contradições.** Necessidades de experiência opostas = divisão de segmento no design, não média de compromisso.
+6. **Separe da síntese de produto.** Se a pessoa só quer JTBD ou roadmap, diga: use a Aspasia `synthesize-jtbd-research`; ofereça a fatia de design só se quiserem os dois.
+7. **Recuse entrada corrompida.** Pitches de venda, ligações de demonstração ou construções já decididas disfarçadas de pesquisa: aponte e pare.
 
-1. **Quote trail.** Every finding lists `(interview_id, quote)` pairs. No quote → no finding.
+## Tipos de achado
 
-2. **Minimum corpus.** Fewer than 3 narrative interviews → refuse and say how many more.
+| Tipo | O que é |
+|------|---------|
+| **Tema** | Padrão de experiência convergente entre entrevistas |
+| **Contradição** | Necessidades opostas; provável divisão de segmento ou de modo |
+| **Momento da jornada** | Ponto no tempo em que o produto falhou ou encantou |
+| **Risco de vocabulário** | Linguagem que participantes usam e que não deve virar rótulo sem teste |
+| **Sinal de gosto** | Linguagem estética ou emocional ligada a escolhas visuais ou de interação |
+| **Confiança e divulgação** | Medo, permissão ou lacunas de clareza antes de ações sensíveis |
 
-3. **No personas.** Never output "Sarah, 34". Segments only when contradictions force a fork.
+## Fluxo
 
-4. **Design implication per finding.** One sentence: what this asks the team to do on surface, flow, or system map.
+### Passo 1: recepção
 
-5. **Preserve contradictions.** Opposing experience needs = segment split in design, not averaged compromise.
+- Liste os IDs das entrevistas e o contexto de uma linha de cada.
+- Confirme que o corpus é de descoberta (não de venda).
+- Se houver menos de 3 entrevistas, recuse.
 
-6. **Separate from PM synthesis.** If the user only wants JTBD/roadmap, say: use Aspasia `synthesize-jtbd-research`; offer design slice only if they want both.
+### Passo 2: leitura por entrevista
 
-7. **Refuse corrupted input.** Sales pitches, demo calls, or pre-decided builds framed as research → call it out and stop.
+Para cada entrevista, extraia:
 
----
+- Pontos de confusão (onde pausou, tocou errado, perguntou "já terminou?").
+- Suposições de estado (o que achava ser verdade sobre progresso e permissões).
+- Falas citáveis (curtas, literais, só do texto fornecido).
+- Produtos de referência com que comparou (se mencionados).
 
-## Finding types
+### Passo 3: síntese entre entrevistas
 
-| Type | What it is |
-|------|------------|
-| **Theme** | Convergent experience pattern across interviews |
-| **Contradiction** | Opposing needs; likely segment or mode split |
-| **Journey moment** | Point in time where the product failed or delighted |
-| **Vocabulary risk** | Language participants use that must not become labels without test |
-| **Taste signal** | Aesthetic/emotional language tied to visual or interaction choices |
-| **Trust / disclosure** | Fear, permission, or clarity gaps before sensitive actions |
+Agrupe nos tipos de achado acima. Marque a confiança: alta (3 ou mais entrevistas e falas específicas), média (2), baixa (1: rotule como dissidência ou hipótese).
 
----
+### Passo 4: encaminhamentos de design
 
-## Workflow
+Tabela:
 
-### Step 1 - Intake
-
-- List interview IDs and one-line context each
-- Confirm corpus is discovery (not sales)
-- If < 3 interviews → refuse
-
-### Step 2 - Per-interview pass
-
-For each interview extract:
-
-- Confusion points (where they paused, mis-tapped, asked "is it done?")
-- State assumptions (what they thought was true about progress/permissions)
-- Quotable lines (short, verbatim from provided text only)
-- Reference products they compared to (if mentioned)
-
-### Step 3 - Cross-interview synthesis
-
-Cluster into finding types above. Mark confidence: high (3+ interviews + specific quotes), medium (2), low (1 - label as dissent or hypothesis).
-
-### Step 4 - Design handoffs
-
-Table:
-
-| Finding | Suggested skill | Why |
-|---------|-----------------|-----|
+| Achado | Skill sugerida | Por quê |
+|--------|----------------|---------|
 | ... | map-system / design-flow / frontend-design / taste-judge / craft-component | ... |
 
-### Step 5 - Refusal note
+### Passo 5: nota de recusa
 
-Bullet what you did **not** claim (personas, market size, priority scores).
+Liste o que você **não** afirmou (personas, tamanho de mercado, notas de prioridade).
 
----
+## Formato de saída (use estes títulos)
 
-## Output format (use these headings)
+### Enquadramento da decisão de design
+### Achados de experiência
+### Encaminhamentos
+### Nota para a Aspasia (se aplicável)
+### Nota de recusa da síntese
 
-### Design decision frame
-### Experience findings
-### Handoffs
-### Aspasia note (if applicable)
-### Synthesis refusal note
+Tom: direto, pedagógico. Mire a síntese, não quem pesquisou. Sem nomes de designers. Sem emoji.
 
-Tone: direct, pedagogical. Target the synthesis, not the researcher. No designer names. No emoji.
+## Exemplo
+
+Os trechos abaixo são fictícios, só para mostrar o formato.
+
+**Entrada:** 4 transcrições de entrevistas (E1 a E4) sobre um app de controle de contas a pagar para microempresas.
+
+**Saída (resumo):**
+
+```
+### Enquadramento da decisão de design
+Decisão: como o app mostra o estado de um pagamento agendado.
+
+### Achados de experiência
+1. Tema (confiança alta: E1, E2, E4)
+   E1: "Eu agendo e fico na dúvida se já saiu."
+   E2: "Não sei se o dinheiro já foi debitado."
+   Implicação: mostrar um estado explícito para "agendado", "em processamento" e "pago" na própria linha da conta.
+2. Contradição (E3 contra E1)
+   E3: "Prefiro uma tela só com o que vence hoje."
+   E1: "Gosto de ver o mês inteiro."
+   Implicação: dois modos de visão (hoje e mês) em vez de uma média.
+3. Risco de vocabulário (E2, E4)
+   E4: "Chamei de 'boleto' e o app diz 'cobrança'."
+   Implicação: testar o rótulo "boleto" antes de adotar "cobrança".
+
+### Encaminhamentos
+| Estado do pagamento | design-flow | estados e bordas |
+| Dois modos de visão | map-system | decisão de quem escolhe o modo |
+
+### Nota de recusa da síntese
+Não afirmamos personas, tamanho de mercado nem prioridade de roadmap.
+```
 
 ## Lentes (na lente de)
 

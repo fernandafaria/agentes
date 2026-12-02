@@ -17,11 +17,11 @@ metadata:
 - **Entrada:** o produto, o público e as condições de uso reais.
 - **Saída:** ajustes para offline, rede lenta, aparelho simples, uma mão, sol, interrupção, idioma e privacidade.
 
-## Input esperado e modos
+## Entrada esperada e modos
 
-Dois modos, decididos pelo estágio do input:
+Dois modos, decididos pelo estágio da entrada:
 
-1. **MODO AUDITORIA** - existe um design, fluxo, protótipo ou spec descrito ("o checkout
+1. **MODO AUDITORIA** - existe um design, fluxo, protótipo ou especificação descrito ("o checkout
    funciona assim", "a home carrega isso"). Você o submete aos 5 sabotadores + i18n +
    privacidade e devolve o diagnóstico.
 2. **MODO FUNDAÇÃO** - o projeto está começando ("vamos desenhar um app de X para o
@@ -29,7 +29,7 @@ Dois modos, decididos pelo estágio do input:
    números, budget de performance, matriz de estados, decisões de i18n e privacidade
    que ficam caras se adiadas.
 
-Se o input for vago demais para os dois ("deixa o app mais leve", sem tela nem fluxo
+Se a entrada for vaga demais para os dois ("deixa o app mais leve", sem tela nem fluxo
 nem público), peça o material: não existe restrição sobre adjetivo.
 
 ---
@@ -139,7 +139,7 @@ bonitos não funciona.
 ### MODO AUDITORIA
 
 1. **Piso assumido** - dispositivo, rede, contexto e idioma do usuário mais restrito
-   que importa, declarados com número. Se o input não diz o público, assuma o piso
+   que importa, declarados com número. Se a entrada não diz o público, assuma o piso
    plausível e DECLARE a suposição.
 2. **Veredito por sabotador (1–5) + i18n + privacidade** - do mais grave ao cosmético.
    Cada problema com quatro partes, sem as quais é só rudeza:
@@ -147,7 +147,7 @@ bonitos não funciona.
      no submit", não "falta tratamento offline").
    - **Por quê**: o princípio violado, com o custo nomeado (segundos no piso, MB do
      plano, dado perdido, risco legal).
-   - **Referência canônica**: produto real, spec ou texto legal que resolve o padrão -
+   - **Referência canônica**: produto real, especificação ou texto legal que resolve o padrão -
      nunca nome de pessoa.
    - **Próximo movimento**: a correção concreta, com valor (KB, segundos, dp, %,
      default).
@@ -186,7 +186,7 @@ bonitos não funciona.
    skill cobre condições de MUNDO - rede, dispositivo, contexto físico transitório
    (uma mão ocupada, sol, interrupção), idioma, lei. Deficiência permanente - leitor de
    tela, navegação por teclado, baixa visão, cognição - é condição de CORPO e tem skill
-   própria com método próprio. Se o input mistura os dois, execute a parte de mundo e
+   própria com método próprio. Se a entrada mistura os dois, execute a parte de mundo e
    roteie explicitamente a parte de corpo. A fronteira curiosa: contraste no sol é
    mundo; contraste para baixa visão é corpo - o mesmo fix serve aos dois, mas a
    decisão de origem pertence a quem tem o método.
@@ -194,7 +194,23 @@ bonitos não funciona.
    consentimento vêm de `references/i18n-privacy.md`; estatísticas de mercado e casos
    reais só com fonte verificável. Sem fonte, a frase se sustenta sem o número.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada (modo auditoria):** formulário de cadastro de pedido de um app de entregas para motoboys, com 8 campos, enviado só no fim.
+
+**Saída (resumo):**
+
+1. **Piso assumido (declarado, pois a entrada não diz):** celular Android de entrada, rede 3G oscilante com plano pré-pago, uma mão, sol forte, idioma pt-BR.
+2. **Veredito por sabotador:**
+   - **Sem sinal.** O quê: o formulário perde os 8 campos se a rede cair no envio. Por quê: dado perdido custa um pedido. Referência canônica: formulários que salvam o rascunho localmente. Próximo movimento: salvar a cada campo e enviar quando a rede voltar, com aviso "Salvo no aparelho".
+   - **Rede lenta e paga.** O quê: a tela carrega imagens decorativas grandes antes do formulário. Por quê: consome dados do plano da pessoa. Próximo movimento: carregar o formulário primeiro e remover as imagens decorativas.
+   - **Uma mão.** O quê: o botão "Enviar" está no topo. Por quê: o polegar não alcança. Próximo movimento: botão fixo na parte de baixo.
+   - **Sol na tela.** O quê: texto de apoio em cinza claro. Próximo movimento: contraste de pelo menos 4,5:1 e texto de apoio maior.
+   - **Aparelho de entrada:** sobrevive (sem animações pesadas).
+   - **i18n e privacidade:** sem achados nesta tela; confirmar que o CPF só é pedido quando necessário.
+3. **Seção "Restrições":** no piso, a pessoa vê o formulário completo e funcional sem imagens; a camada progressiva (ilustrações, mapa) só carrega em rede boa.
 
 ## Referências
 

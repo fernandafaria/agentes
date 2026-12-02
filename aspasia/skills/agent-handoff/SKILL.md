@@ -16,213 +16,174 @@ metadata:
   - O foco é quanto o agente pode fazer sozinho: use [`calibrate-trust`](../calibrate-trust/SKILL.md)
   - A dúvida é se deve ser ferramenta ou agente: use [`iza/handoff-tool-vs-agent`](../../../iza/skills/handoff-tool-vs-agent/SKILL.md)
 - **Entrada:** o fluxo do agente, os pontos em que um humano precisa decidir e o que pode dar errado em cada um.
-- **Saída:** protocolo de handoff: gatilhos de parada, pacote de estado que passa para o humano, como retomar e o que nunca se perde.
+- **Saída:** protocolo de passagem: gatilhos de parada, pacote de estado que passa para o humano, como retomar e o que nunca se perde.
 
-## Core Principle
+## Princípio central
 
-A human-agent handoff is not a feature flag. It is a designed transition - a moment where control, responsibility, and context move from one party to another. How that transition happens determines whether the agent is a capable collaborator or a source of friction and lost work.
+Passagem entre humano e agente não é uma chave liga e desliga. É uma transição desenhada: um momento em que controle, responsabilidade e contexto passam de uma parte para outra. Como essa transição acontece decide se o agente é um colaborador capaz ou uma fonte de atrito e trabalho perdido.
 
-Most handoff failures are not technical. They are design failures: the agent handed off without transferring state, the human handed back to the agent without confirming it's ready, or the transition happened at the wrong moment for the wrong reason.
+A maioria das falhas de passagem não é técnica. É falha de design: o agente passou sem transferir o estado, o humano devolveu ao agente sem confirmar que ele estava pronto, ou a transição aconteceu na hora errada pelo motivo errado.
 
-The question is not "should this be an agent?" That decision is upstream. The question is: **given that this is an agent, how do humans and agents alternate - and what happens at every transition point?**
+A pergunta não é "isto deve ser um agente?". Essa decisão vem antes. A pergunta é: **dado que é um agente, como humanos e agente se revezam, e o que acontece em cada ponto de transição?**
 
-A well-designed handoff protocol answers this for every direction of transition:
-- Agent → Human: when does the agent stop and give control back?
-- Human → Agent: when and how does the human delegate back to the agent?
-- Bidirectional (collaborative): how do both work simultaneously?
+Um bom protocolo responde isso para cada direção:
 
-And for every transition, it answers: what state is transferred, what triggers the transition, and how does the receiving party know what happened?
+- Agente → humano: quando o agente para e devolve o controle?
+- Humano → agente: quando e como o humano delega de volta?
+- Bidirecional (colaborativo): como os dois trabalham ao mesmo tempo?
 
----
+E, para cada transição: que estado é transferido, o que dispara a transição e como quem recebe sabe o que aconteceu.
 
-## The 5-Stage Process
+## O processo em 5 etapas
 
-### Stage 1: Map the Handoff Points
+### Etapa 1: mapeie os pontos de passagem
 
-Before designing protocols, name every moment in the user journey where a handoff could occur.
+Antes de desenhar protocolos, nomeie cada momento da jornada em que uma passagem pode ocorrer. Um ponto de passagem é qualquer momento em que:
 
-A handoff point is any moment where:
-- The agent needs something from the human to proceed
-- The human wants to take over or inspect what the agent is doing
-- The agent has failed or is uncertain and needs human judgment
-- The task is complete enough that the human should review before the agent continues
+- o agente precisa de algo do humano para seguir;
+- o humano quer assumir ou inspecionar o que o agente faz;
+- o agente falhou ou está incerto e precisa de julgamento humano;
+- a tarefa está completa o bastante para o humano revisar antes de o agente continuar.
 
-**For each handoff point, identify:**
-- **Direction:** Agent → Human, Human → Agent, or Collaborative
-- **Trigger:** What causes the transition? (agent uncertainty, irreversible action, user request, error, task phase completion)
-- **Criticality:** What's the cost if this handoff fails? (agent continues when it shouldn't, human takes over but agent loses state, transition is jarring)
+**Para cada ponto, identifique:**
 
-**Common handoff point types:**
+- **Direção:** agente → humano, humano → agente ou colaborativa.
+- **Gatilho:** o que causa a transição? (incerteza do agente, ação irreversível, pedido da pessoa, erro, fim de fase)
+- **Criticidade:** qual o custo se a passagem falhar? (o agente segue quando não devia, o humano assume mas o agente perde o estado, a transição é brusca)
 
-*Pre-action confirmation:* Agent is about to take an action that meets a CONFIRM or ASK threshold from the trust matrix. Handoff gives the human a chance to review before the action executes.
+**Tipos comuns de ponto de passagem:**
 
-*Error recovery:* Agent has failed on an action type (hits the 3-strike rule or confidence threshold). Handoff moves control to human, delivers context packet, and suspends agent for this action type.
+- *Confirmação antes da ação:* o agente vai fazer algo que atinge o limiar CONFIRM ou ASK da matriz de confiança. A passagem dá ao humano a chance de revisar antes de executar.
+- *Recuperação de erro:* o agente falhou num tipo de ação (regra das 3 falhas ou limiar de confiança). Passa o controle ao humano, entrega o pacote de contexto e se suspende para esse tipo de ação.
+- *Fronteira de fase:* o agente concluiu uma fase (pesquisa pronta, rascunho completo, dados reunidos) e o humano revisa antes da próxima.
+- *Assunção pelo humano:* a pessoa decide no meio da tarefa tratar algo ela mesma. O agente deve pausar, preservar o estado e estar pronto para retomar limpo.
+- *Check-in proativo:* o agente pausa por conta própria num intervalo ou ponto de controle, em vez de esperar algo dar errado.
 
-*Task phase boundary:* Agent has completed a phase (research done, draft complete, data gathered) and human needs to review before the next phase begins.
+### Etapa 2: desenhe o protocolo de transferência de estado
 
-*Human takeover:* User decides mid-task to handle something themselves. Agent must pause, preserve state, and be ready to resume cleanly.
+Toda passagem transfere estado. O que se perde na passagem precisa ser reconstruído por quem recebe, e reconstruir leva tempo, introduz erro e quebra a experiência de um agente competente.
 
-*Proactive check-in:* Agent proactively pauses at a defined interval or checkpoint rather than waiting for something to go wrong.
+**Três tipos de estado que precisam passar:**
 
----
+1. **Estado da tarefa:** em que ponto o agente está? O que foi concluído? O que falta? Que decisões foram tomadas e por quê? *Formato:* resumo estruturado do trabalho feito, passos restantes e registro de decisões. *Não dependa de:* histórico de conversa, que é episódico, não estruturado. O pacote de estado deve ser explícito.
+2. **Estado do contexto:** o que o agente sabe da situação da pessoa que importa para a passagem? O que ela disse que importa? Que restrições surgiram? *Formato:* resumo da intenção + restrições declaradas + preferências observadas na sessão. *Não dependa de:* a pessoa reexplicar o contexto ao operador humano; isso é falha do agente.
+3. **Estado das ações:** que ações o agente tomou? Quais os efeitos? O que é reversível e o que não é? O que está pendente? *Formato:* registro de ações com status de reversibilidade. Crucial para ações irreversíveis já feitas: o humano precisa saber o que não dá para desfazer.
 
-### Stage 2: Design the State Transfer Protocol
+**Pacote mínimo de estado para passagem agente → humano:**
 
-Every handoff transfers state. State that's lost at handoff must be reconstructed by the receiving party - and reconstruction takes time, introduces errors, and breaks the user's experience of the agent as competent.
+- o que a pessoa tentava fazer (na linguagem dela, não na do agente);
+- o que o agente já concluiu;
+- por que o agente está passando (gatilho específico);
+- o que o humano precisa fazer a seguir (primeiro ponto de decisão);
+- o que é irreversível e o que dá para desfazer.
 
-**Three types of state that must transfer:**
+Passagem sem esse pacote é interrupção, não transição. O humano chega sem contexto e a experiência da pessoa piora.
 
-**1. Task state:** Where in the task is the agent? What has been completed? What remains? What decisions were made and why?
+### Etapa 3: desenhe o protocolo de interrupção e retomada
 
-*Format:* Structured summary of completed work + remaining steps + decision log.
-*Don't rely on:* Conversation history or chat context - those are episodic, not structured. The state packet must be explicit.
+Interrupção limpa é aquela em que o humano assume sem perder o trabalho do agente. Retomada limpa é aquela em que o agente continua exatamente de onde parou, sem a pessoa reexplicar nada.
 
-**2. Context state:** What does the agent know about the user's situation that's relevant to the handoff? What did the user say they care about? What constraints have emerged?
+**Interrupção (humano assume do agente).** O agente deve:
 
-*Format:* User intent summary + stated constraints + any preferences observed during the session.
-*Don't rely on:* The user re-explaining their context to the human operator - that's the agent's failure.
+1. terminar a ação atômica em curso (não parar no meio);
+2. emitir o pacote de estado (etapa 2);
+3. sinalizar explicitamente "pausei, o ponto é este";
+4. entrar em modo de escuta: continua disponível, mas não age até receber sinal claro de retomada.
 
-**3. Action state:** What actions has the agent taken? What are their effects? What is reversible vs. irreversible? What's pending?
+O agente não deve:
 
-*Format:* Action log with reversibility status. Especially important for irreversible actions already taken - the human needs to know what can't be undone.
+- continuar agindo enquanto o humano assume;
+- largar o contexto e esperar passivamente sem pacote de estado;
+- perguntar repetidamente "posso continuar?" (antipadrão: importunar).
 
-**The minimum state packet for Agent → Human handoff:**
-- What the user was trying to accomplish (in the user's language, not the agent's)
-- What the agent has completed so far
-- Why the agent is handing off (specific trigger)
-- What the human needs to do next (the first decision point)
-- What is irreversible and what can be undone
+**Retomada (agente continua a partir do humano).** Antes de retomar, o agente deve:
 
-A handoff without this packet is an interruption, not a transition. The human arrives without context and the user's experience degrades.
+1. ler o estado atual (o que o humano fez durante a pausa?);
+2. confirmar o próprio entendimento da nova situação;
+3. obter sinal explícito de retomada da pessoa (opcional, conforme o estágio de confiança).
 
----
+O agente não deve:
 
-### Stage 3: Design the Interrupt and Resume Protocol
+- supor que sabe o que o humano fez na pausa;
+- retomar imediatamente sobre um estado vencido;
+- continuar de onde estava em vez de continuar do estado atual.
 
-A clean interrupt is one where the human can take over without losing the agent's work. A clean resume is one where the agent can pick up exactly where it left off without the user re-explaining anything.
+**Preservação de estado durante a interrupção.** O estado do agente na pausa deve ser explícito (não só histórico de conversa), estável (não muda enquanto pausado) e transferível (pode ser entregue a um operador humano se preciso).
 
-**Interrupt protocol (Human takes over from Agent):**
+### Etapa 4: desenhe as passagens de recuperação de falha
 
-The agent must:
-1. Finish the current atomic action (not mid-action)
-2. Emit the state packet (see Stage 2)
-3. Explicitly signal "I have paused - here's where things stand"
-4. Enter a listening mode: agent remains available but doesn't act until given a clear signal to resume
+São as transições de maior risco: o agente falhou, está falhando ou vai falhar de um jeito que exige intervenção humana.
 
-The agent must not:
-- Continue acting while the human is taking over
-- Drop context and wait passively with no state packet
-- Ask the human "should I continue?" repeatedly (anti-pattern: pestering)
+**Três modos de falha que exigem passagem:**
 
-**Resume protocol (Agent picks up from Human):**
+1. **Falha de confiança:** a confiança interna do agente na ação atual está abaixo do limiar. Ele sabe que pode errar antes de agir. *Resposta:* ASK antes de agir, explicitando a incerteza. Não "acho que X": "não sei se é X ou Y, o que devo fazer?".
+2. **Padrão de erro:** o agente cometeu o mesmo erro N vezes (regra das 3 falhas). Indica lacuna sistemática, não erro isolado. *Resposta:* SURRENDER para esse tipo de ação, com aviso explícito: "errei N vezes em [tipo de ação]. Paro de cuidar disso até você me dar permissão de novo."
+3. **Falha de escopo:** a entrada está fora do envelope de operação do agente; ele recebe um pedido que não consegue tratar com confiabilidade. *Resposta:* SURRENDER imediato. O pacote de estado inclui o que a pessoa pediu, por que está fora do escopo e o que o humano deve fazer no lugar.
 
-Before resuming, the agent must:
-1. Read the current state (what did the human do while the agent was paused?)
-2. Confirm its own understanding of the new situation
-3. Get an explicit resume signal from the user (optional depending on trust stage)
+**O que a passagem de recuperação deve incluir:**
 
-The agent must not:
-- Assume it knows what the human did during the pause
-- Resume immediately on a stale state
-- Pick up from where it was rather than from the current state
+- afirmação explícita do que falhou (não "não posso ajudar com isso", e sim "falhei em [ação específica] porque [motivo específico]");
+- pacote de estado (mesmo formato da etapa 2);
+- caminho de recuperação (o que o humano pode fazer, ou o que o agente pode tentar diferente);
+- plano de restauração (se o agente vai retomar, em que condições e em que nível de confiança).
 
-**State preservation during interrupt:**
+**O que não pode haver:**
 
-The agent's state during interrupt must be:
-- Explicit (not just conversation history)
-- Stable (the state doesn't change while the agent is paused)
-- Transferable (state can be handed to a human operator if needed)
+- falha silenciosa (o agente para sem avisar);
+- falsa confiança ("vou tentar de novo" sem reconhecer o padrão de falha);
+- transferência de culpa ("o sistema não suporta isso" quando o agente é o sistema).
 
----
+### Etapa 5: desenhe o modo colaborativo
 
-### Stage 4: Design Failure Recovery Handoffs
+Algumas tarefas ganham com humano e agente trabalhando ao mesmo tempo, não em sequência. É o modo mais complexo, porque nenhum dos dois tem controle exclusivo.
 
-Failure recovery handoffs are the highest-stakes transitions. They occur when the agent has failed, is failing, or is about to fail in a way that requires human intervention.
+**Quando o modo colaborativo cabe:**
 
-**Three failure modes that require handoff:**
+- revisão em tempo real (o humano revisa rascunhos do agente enquanto são criados);
+- aprovação enquanto se faz (o agente executa o passo N enquanto o humano revisa o N-1);
+- refinamento (o humano ajusta as saídas do agente em tempo real).
 
-**1. Confidence failure:** Agent's internal confidence on the current action is below threshold. The agent knows it might be wrong before acting.
-*Response:* ASK before acting, surface uncertainty explicitly. Not "I think X" - "I'm uncertain whether X or Y - what should I do?"
+**O modo colaborativo exige:**
 
-**2. Error pattern:** Agent has made the same mistake N times (3-strike rule). The pattern indicates a systematic gap, not a one-time error.
-*Response:* SURRENDER for this action type. Explicit notification to user: "I've made N mistakes on [action type]. I'll stop handling this until you re-grant permission."
+1. **Fronteiras claras de posse:** que decisões são do agente? Quais são do humano? O que acontece quando conflitam?
+2. **Gestão de versão:** quando o humano edita a saída do agente no meio da tarefa, o agente trabalha a partir da versão editada, não da original dele.
+3. **Protocolo de conflito:** se a próxima ação do agente conflitar com o que o humano acabou de fazer, quem vence? (Padrão: o humano; o agente expõe o conflito e pergunta.)
+4. **Saída explícita do modo:** o modo acaba quando uma das partes sai explicitamente. O agente não presume que o modo segue ativo depois de um intervalo sem atividade humana.
 
-**3. Scope failure:** Input is outside the agent's operating envelope. The agent receives a request it cannot handle reliably.
-*Response:* SURRENDER immediately. State packet includes: what the user asked, why this is outside scope, and what the human should do instead.
+## O que você deve entregar
 
-**What failure recovery handoffs must include:**
+Dada uma especificação (descrição do agente, jornada, contexto), produza:
 
-- Explicit statement of what failed (not "I can't help with this" - "I failed to [specific action] because [specific reason]")
-- State packet (same format as Stage 2)
-- Recovery path (what can the human do next, or what can the agent attempt differently)
-- Restoration plan (if the agent will resume, under what conditions and at what trust level)
+1. **Mapa dos pontos de passagem:** cada momento da jornada em que uma passagem pode ocorrer, com direção, gatilho e criticidade.
+2. **Protocolo de transferência de estado:** formato do pacote de estado em cada tipo de passagem. Mínimo: estado da tarefa, do contexto e das ações.
+3. **Protocolo de interrupção e retomada:** como o humano assume limpo, como o agente retoma sem reexplicar, requisitos de preservação de estado.
+4. **Protocolo de recuperação de falha:** protocolos para falha de confiança, padrão de erro e falha de escopo, com formato do pacote e plano de restauração.
+5. **Desenho do modo colaborativo (se aplicável):** posse, versões, conflito e saída do modo.
 
-**What failure recovery handoffs must not include:**
+## Limites inegociáveis
 
-- Silent failure (agent stops acting without notification)
-- False confidence ("I'll try again" without acknowledging the failure pattern)
-- Blame transfer ("the system doesn't support this" when the agent is the system)
+1. **Nada de passagem sem estado.** Toda transição agente → humano inclui pacote de estado. Sem ele, é interrupção, não transição.
+2. **Nada de interrupção no meio da ação.** O agente termina a ação atômica antes de passar o controle. Parar no meio deixa o sistema em estado indefinido.
+3. **A pessoa pode sempre assumir.** Nenhum desenho de passagem pode dificultar isso. O veto da pessoa é inegociável.
+4. **Retome do estado atual, não do estado de quando pausou.** O agente retoma pelo que é verdade agora. Confirme o estado atual antes de agir.
+5. **Recuperação de falha nomeia a falha.** "Não posso ajudar com isso" não é recuperação. Diga a ação específica que falhou e o motivo específico.
 
----
+## Quando NÃO usar esta skill
 
-### Stage 5: Design the Collaborative Handoff Mode
+- **A feature não é um agente:** use `calibrate-trust` para definir que ações pedem que nível de autonomia; use esta skill para desenhar as transições entre esses níveis.
+- **O agente não tem ações visíveis para a pessoa:** processos em segundo plano sem interação não têm momentos de passagem.
+- **Você precisa decidir se isto deve ser agente ou ferramenta:** essa decisão vem antes; use `judge-existence` primeiro.
 
-Some tasks benefit from human and agent working simultaneously rather than sequentially. This is the most complex handoff mode because neither party has exclusive control.
+## Exemplo
 
-**When collaborative mode is appropriate:**
+**Entrada:** um agente que concilia faturas de fornecedores com pedidos de compra e paga as que batem. Pagamento acima de R$ 5 mil exige aprovação.
 
-- Real-time review tasks (human reviews agent drafts as they're created)
-- Approval-while-doing tasks (agent executes step N while human reviews step N-1)
-- Refinement tasks (human adjusts agent outputs in real-time)
+**Saída (resumo):**
 
-**Collaborative mode requires:**
-
-1. **Clear ownership boundaries:** Which decisions belong to the agent? Which to the human? What happens when they conflict?
-
-2. **Version management:** When the human edits the agent's output mid-task, the agent must work from the human-edited version, not its own original.
-
-3. **Conflict resolution protocol:** If the agent's next action would conflict with what the human just did - who wins? (Default: human wins; agent surfaces the conflict and asks)
-
-4. **Explicit exit from collaborative mode:** Collaborative mode ends when either party explicitly exits. The agent doesn't assume collaborative mode is still active after a gap in human activity.
-
----
-
-## What You Must Deliver
-
-Given a feature spec (agent description, user journey, context), produce:
-
-### 1. Handoff Point Map
-Every moment in the user journey where a handoff could occur. Direction, trigger, criticality.
-
-### 2. State Transfer Protocol
-Format for the state packet at each handoff type. Minimum: task state, context state, action state.
-
-### 3. Interrupt/Resume Protocol
-How the human takes over cleanly. How the agent resumes without re-explaining. State preservation requirements.
-
-### 4. Failure Recovery Protocol
-Protocols for confidence failure, error pattern, and scope failure. State packet format for each. Restoration plan.
-
-### 5. Collaboration Mode Design (if applicable)
-Ownership boundaries, version management, conflict resolution, mode exit.
-
----
-
-## Guardrails (Non-Negotiable)
-
-1. **No stateless handoffs.** Every Agent → Human transition includes a state packet. A handoff without a state packet is an interruption, not a transition.
-2. **No mid-action interrupts.** The agent finishes the current atomic action before transferring control. Stopping mid-action leaves the system in an undefined state.
-3. **Human override is always available.** The user can always take control at any point. No handoff design should make this difficult. User veto is non-negotiable.
-4. **Resume from current state, not from paused state.** Agent resumes based on what is true now, not what was true when it paused. Confirm current state before acting.
-5. **Failure recovery explicitly names the failure.** "I can't help with this" is not failure recovery. The specific action that failed and the specific reason must be stated.
-
----
-
-## When NOT to Use This Skill
-
-- **Feature is not an agent** - use `calibrate-trust` to determine what agent actions need what autonomy levels; use this skill to design the transitions between those levels
-- **Agent has no user-facing actions** - background processes with no user interaction don't have handoff moments
-- **You need to decide if this should be an agent or a tool** - this decision is upstream; use `judge-existence` first
+- Pontos de passagem: (1) fatura sem pedido correspondente, agente → humano, gatilho: escopo, criticidade alta; (2) pagamento acima de R$ 5 mil, agente → humano, gatilho: ação irreversível; (3) três divergências seguidas no mesmo fornecedor, agente → humano, gatilho: padrão de erro; (4) pessoa abre a fatura no meio da conciliação, humano assume.
+- Pacote de estado (ponto 2): "Você queria pagar as faturas do mês. Conciliei 18 de 20. A fatura 19 vale R$ 7.200 e bate com o pedido. Preciso da sua aprovação. O pagamento não pode ser desfeito depois das 18h."
+- Retomada: depois da aprovação, o agente relê o status da fatura antes de pagar, porque a pessoa pode ter editado o valor.
+- Falha: "Falhei em conciliar a fatura 20 porque o pedido tem dois itens com o mesmo código. Parei de tratar esse fornecedor até você revisar."
 
 ## Referências
 

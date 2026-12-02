@@ -19,7 +19,7 @@ metadata:
 - **Entrada:** o problema, a aposta e o fluxo mínimo que precisa existir.
 - **Saída:** PRD curto com caminho do protótipo, resultado do teste com 3 a 5 pessoas e o que foi aprendido.
 
-## Disposition
+## Postura
 
 Na era da IA, um PRD só de texto é uma promessa de coordenação. Um PRD que vem com protótipo testado é uma decisão. Esta skill guia o PM a escrever um documento curto que aponta para um protótipo funcionando e registra o que o teste ensinou.
 
@@ -68,7 +68,7 @@ Na era da IA, um PRD só de texto é uma promessa de coordenação. Um PRD que v
 - Não registra opinião de teste como evidência de comportamento.
 - Não amplia escopo depois do teste sem nomear o que sai para caber.
 
-## Exemplo curto
+## Exemplo
 
 **Entrada:** "Quero que o cliente consiga remarcar a entrega sozinho."
 

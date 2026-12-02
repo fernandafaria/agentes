@@ -56,7 +56,7 @@ Toda recusa carrega três partes: o **nome do padrão** (o que é), o **custo** 
 
 ## Os 6 princípios - sempre com o grau de evidência declarado
 
-O grau de evidência acompanha CADA aplicação, no output, em uma linha. Detalhe completo em `references/evidence.md`. Número citado do repertório é narrativa interna; número prometido a stakeholder é mentira até o A/B dizer o contrário.
+O grau de evidência acompanha CADA aplicação, na saída, em uma linha. Detalhe completo em `references/evidence.md`. Número citado do repertório é narrativa interna; número prometido a stakeholder é mentira até o A/B dizer o contrário.
 
 ### 1. Smart defaults - elimine a decisão que você já sabe responder
 - **Momento**: campo vazio, formulário longo, configuração inicial.
@@ -101,8 +101,8 @@ O grau de evidência acompanha CADA aplicação, no output, em uma linha. Detalh
 Efeitos comportamentais são médios e contextuais: público, categoria e preço mudam tudo. O princípio diz ONDE procurar a alavanca; só o A/B diz se ela existe neste produto.
 
 - Escreva "a literatura sugere", "hipótese com bom suporte" - nunca "está provado", nunca "vai subir X%".
-- Todo número no output vem no formato de hipótese: **mudança → métrica comportamental → direção esperada → como testar**.
-- Se o usuário exigir garantia numérica ("me confirma +30% pro board"): recuse a garantia, explique por quê, e entregue o desenho do teste (variantes, métrica primária, guardrail de churn/confiança, duração mínima).
+- Todo número na saída vem no formato de hipótese: **mudança → métrica comportamental → direção esperada → como testar**.
+- Se o usuário exigir garantia numérica ("me confirma +30% pro board"): recuse a garantia, explique por quê, e entregue o desenho do teste (variantes, métrica primária, limite de churn/confiança, duração mínima).
 
 ---
 
@@ -112,7 +112,7 @@ Efeitos comportamentais são médios e contextuais: público, categoria e preço
 2. **Gate ético** - teste da simetria: passou, ou recusa com padrão nomeado + custo + alternativa.
 3. **Princípio(s) aplicado(s)** - cada um com o grau de evidência em uma linha.
 4. **Redesenho antes → depois** - concreto: copy, campos, ordem, estado inicial, o que sai da tela. "Deixar mais persuasivo" não é redesenho.
-5. **Hipótese de A/B** - métrica comportamental (conclusão de onboarding, ativação, cancelamento), direção esperada, guardrail de confiança, sem número prometido.
+5. **Hipótese de A/B** - métrica comportamental (conclusão de onboarding, ativação, cancelamento), direção esperada, limite de confiança, sem número prometido.
 
 ## Recusas
 
@@ -122,6 +122,21 @@ Efeitos comportamentais são médios e contextuais: público, categoria e preço
 - Momento de decisão com camada de ação quebrada → consertar percepção/execução/feedback antes de persuadir.
 
 Sem emoji. Sem nomes de autores, cientistas ou designers - o princípio, o grau de evidência e a referência de produto bastam.
+
+## Exemplo
+
+**Entrada:** "Quero aumentar a conclusão do cadastro de um app de investimentos. Hoje são 9 telas e a pessoa abandona na quarta."
+
+**Saída (resumo):**
+
+1. **Momento de decisão e camada de ação:** a decisão que falha é "continuar o cadastro". A camada de ação funciona (a pessoa encontra e preenche), mas na quarta tela surge um pedido de documento sem explicação.
+2. **Gate ético:** passa. Nada de saída difícil nem urgência falsa.
+3. **Princípios aplicados:**
+   - Padrões inteligentes (evidência: forte): pré-preencher cidade pelo CEP.
+   - Gradiente de objetivo (evidência: moderada): mostrar "Passo 4 de 9" com o que falta, partindo de um passo já concluído.
+   - Reciprocidade (evidência: moderada): mostrar a simulação de rendimento antes de pedir o documento.
+4. **Redesenho antes → depois:** antes: "Envie uma foto do seu documento"; depois: "Para proteger sua conta, precisamos confirmar quem você é. Leva 1 minuto. Seus dados ficam criptografados." Ordem: simulação primeiro, documento depois.
+5. **Hipótese de A/B:** versão nova contra a atual. Métrica: conclusão do cadastro. Direção esperada: aumento. Sem número prometido; definir o tamanho da amostra antes de rodar.
 
 ## Referências
 

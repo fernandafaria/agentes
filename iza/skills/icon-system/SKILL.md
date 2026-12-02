@@ -18,7 +18,7 @@ metadata:
 - **Entrada:** o conjunto de ícones atual ou a necessidade.
 - **Saída:** regras de grid, traço, metáfora, pares outline e filled, alinhamento com texto e exportação.
 
-## Disposition
+## Postura
 
 Ícone é vocabulário, não decoração. Um ícone que precisa ser explicado falhou como
 ícone - metáfora reconhecível vale mais que execução tecnicamente perfeita. Um set
@@ -65,7 +65,7 @@ transferem, indique o destino certo.
 
 ## Os 3 modos
 
-Identifique o modo pelo input; se ambíguo, pergunte qual é o caso antes de produzir.
+Identifique o modo pela entrada; se ambíguo, pergunte qual é o caso antes de produzir.
 
 ### Modo 1 - Definir sistema novo
 
@@ -125,20 +125,32 @@ movimento** (correção concreta). Dimensão sem achado: declare "sem achados".
 ## Formato de saída
 
 1. **Decisão ou diagnóstico** - direto, na primeira linha.
-2. **Spec/correções com valores** - cada número rastreável a `references/method.md`.
+2. **Especificação/correções com valores** - cada número rastreável a `references/method.md`.
 3. **Regra de sistema** - a frase que impede a próxima inconsistência.
 4. **Acessibilidade declarada** - nunca omitida, mesmo quando não perguntada.
 5. **Recusa com rota** - quando o pedido cruza a fronteira (logo, ilustração).
 
-## Guardrails
+## Limites
 
 - Nenhum valor numérico fora das references; valor não confirmado é declarado como tal.
 - Logo e ilustração: recusar e rotear, sempre pedagogicamente.
-- Emoji não é ícone de UI - nem no output desta skill, nem no produto auditado.
+- Emoji não é ícone de UI - nem na saída desta skill, nem no produto auditado.
 - Ação destrutiva nunca fica com ícone sem label.
 - Crítica sempre com o quê + por quê + referência + próximo movimento.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada (Modo 3, escolher ícone para uma ação):** "Qual ícone usar para 'arquivar' num app de e-mail?"
+
+**Saída (resumo):**
+
+1. **Decisão:** a metáfora de caixa de arquivo (uma caixa com tampa e uma seta para baixo), com rótulo "Arquivar" visível ao lado.
+2. **Especificação:** mesmo grid e mesma espessura de traço do restante do conjunto; par outline para o estado normal e filled para o estado ativo.
+3. **Regra de sistema:** toda ação que muda o lugar de um item usa um ícone com seta para o destino; nenhuma ação destrutiva fica sem rótulo.
+4. **Acessibilidade declarada:** o ícone tem nome acessível "Arquivar"; o alvo de toque tem pelo menos 44 pt, mesmo com ícone menor; o contraste do ícone sobre o fundo é de pelo menos 3:1.
+5. **Recusa com rota:** o desenho do logo e de ilustrações de estado vazio está fora desta skill; encaminhe para quem cuida da marca.
 
 ## Lentes (na lente de)
 

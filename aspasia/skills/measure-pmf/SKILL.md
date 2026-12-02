@@ -18,156 +18,175 @@ metadata:
 - **Entrada:** respostas da pesquisa de 'muito desapontado' e/ou curvas de retenção por coorte, por segmento.
 - **Saída:** qual segmento tem encaixe, qual está perto, qual não tem e o próximo passo para cada um.
 
-## What is PMF (the operational definition)
+## O que é encaixe produto-mercado (a definição operacional)
 
-Product-market fit is when customers **need your product, not just want it**. Operationally:
+Encaixe produto-mercado (PMF) é quando clientes **precisam do seu produto, não só querem**. Na prática:
 
-1. **At least 40% of your target segment would be "very disappointed" if your product disappeared.** This is the signal of necessity.
-2. **Your retention curve by cohort has flattened** - people don't just try you, they come back repeatedly.
-3. **These two signals are specific to a market segment**, not your whole market (you may have PMF in enterprise, not SMB; in US, not EU).
+1. **Pelo menos 40% do seu segmento-alvo ficaria "muito decepcionado" se o produto sumisse.** É o sinal de necessidade.
+2. **A curva de retenção por coorte se achatou:** as pessoas não só experimentam, voltam repetidamente.
+3. **Os dois sinais são de um segmento de mercado específico**, não do mercado inteiro (você pode ter PMF em empresas grandes e não em pequenas; no Brasil e não na Europa).
 
-PMF is not:
-- High NPS (satisfaction is not necessity)
-- Growth rate (growth without PMF is unsustainable)
-- Feature adoption (usage is not retention)
-- Funding milestone (capital doesn't signal market pull)
+PMF não é:
 
-## The two-track approach
+- NPS alto (satisfação não é necessidade);
+- taxa de crescimento (crescer sem PMF não se sustenta);
+- adoção de função (uso não é retenção);
+- marco de investimento (capital não indica atração do mercado).
 
-### Track 1: Survey Signal (Necessity)
+## A abordagem em duas trilhas
 
-**The question:** "How would you feel if you could no longer use [product]?"
+### Trilha 1: sinal de pesquisa (necessidade)
 
-- Very disappointed → signal of PMF (this is what you're measuring)
-- Somewhat disappointed → product has value but is replaceable
-- Not disappointed → no PMF signal in this segment
+**A pergunta:** "Como você se sentiria se não pudesse mais usar [produto]?"
 
-**Why it works:** Measures necessity, not satisfaction. A customer can be satisfied with many products but only truly *need* one.
+- Muito decepcionado → sinal de PMF (é isto que se mede).
+- Um pouco decepcionado → o produto tem valor, mas é substituível.
+- Nada decepcionado → sem sinal de PMF neste segmento.
 
-**Process:**
-1. Survey existing users monthly or quarterly
-2. Ask the single question above
-3. Categorize into those 3 buckets
-4. Calculate % "very disappointed" per segment (persona, geography, use case, price tier, buyer type)
-5. If >40% in a segment = that segment has PMF; <40% = more work needed
-6. Identify reasons why those who aren't "very disappointed" aren't - feature gap? wrong persona? bad onboarding?
+**Por que funciona:** mede necessidade, não satisfação. Uma pessoa pode estar satisfeita com muitos produtos, mas só *precisa* de um.
 
-### Track 2: Retention Signal (Behavior)
+**Processo:**
 
-**The metric:** Cohort retention curve at key action frequency.
+1. Pesquise quem já usa, todo mês ou trimestre.
+2. Faça a pergunta única acima.
+3. Classifique nas 3 faixas.
+4. Calcule o % "muito decepcionado" por segmento (perfil, geografia, caso de uso, faixa de preço, tipo de comprador).
+5. Se passa de 40% num segmento, esse segmento tem PMF; abaixo de 40%, falta trabalho.
+6. Identifique por que quem não está "muito decepcionado" não está: falta de função? Perfil errado? Onboarding ruim?
 
-- Define the **key action** = the behavior that signals the customer got value (saved post on Pinterest, ordered food on Grubhub, sent email on Superhuman)
-- Build a **cohort retention curve** by date of first purchase/sign-up
-- Plot % of that cohort who repeated the key action at Day 7, 30, 60, 90, 180
-- Compare the curve shape to your category benchmark
-- If curve **flattens** = retention signal of PMF; if it **continues to drop** = product-market mismatch
+### Trilha 2: sinal de retenção (comportamento)
 
-**Why it works:** Retention reveals truth that satisfaction surveys hide. It's behavioral, not declarative.
+**A métrica:** curva de retenção por coorte na frequência da ação-chave.
 
-**Process:**
-1. Identify key action per product/segment
-2. Pull cohort data monthly
-3. Track retention curve
-4. Compare to published benchmarks (e.g., SaaS B2B 12-month cohort retention is typically 60-70% if PMF exists; consumer is lower)
-5. If curve flattens = PMF signal in that segment
+- Defina a **ação-chave**: o comportamento que indica que a pessoa teve valor (salvar um item numa rede de inspiração, pedir comida num app de entrega, enviar um e-mail num cliente de e-mail).
+- Monte a **curva de retenção por coorte** pela data da primeira compra ou cadastro.
+- Plote o % da coorte que repetiu a ação-chave nos dias 7, 30, 60, 90 e 180.
+- Compare o formato da curva com a referência da sua categoria.
+- Se a curva **achata**, é sinal de retenção de PMF; se **continua caindo**, há descompasso produto-mercado.
 
-## How to synthesize both tracks
+**Por que funciona:** retenção revela a verdade que pesquisa de satisfação esconde. É comportamental, não declarativa.
 
-**You don't need both signals to be perfect.**
+**Processo:**
 
-- Early stage (Seed) → Survey signal is enough (you may not have enough history for retention curves)
-- Growth stage (Series A+) → Retention signal is must-have; survey validates which segment to focus
-- Late stage (Series B+) → Both signals by segment, informing segment selection and product decisions
+1. Identifique a ação-chave por produto e segmento.
+2. Puxe os dados de coorte todo mês.
+3. Acompanhe a curva de retenção.
+4. Compare com referências publicadas do seu setor, tratando-as como ordem de grandeza, não como meta.
+5. Se a curva achata, há sinal de PMF nesse segmento.
 
-**The synthesis:**
-- If Survey = PMF (40%+) AND Retention = PMF (flattened) → **confidence in segment, scale it**
-- If Survey = PMF AND Retention = unclear → **early stage dynamics, keep measuring retention**
-- If Retention = PMF AND Survey < 40% → **retention in one cohort is flattening, but newer users don't feel necessity yet; targeted onboarding/product work**
-- If neither = PMF → **no signal yet, double-down on market clarity, may need pivot**
+## Como sintetizar as duas trilhas
 
-## What to do with the measurement
+**Você não precisa que os dois sinais sejam perfeitos.**
 
-Once you've measured PMF by segment:
+- Estágio inicial (semente): o sinal da pesquisa basta (pode não haver histórico para curvas).
+- Estágio de crescimento (série A em diante): a retenção é obrigatória; a pesquisa valida em qual segmento focar.
+- Estágio tardio (série B em diante): os dois sinais por segmento, orientando a escolha de segmento e as decisões de produto.
 
-### Product Prioritization
+**A síntese:**
 
-Ask: "Which features move the needle on 'very disappointed'?" or "Which features increase key action frequency?"
+- Pesquisa = PMF (40% ou mais) E retenção = PMF (achatada) → **confiança no segmento, escale.**
+- Pesquisa = PMF E retenção indefinida → **dinâmica de estágio inicial, siga medindo retenção.**
+- Retenção = PMF E pesquisa abaixo de 40% → **a retenção de uma coorte está achatando, mas quem chegou depois ainda não sente necessidade; trabalho de onboarding e produto direcionado.**
+- Nenhum dos dois = PMF → **ainda sem sinal; reforce a clareza de mercado, talvez seja preciso mudar de rumo.**
 
-Only add to roadmap:
-- Features that increase "very disappointed" signal in a segment below 40%
-- Features that improve retention curve slope in a segment approaching PMF
-- Features that protect PMF in a segment that has it
+## O que fazer com a medição
 
-Avoid:
-- Features that nobody asking for (building without signal)
-- Features that sound cool but don't map to PMF signal
-- Features that dilute focus from the segment closest to PMF
+Com o PMF medido por segmento:
 
-### Go-to-Market Prioritization
+### Priorização de produto
 
-Ask: "Which segment(s) should we go-to-market in?"
+Pergunte: "que funções movem o 'muito decepcionado'?" ou "que funções aumentam a frequência da ação-chave?"
 
-Rank by:
-1. Segments with >40% "very disappointed" (PMF exists, scale here)
-2. Segments approaching 30-40% (double down with messaging/feature fixes)
-3. Segments <20% (need pivot or abandon for now)
+Só entram no roadmap:
 
-### Roadmap Planning
+- funções que elevam o sinal "muito decepcionado" num segmento abaixo de 40%;
+- funções que melhoram a inclinação da curva de retenção num segmento perto de PMF;
+- funções que protegem o PMF num segmento que já o tem.
 
-Before planning a quarter, ask:
-- "Did PMF % move? In which segments?"
-- "Did retention curves improve?"
-- "Which segment should we enter next based on PMF progress?"
+Evite:
 
-Use PMF metrics (not hunches) to drive quarterly goals.
+- funções que ninguém pede (construir sem sinal);
+- funções que soam legais, mas não se ligam ao sinal de PMF;
+- funções que diluem o foco do segmento mais próximo de PMF.
 
-## Rules
+### Priorização de go-to-market
 
-**DO:**
-- Measure PMF monthly or quarterly, same methodology every time
-- Segment by meaningful dimensions (persona, geography, use case, price tier)
-- Compare your cohort retention to published benchmarks
-- Track the survey trend over time (40% in Feb → 45% in April → indicate movement)
-- Recalibrate your "key action" definition as product evolves
-- Name specific segments that have / don't have PMF
-- Bias toward survey early (Seed), bias toward retention late (Series A+)
-- Use PMF measurement to kill ideas fast (if it doesn't move the signal, don't build)
+Pergunte: "em que segmentos devemos entrar no mercado?" Ordene por:
 
-**DON'T:**
-- Report "average PMF across market" - always segment
-- Confuse high NPS with PMF signal
-- Skip the survey because "we have retention data" (survey reveals why retention happens)
-- Use survey answers that aren't "very disappointed" as signals
-- Claim PMF without showing the data (survey %, cohort curve, segment clarity)
-- Wait for "perfect data" before acting (imperfect signal > no signal)
-- Change the key action definition mid-quarter without explanation
-- Launch go-to-market in a segment with <25% "very disappointed"
+1. segmentos com mais de 40% "muito decepcionado" (PMF existe, escale aqui);
+2. segmentos entre 30 e 40% (reforce com mensagem e correções de função);
+3. segmentos abaixo de 20% (precisam de mudança de rumo ou abandono por ora).
 
-## Success signals
+### Planejamento de roadmap
 
-You're doing this right if:
+Antes de planejar um trimestre, pergunte:
 
-- Team can articulate which segment(s) have PMF and which don't, from memory
-- Product roadmap is explicitly locked to moving PMF signals in specific segments
-- Monthly review includes "here's how PMF % moved" + "here's why"
-- Go-to-market budget is allocated toward segments with highest PMF signal
-- You've killed at least one feature this quarter because it didn't move PMF signal
-- You're tracking cohort retention curves by segment, not just "overall"
-- Survey is run on a predictable cadence (monthly minimum)
-- New hire onboarding includes "here's our PMF by segment, here's how we measure it"
+- "O % de PMF se moveu? Em quais segmentos?"
+- "As curvas de retenção melhoraram?"
+- "Em que segmento devemos entrar a seguir, dado o avanço do PMF?"
 
-## Exclusions
+Use métricas de PMF (não palpites) para orientar as metas do trimestre.
 
-This skill is NOT for:
-- Marketing copy (this is operational clarity, not positioning)
-- Explaining why competitors don't have PMF (focus on your own)
-- Forecasting churn without retention data (measure observed, not predicted)
-- One-off surveys that aren't repeated monthly (need trend, not snapshot)
-- PMF in verticals you haven't entered yet (only measure where you have users)
+## Regras
 
-## How you know it's working
+**FAÇA:**
 
-When a founder can show a visitor the survey data ("40% very disappointed"), the cohort curve ("retention flattens at month 3"), and say which segment owns PMF ("US enterprise has PMF, SMB is approaching, we're not in Europe yet") - that's clarity. Clarity beats speed every time.
+- Meça PMF todo mês ou trimestre, com a mesma metodologia.
+- Segmente por dimensões que importam (perfil, geografia, caso de uso, faixa de preço).
+- Compare a retenção das suas coortes com referências publicadas.
+- Acompanhe a tendência da pesquisa (40% em fevereiro → 45% em abril indica movimento).
+- Recalibre a definição de "ação-chave" quando o produto evoluir.
+- Nomeie os segmentos que têm e os que não têm PMF.
+- Dê peso à pesquisa no início (semente) e à retenção depois (série A em diante).
+- Use a medição para matar ideias rápido (se não move o sinal, não construa).
+
+**NÃO FAÇA:**
+
+- Reportar "PMF médio do mercado": sempre segmente.
+- Confundir NPS alto com sinal de PMF.
+- Pular a pesquisa porque "temos dados de retenção" (a pesquisa revela o porquê da retenção).
+- Usar respostas que não são "muito decepcionado" como sinal.
+- Afirmar PMF sem mostrar os dados (% da pesquisa, curva de coorte, clareza de segmento).
+- Esperar "dado perfeito" para agir (sinal imperfeito vale mais que nenhum sinal).
+- Mudar a definição da ação-chave no meio do trimestre sem explicar.
+- Lançar go-to-market num segmento com menos de 25% "muito decepcionado".
+
+## Sinais de que está certo
+
+- O time diz de memória quais segmentos têm PMF e quais não têm.
+- O roadmap está explicitamente preso a mover sinais de PMF em segmentos específicos.
+- A revisão mensal inclui "assim o % de PMF se moveu" e "por quê".
+- O orçamento de go-to-market vai para os segmentos com sinal de PMF mais forte.
+- Você matou pelo menos uma função neste trimestre porque não movia o sinal.
+- Você acompanha curvas de retenção por segmento, não só "geral".
+- A pesquisa roda numa cadência previsível (no mínimo mensal).
+- O onboarding de quem entra no time inclui "este é o nosso PMF por segmento e é assim que medimos".
+
+## Exclusões
+
+Esta skill NÃO serve para:
+
+- texto de marketing (é clareza operacional, não posicionamento);
+- explicar por que concorrentes não têm PMF (foque no seu);
+- prever cancelamento sem dados de retenção (meça o observado, não o previsto);
+- pesquisas pontuais que não se repetem todo mês (precisa de tendência, não de retrato);
+- PMF em verticais onde você ainda não entrou (só meça onde há usuários).
+
+## Como saber que está funcionando
+
+Quando quem fundou consegue mostrar a um visitante os dados da pesquisa ("40% muito decepcionados"), a curva de coorte ("a retenção achata no mês 3") e dizer qual segmento tem PMF ("grandes empresas no Brasil têm, as pequenas estão chegando, ainda não estamos na Europa"), isso é clareza. Clareza vence velocidade sempre.
+
+## Exemplo
+
+**Entrada:** app de reservas de quadras esportivas. Pesquisa com 180 pessoas: 52 "muito decepcionadas" (29%). Por segmento: donos de quadra 41 de 70 (59%), jogadores avulsos 11 de 110 (10%). Retenção na semana 8: donos 58%, achatada desde a semana 5; jogadores 9%, ainda caindo.
+
+**Saída (resumo):**
+
+- Segmento com PMF: donos de quadra. Os dois sinais concordam: 59% muito decepcionados e curva achatada em 58%. Escale.
+- Segmento sem sinal: jogadores avulsos (10% e curva caindo). Não entre em go-to-market aqui agora.
+- Média geral de 29% esconde a divisão. Não reporte "29% de PMF".
+- Próximo passo: perguntar aos 11 jogadores "muito decepcionados" o que os distingue dos outros 99, antes de decidir se há um subsegmento.
+- Roadmap: só funções que aumentem a ação-chave dos donos (reservas confirmadas por semana).
 
 ## Lentes (na lente de)
 

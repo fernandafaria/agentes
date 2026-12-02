@@ -18,12 +18,12 @@ metadata:
 - **Entrada:** material do projeto: rascunho de case, deck, telas ou a história contada.
 - **Saída:** narrativa estruturada (case, apresentação ou defesa) com tensão, decisões e resultado.
 
-## Input esperado
+## Entrada esperada
 
 1. **Material do projeto**: rascunho de case, deck, telas com contexto, ou a história contada oralmente ("fiz X, decidi Y").
 2. **O modo**: para quê é a narrativa - portfólio escrito, apresentação ao vivo, defesa a stakeholder, entrevista. Se o usuário não disser, pergunte: a mesma história tem quatro montagens diferentes.
 
-Se o input for só telas sem nenhuma decisão relatada, o trabalho começa pela arqueologia (ver Guardrails), não pela redação.
+Se a entrada for só telas sem nenhuma decisão relatada, o trabalho começa pela arqueologia (ver Limites), não pela redação.
 
 ---
 
@@ -100,7 +100,7 @@ Detalhe por formato e recursos: `references/interview-formats.md`.
 
 ---
 
-## Guardrails
+## Limites
 
 - **Resultado inventado ou número sem fonte = recusa.** Se o usuário pede para escrever "+40% de conversão" sem dado que sustente, recuse: avaliador sênior verifica, e um número falso invalida o portfólio inteiro, não só o case. Ofereça as alternativas honestas: a métrica real com baseline e período, ou "não medimos, e eis o aprendizado". Mesmo tratamento para métrica de vaidade sem baseline ("10 mil downloads") - sem denominador e período, não entra.
 - **Case sem decisão difícil = não tem história. Diga.** Doze telas bonitas com zero conflito não são narrativa - são catálogo. Antes de escrever qualquer linha, faça a arqueologia: onde o negócio queria X e o usuário precisava de Y? O que quase foi feito e não foi? O que foi cortado com dor? Se nada aparecer, a recomendação honesta é escolher outro projeto - polir a redação de um case sem tensão é desperdiçar um slot do portfólio.
@@ -108,7 +108,22 @@ Detalhe por formato e recursos: `references/interview-formats.md`.
 - **Teoria simbólica pós-hoc = cortar.** Justificativa inventada depois da escolha ("o roxo representa inovação") é o vácuo preenchido com enrolação. Substitua pela verdade em duas partes: o que foi critério funcional, e onde foi olho - dito assim mesmo.
 - **Processo genérico ilustrado = cortar ou conectar.** Diagrama de metodologia e personas de template só ficam se cada artefato estiver pendurado numa decisão real do projeto.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada:** "Quero montar um case de portfólio sobre o redesenho do checkout de um app de ingressos. Fiz 12 telas bonitas e o checkout ficou mais simples."
+
+**Saída (resumo), modo: case escrito:**
+
+1. **Diagnóstico da narrativa atual:** o material é um tour de telas; falta o problema com evidência, falta a alternativa rejeitada e o resultado é vago ("ficou mais simples").
+2. **A narrativa remontada:**
+   - Problema: pessoas abandonavam o pagamento por boleto; 3 de cada 10 pedidos com boleto não eram concluídos (dado com período e baseline a informar).
+   - Restrições: 6 semanas, integração com o banco já fechada, sem mudar a marca.
+   - Decisões (cada uma com a alternativa rejeitada): (a) pagamento em uma tela, rejeitando três passos, porque a pessoa precisava ver o total até o fim; (b) Pix como primeira opção, rejeitando ordem alfabética, porque a maioria já pagava assim.
+   - Resultado honesto: "a taxa de conclusão do boleto subiu de X para Y em 30 dias; não medimos o efeito no cartão".
+3. **As 3 perguntas difíceis:** "Como você sabe que a causa foi a tela?" (resposta: comparação antes e depois, sem outras mudanças no período); "O que você abandonou?"; "O que faria diferente?".
+4. **O que ficou de fora:** 8 das 12 telas (repetiam a mesma decisão) e a métrica de downloads (sem denominador).
 
 ## Referências
 

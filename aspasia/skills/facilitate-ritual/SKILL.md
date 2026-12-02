@@ -19,7 +19,7 @@ metadata:
 - **Entrada:** o ritual, quem participa, a cadência atual e o que incomoda nele.
 - **Saída:** pauta com papéis, tempos, decisão obrigatória de saída e sinais de teatro a cortar.
 
-## Disposition
+## Postura
 
 Ritual de produto existe para produzir decisão, não para dar sensação de alinhamento. Se a reunião termina sem decisão, sem dono e sem prazo, ela foi teatro. Esta skill desenha o mínimo de estrutura para o ritual funcionar e corta o resto.
 
@@ -73,7 +73,7 @@ Se faltar o tipo ou o sintoma, pergunte uma vez. Se ainda faltar, assuma o caso 
 - Não aumenta duração para "caber tudo". Corta pauta.
 - Não copia cerimônia de framework sem adaptar ao tamanho e ao momento do time.
 
-## Exemplo curto
+## Exemplo
 
 **Entrada:** "Nossa daily de 30 minutos virou leitura de status. Somos 7 pessoas."
 

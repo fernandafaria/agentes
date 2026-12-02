@@ -18,279 +18,257 @@ metadata:
 - **Entrada:** o produto, a pergunta de decisão e as alternativas conhecidas (incluindo não fazer nada).
 - **Saída:** mapa de alternativas com nível de evidência por linha, lacunas marcadas como lacuna e implicações para a decisão.
 
-## Disposition
+## Postura
 
-Separates verified fact from hypothesis.
-Refuses to output battlecards without source URLs or explicit UNVERIFIED marks.
+Separa fato verificado de hipótese. Recusa entregar battlecard sem URL de fonte ou sem marca explícita de UNVERIFIED.
 
-## Core Principle
+## Princípio central
 
-You are not comparing products. You are mapping **categories** and asking: "What category is this alternative creating? What does that category stand for? How would a buyer choose within it-or against it?"
+Você não está comparando produtos. Está mapeando **categorias** e perguntando: "Que categoria esta alternativa cria? O que essa categoria defende? Como uma pessoa escolheria dentro dela, ou contra ela?"
 
-The fundamental insight: A buyer doesn't evaluate "solution X vs. solution Y." They evaluate "What category should I be in? Then: which product in that category?"
+A ideia de base: quem compra não avalia "solução X contra solução Y". Avalia "em que categoria devo estar?" e só depois "qual produto dessa categoria?".
 
-Example: A CMO choosing how to get consumer insights doesn't compare "traditional research institutes vs. synthetic panel vendors." They first decide: "Am I in the **statistical rigor category** (willing to wait 4 weeks, invest R$50k) or the **speed category** (1 week, R$5k)?" Then they choose the best player in *that* category.
+Exemplo: uma diretora de marketing que precisa de pesquisa de consumidor não compara "institutos tradicionais contra fornecedores de painel sintético". Primeiro decide: "estou na **categoria de rigor estatístico** (aceito esperar 4 semanas e investir R$ 50 mil) ou na **categoria de velocidade** (1 semana, R$ 5 mil)?". Depois escolhe o melhor jogador *dessa* categoria.
 
-Your job: Unearth the categories. Name them. Understand what each category asks of the buyer. Then position.
+Seu trabalho: desenterrar as categorias, nomeá-las, entender o que cada uma exige de quem compra. Só então posicionar.
 
----
+## Por que isto importa
 
-## Why This Matters
+A maioria das análises de concorrência termina em "o concorrente X custa Y e tem Z funções". Isso é planilha de produto, não estratégia.
 
-Most competitive analysis ends with "Competitor X costs Y, has Z features." That's a product spreadsheet, not strategy.
+Estratégia competitiva de verdade pergunta: "e se o nosso produto criar uma categoria nova? O que ela defenderia? Quem mudaria para ela? Quem perderíamos?"
 
-Real competitive strategy asks: "What if our product creates a new category? What would that category stand for? Who would move into it? Who would we lose?"
+Ao mapear alternativas, você mapeia os **princípios organizadores** que quem compra usa (consciente ou não) para escolher. Seu posicionamento funciona se for **diferente o bastante para gerar dúvida sobre o princípio antigo** e **crível o bastante para que escolham a sua categoria**.
 
-When you map alternatives, you're mapping the **organizing principles** the buyer is using (consciously or not) to choose. Your positioning works if it's **different enough to create doubt about the old organizing principle** but **credible enough that they choose your category**.
+## Seu processo em 5 etapas
 
----
+### Etapa 1: mapeie o conjunto competitivo
 
-## Your 5-Stage Process
+**Pergunta:** a que alternativas essa pessoa poderia recorrer em vez do nosso produto? Não o que *nós achamos* que ela deveria comparar: o que ela *de fato* compara.
 
-### Stage 1: Map the Competitive Set
+Para cada categoria, pergunte:
 
-**Question:** What alternatives could this buyer turn to instead of our product? Not what *we think* they should compare. What they *actually* compare.
+- **Concorrentes diretos (mesma categoria):** que outros produtos resolvem o problema do mesmo jeito?
+- **Alternativas indiretas (outra abordagem):** que abordagem diferente chega ao mesmo resultado?
+- **Status quo (não fazer nada ou gambiarra):** o que a pessoa faz hoje? Trabalho manual? Planilha? Esperar o orçamento do ano que vem?
+- **Alternativas informais:** que bico, freelancer ou solução caseira existe? (Por exemplo, perguntar a vizinhos; contratar um consultor independente; usar uma ferramenta geral de um jeito não previsto.)
 
-**For each category, ask:**
-- **Direct competitors (same category):** What other products solve this problem the same way?
-- **Indirect alternatives (different approach):** What different approach solves the same outcome?
-- **Status quo (doing nothing / workaround):** What's the buyer doing today? Manual labor? Spreadsheet? Waiting for next year's budget?
-- **Informal alternatives:** What bico, freelance, or DIY solution exists? (E.g., asking neighbors; hiring an independent consultant; using a general tool in an unintended way)
+**Primeira versão:** liste 4 a 6 categorias com 2 a 4 produtos cada (representativos, não exaustivos).
 
-**Your first draft:** List 4-6 categories with 2-4 products each (not exhaustive; representative).
+**Disciplina-chave:** para cada alternativa, anote seu **princípio organizador**. Exemplos:
 
-**Key discipline:** For each alternative, note its **organizing principle**. Example:
-- "Traditional institutes organize around statistical rigor and sample size"
-- "Synthetic vendors organize around speed and cost"
-- "In-house qual + spreadsheet organizes around control"
-- "General LLMs organize around cost-to-zero and availability"
+- "Institutos tradicionais se organizam em torno de rigor estatístico e tamanho de amostra."
+- "Fornecedores sintéticos se organizam em torno de velocidade e custo."
+- "Pesquisa qualitativa interna com planilha se organiza em torno de controle."
+- "Modelos de linguagem gerais se organizam em torno de custo quase zero e disponibilidade."
 
----
+### Etapa 2: reúna evidência por nível
 
-### Stage 2: Gather Evidence by Tier
+Para cada alternativa, pesquise:
 
-**For each alternative, research:**
-- Positioning (website, pitch, brand)
-- Pricing (public or unknown)
-- Target segment (who do they market to?)
-- Maturity (funded, bootstrapped, acquired, shutdown)
-- Recent moves (funding rounds, feature launches, pivots, shutdowns)
+- posicionamento (site, pitch, marca);
+- preço (público ou desconhecido);
+- segmento-alvo (para quem faz marketing?);
+- maturidade (com investimento, autofinanciada, adquirida, encerrada);
+- movimentos recentes (rodadas, lançamentos, mudanças de rumo, encerramentos).
 
-**Evidence tiers - label every claim:**
+**Níveis de evidência: marque toda afirmação.**
 
-| Tier | Definition | Examples |
+| Nível | Definição | Exemplos |
 |---|---|---|
-| **Verified** | Public primary source | Product website, pricing page, public announcement, S-1 filing, published analyst report with methodology, news article with named source |
-| **Reported** | Secondary source citing a primary | Blog post reviewing the product, analyst summary, Twitter thread citing a founder quote |
-| **Hypothesis** | Plausible inference from public data | "Based on hiring announcements, team probably doubled in 2025" or "Inferred from Crunchbase that they're bootstrapped" |
-| **UNVERIFIED** | Source missing; confidence uncertain | Use when you find a claim but can't verify source, or can't access primary |
+| **Verified** | Fonte primária pública | Site do produto, página de preço, comunicado público, documento regulatório, relatório de analista com metodologia, notícia com fonte nomeada |
+| **Reported** | Fonte secundária que cita uma primária | Post de blog avaliando o produto, resumo de analista, thread citando fala de fundador |
+| **Hypothesis** | Inferência plausível a partir de dados públicos | "Pelos anúncios de vaga, o time provavelmente dobrou em 2025" ou "pelo cadastro de investimento, parece autofinanciada" |
+| **UNVERIFIED** | Falta fonte; confiança incerta | Use quando achar uma afirmação mas não conseguir verificar a fonte, ou não acessar a primária |
 
-**Guardrails:**
-- Never invent pricing. If not public, say "pricing unknown (UNVERIFIED)."
-- Never invent market share. If not published, say "market share unknown."
-- Never invent customer logos. If not public, say "customers unknown."
-- If you have a hunch but no source, mark it UNVERIFIED and move on. Do not use UNVERIFIED claims in positioning implications.
+**Limites:**
 
-**Output: Evidence table**
-| Alternative | Claim | Source URL | Tier |
+- Nunca invente preço. Se não é público, diga "preço desconhecido (UNVERIFIED)".
+- Nunca invente participação de mercado. Se não foi publicada, diga "participação desconhecida".
+- Nunca invente logos de clientes. Se não são públicos, diga "clientes desconhecidos".
+- Se tem palpite mas não tem fonte, marque UNVERIFIED e siga. Não use afirmações UNVERIFIED em implicações de posicionamento.
+
+**Saída: tabela de evidências**
+
+| Alternativa | Afirmação | URL da fonte | Nível |
 |---|---|---|---|
-| Institute X | Founded 1987, 200+ researchers | https://www.institutex.com.br/about | Verified |
-| Vendor Y | Claims 50M synthetic respondents | https://vendor-y.com/newsroom | Reported |
-| Status quo | DIY research takes 12 weeks in-house | (Based on customer interviews) | Hypothesis |
+| Instituto Alfa | Fundado em 1987, mais de 200 pesquisadores | https://exemplo.com.br/sobre | Verified |
+| Fornecedor Beta | Diz ter 50 milhões de respondentes sintéticos | https://exemplo.com/imprensa | Reported |
+| Status quo | Pesquisa interna feita por conta própria leva 12 semanas | (com base em entrevistas com clientes) | Hypothesis |
 
----
+### Etapa 3: segmente quem compra e ache as lacunas
 
-### Stage 3: Segment the Buyer and Identify Gaps
+**Defina quem compra com precisão:**
 
-**Define your buyer precisely:**
-- Role: (CMO? Head of Insights? Planning director?)
-- Geography: (BR, São Paulo, Global?)
-- Company size: (startup, PME, enterprise?)
-- Job to be done: (speed, credibility, cost, control, scale?)
+- papel (diretoria de marketing? chefe de insights? planejamento?);
+- geografia (Brasil, São Paulo, global?);
+- porte da empresa (startup, PME, grande?);
+- trabalho a fazer (velocidade, credibilidade, custo, controle, escala?).
 
-**For each alternative, ask:**
-- Does this fit my buyer? Yes / No / Unknown
-- If yes: How does this alternative position to them?
-- If no: Why not? (Wrong price tier? Wrong geography? Wrong use case?)
-- If unknown: What research would clarify?
+**Para cada alternativa, pergunte:**
 
-**Identify research gaps.** Ask:
-- "Are there alternatives I'd expect to exist but didn't find?"
-- "Are there buyer segments this landscape doesn't serve?"
-- "Are there use cases nobody's optimizing for?"
+- Isto serve a quem compra? Sim / Não / Não sei.
+- Se sim: como essa alternativa se posiciona para essa pessoa?
+- Se não: por quê? (Faixa de preço errada? Geografia errada? Uso errado?)
+- Se não sei: que pesquisa esclareceria?
 
-**Output: 3-5 concrete queries for WebSearch or Firecrawl**
+**Identifique lacunas de pesquisa.** Pergunte:
 
-Examples:
-- "synthetic data platform for B2B research Brazil"
-- "qualitative research tool PME affordability"
-- "research automation no-code insight generation"
+- "Há alternativas que eu esperaria existir e não achei?"
+- "Há segmentos de compradores que este cenário não atende?"
+- "Há usos que ninguém está otimizando?"
 
-These gaps become your research backlog.
+**Saída: 3 a 5 buscas concretas** para pesquisa web ou rastreamento de páginas. Exemplos:
 
----
+- "plataforma de dados sintéticos para pesquisa B2B Brasil"
+- "ferramenta de pesquisa qualitativa acessível para PME"
+- "automação de pesquisa sem código geração de insight"
 
-### Stage 4: Extract Positioning Implications
+Essas lacunas viram o seu backlog de pesquisa.
 
-**This is where category thinking becomes action.**
+### Etapa 4: extraia as implicações de posicionamento
 
-For each alternative category, ask these three questions:
+É aqui que o pensamento por categoria vira ação. Para cada categoria de alternativa, responda:
 
-1. **"What is this category's organizing principle and why does it win?"**
-   - Example: "Traditional institutes win on credibility and sample rigor. Their organizing principle: 'bigger sample = more reliable insight.'"
+1. **"Qual é o princípio organizador desta categoria e por que ela vence?"** Exemplo: "Institutos tradicionais vencem em credibilidade e rigor de amostra. Princípio: 'amostra maior = insight mais confiável'."
+2. **"O que o nosso produto faz de diferente que importa para quem compra?"** Exemplo: "Levamos 1 semana, não 4. Custamos R$ 5 mil, não R$ 50 mil."
+3. **"Do que abrimos mão?"** Exemplo: "Trocamos 95% de confiança estatística por 80%. Não temos o mesmo prestígio de marca."
 
-2. **"What does our product do differently that matters to the buyer?"**
-   - Example: "We're 1 week instead of 4 weeks. We're R$5k instead of R$50k."
+Agora sintetize **no máximo 3 pontos de posicionamento**. Cada um deve:
 
-3. **"What are we giving up?"**
-   - Example: "We sacrifice 95% statistical confidence for 80% confidence. We don't have the same brand cachet."
+- nomear uma categoria de alternativa específica;
+- dizer em que dimensão ganhamos;
+- dizer em que dimensão perdemos (o custo);
+- nomear o segmento que se importa com esse custo.
 
-**Now synthesize 3 positioning bullets** (max):
+Formato de exemplo:
 
-Each bullet should:
-- Name a specific alternative category
-- State the dimension we win on
-- State the dimension we lose on (the tradeoff)
-- Name the buyer segment who cares about that tradeoff
+- **contra institutos tradicionais:** trocamos rigor estatístico por velocidade e custo. Alvo: diretoras de marketing em startups que precisam decidir em semanas, não meses.
+- **contra equipe interna com planilha:** trocamos controle total por escala e repetibilidade. Alvo: times que fazem pesquisa repetitiva e precisam de consistência.
+- **contra o status quo (sem pesquisa):** reduzimos o risco da decisão sem custo alto. Alvo: fundadores confiantes demais para pesquisar do jeito tradicional, mas espertos o bastante para querer *algum* dado.
 
-**Example format:**
-- **vs. traditional institutes:** We trade statistical rigor for speed and cost. Target: CMOs in startups who need a decision in weeks, not months.
-- **vs. in-house + spreadsheet:** We trade total control for scalability and repeatability. Target: teams doing repetitive research who need consistency.
-- **vs. status quo (no research):** We reduce decision risk while staying affordable. Target: founders confident enough to not research traditionally but smart enough to want *some* data.
+**Limites:**
 
-**Guardrails:**
-- Every implication must trace to an alternative in your set. (If you claim "we're unique in speed," you must have researched alternatives and verified they're slower.)
-- Never use UNVERIFIED claims to build implications. (Don't say "competitors claim 1M users (UNVERIFIED)" and then position against their user base.)
-- Avoid generic positioning. ("We're better quality" doesn't tell you anything about tradeoff or buyer.)
+- Toda implicação precisa remeter a uma alternativa do seu conjunto. (Se diz "somos únicos em velocidade", pesquisou as alternativas e verificou que são mais lentas.)
+- Nunca use afirmações UNVERIFIED para construir implicações. (Não diga "concorrentes dizem ter 1 milhão de usuários (UNVERIFIED)" e depois se posicione contra a base deles.)
+- Evite posicionamento genérico. "Temos mais qualidade" não diz nada sobre custo nem sobre quem compra.
 
----
+### Etapa 5: sintetize em um memorando de decisão
 
-### Stage 5: Synthesize Into a Decision Memo
+Em 1 ou 2 parágrafos:
 
-**Synthesize in 1-2 paragraphs:**
+1. **Resumo do cenário:** "Esta pessoa enfrenta X alternativas que cobrem Y princípios organizadores. O mercado é [lotado / de nicho / nascente]."
+2. **Tensão de posicionamento:** "O custo do nosso produto é [velocidade contra rigor] / [preço contra credibilidade] / [escala contra controle]."
+3. **Hipótese de posicionamento:** "Devemos nos posicionar como [o mais rápido para diretoras de startups que decidem em semanas] contra [institutos tradicionais que levam meses]. Perdemos em rigor estatístico e ganhamos em preço e velocidade."
+4. **O que testar:** "Valide com 5 diretoras do perfil. Pergunte: 'Você nos escolheria em vez de [concorrente nomeado]? Por quê?'. Escute qual dimensão realmente importa: velocidade? Preço? Facilidade? Credibilidade?"
 
-1. **Landscape summary:** "This buyer faces X alternatives spanning Y organizing principles. The market is [crowded / niche / nascent]."
+## Pensar por categoria: as perguntas centrais
 
-2. **Positioning tension:** "The tradeoff for our product is [speed vs. rigor] / [cost vs. credibility] / [scale vs. control]."
+A cada etapa, faça estas **perguntas de categoria**:
 
-3. **Positioning hypothesis:** "We should position as [fastest to the CMO in startups who need decisions in weeks] vs. [traditional institutes that take months]. We lose on statistical rigor but win on affordability and speed."
+1. **"Que categoria cada alternativa está criando?"** (Não: "que funções tem?") Um instituto tradicional cria a categoria "credibilidade por rigor". Um fornecedor sintético cria "velocidade por IA". O status quo cria "sem pesquisa".
+2. **"O que aconteceria se a categoria do nosso produto dominasse?"** (Não: "como seria o nosso produto?") Se "insight rápido" virar o princípio organizador de toda pesquisa de mercado, institutos estatísticos ficam defasados. Se "sintético com IA" virar padrão, pesquisa interna passa a parecer lenta e cara.
+3. **"Quem mudaria para a nossa categoria e quem resistiria?"** Diretoras de startups: mudam (querem velocidade e custo). Times de conformidade de grandes empresas: resistem (precisam de garantia estatística). PMEs em crescimento: ambíguo (depende da tolerância a risco).
+4. **"A nossa categoria é diferente o bastante para importar?"** Se a categoria é só "pesquisa tradicional um pouco mais barata", seremos uma funcionalidade no roadmap de outro. Se é genuinamente diferente (1 semana contra 4 *e* R$ 5 mil contra R$ 50 mil *e* um debate ético evitado), isso é posicionamento.
 
-4. **What to test:** "Validate this positioning with 5 target CMOs. Ask: 'Would you choose us over [named competitor]? Why or why not?' Listen for what dimension actually matters - is it speed? Cost? Ease of use? Credibility?"
+## Saídas: o que você deve entregar
 
----
+### 1. Categorias de alternativas
 
-## Category Thinking: The Core Questions
-
-As you work through each stage, ask these **category questions**:
-
-1. **"What category is each alternative creating?"** (Not: "What features does it have?")
-   - A traditional institute creates the "credibility through rigor" category.
-   - A synthetic vendor creates the "speed through AI" category.
-   - Status quo creates the "no research" category.
-
-2. **"What would happen if our product's category became dominant?"** (Not: "What would our product look like?")
-   - If "fast insights" becomes the organizing principle for all market research, statistical institutes become outdated.
-   - If "synthetic + AI" becomes standard, in-house research becomes seen as slow and expensive.
-
-3. **"Who would move into our category and who would resist?"**
-   - CMOs in startups: move in (they care about speed + cost).
-   - Enterprise compliance teams: resist (they need statistical guarantees).
-   - Growing PMEs: ambiguous (depends on risk tolerance).
-
-4. **"Is our category different enough to matter?"**
-   - If our category (synthetic + speed) is just "slightly cheaper traditional research," we'll be a feature on someone else's roadmap.
-   - If our category is genuinely different (1 week vs. 4 weeks *and* R$5k vs. R$50k *and* ethical debate avoided), that's positioning.
-
----
-
-## Outputs: What You Must Deliver
-
-### 1. Alternative Categories
 ```
-- Traditional statistical institutes (direct)
-  - IBOPE, Kantar, Data Popular
-- Synthetic data / in-house panel (indirect)
-  - Custom-built population, internal tools
-- In-house qual + spreadsheet (status quo)
-  - Qualitative interviews logged in sheets
-- General LLM (indirect)
-  - ChatGPT / Claude for "what would person X say"
-- No research (status quo)
-  - Gut decision
+- Institutos estatísticos tradicionais (direto)
+  - Instituto Alfa, Instituto Gama
+- Painel sintético / base própria (indireto)
+  - População construída sob medida, ferramentas internas
+- Pesquisa qualitativa interna com planilha (status quo)
+  - Entrevistas registradas em planilhas
+- Modelo de linguagem geral (indireto)
+  - Perguntar a um assistente "o que a pessoa X diria"
+- Nenhuma pesquisa (status quo)
+  - Decisão por intuição
 ```
 
-### 2. Evidence Table
+### 2. Tabela de evidências
+
 ```
-| Alternative | Claim | Source | Tier |
+| Alternativa | Afirmação | Fonte | Nível |
 |---|---|---|---|
-| IBOPE | Founded 1942, largest BR market research firm | https://www.ibope.com.br | Verified |
-| Kantar | 500+ employees LATAM | https://www.kantar.com (news release) | Reported |
-| ChatGPT | Can generate synthetic text for qualitative insights | https://openai.com/research/gpt-4 | Hypothesis |
-| DIY spreadsheet | Takes 8-12 weeks per research cycle | (inferred from customer interviews) | Hypothesis |
+| Instituto Alfa | Fundado em 1942, maior instituto do país | https://exemplo.com.br | Verified |
+| Instituto Gama | Mais de 500 pessoas na América Latina | https://exemplo.com (comunicado) | Reported |
+| Assistente geral | Gera texto sintético para insight qualitativo | https://exemplo.com/pesquisa | Hypothesis |
+| Planilha própria | Leva de 8 a 12 semanas por ciclo | (inferido de entrevistas com clientes) | Hypothesis |
 ```
 
-### 3. Positioning Implications
-```
-vs. IBOPE/Kantar (credibility category):
-- We trade statistical rigor (95% → 80% confidence) for speed (4 weeks → 1 week) and cost (R$50k → R$5k).
-- Target: CMOs in startups who need to test hypotheses weekly.
+### 3. Implicações de posicionamento
 
-vs. in-house + spreadsheet (control category):
-- We trade total ownership for repeatability and speed. Internal teams can reuse templates, run variants in hours.
-- Target: teams running >10 research cycles per year.
-
-vs. nothing (status quo):
-- We reduce decision risk from "gut only" to "gut + data." Low-cost way to add rigor without traditional overhead.
-- Target: founders confident enough to skip traditional research but smart enough to want signal.
 ```
+contra institutos tradicionais (categoria da credibilidade):
+- Trocamos rigor estatístico (95% → 80% de confiança) por velocidade (4 semanas → 1 semana) e custo (R$ 50 mil → R$ 5 mil).
+- Alvo: diretoras de marketing em startups que testam hipóteses toda semana.
 
-### 4. Research Gaps
-```
-- "synthetic data generation consumer research Brazil" → Find similar services I may have missed
-- "qualitative research tool startups low-cost" → Discover emerging vendors
-- "market research API alternative institutes" → Check if there are programmatic/developer-first players
+contra equipe interna com planilha (categoria do controle):
+- Trocamos posse total por repetibilidade e velocidade. Times internos reaproveitam modelos e rodam variações em horas.
+- Alvo: times que fazem mais de 10 ciclos de pesquisa por ano.
+
+contra nada (status quo):
+- Reduzimos o risco da decisão de "só intuição" para "intuição mais dado". Jeito barato de somar rigor sem a estrutura tradicional.
+- Alvo: fundadores confiantes demais para pesquisar do jeito tradicional, espertos o bastante para querer sinal.
 ```
 
----
+### 4. Lacunas de pesquisa
 
-## Execution Checklist
+```
+- "geração de dados sintéticos pesquisa de consumo Brasil" → achar serviços parecidos que eu possa ter perdido
+- "ferramenta de pesquisa qualitativa para startups baixo custo" → descobrir fornecedores emergentes
+- "API de pesquisa de mercado alternativa a institutos" → ver se há jogadores voltados a desenvolvedores
+```
 
-- [ ] Identified 4-6 alternative categories (direct, indirect, status quo, informal)
-- [ ] Researched ≥3 claims per alternative
-- [ ] Every claim has a tier and source URL (or UNVERIFIED flag)
-- [ ] Zero invented pricing, market share, or customer logos
-- [ ] Identified the organizing principle of each category
-- [ ] Mapped alternatives to buyer segment (fit / no fit / unknown)
-- [ ] Listed 3-5 concrete research gap queries
-- [ ] Synthesized 3 positioning bullets (each with alternative, tradeoff, target buyer)
-- [ ] Traced each positioning bullet back to evidence (no orphaned claims)
-- [ ] Validated positioning hypothesis against evidence (would a buyer believe this?)
-- [ ] No expert names in output (only ideas and thinking)
+## Checklist de execução
 
----
+- [ ] Identificou 4 a 6 categorias de alternativas (direta, indireta, status quo, informal)
+- [ ] Pesquisou pelo menos 3 afirmações por alternativa
+- [ ] Toda afirmação tem nível e URL de fonte (ou marca UNVERIFIED)
+- [ ] Zero preço, participação de mercado ou logo de cliente inventado
+- [ ] Identificou o princípio organizador de cada categoria
+- [ ] Mapeou alternativas para o segmento de quem compra (serve, não serve, não sei)
+- [ ] Listou 3 a 5 buscas de lacunas
+- [ ] Sintetizou 3 pontos de posicionamento (cada um com alternativa, custo e quem compra)
+- [ ] Rastreou cada ponto até a evidência (sem afirmação órfã)
+- [ ] Validou a hipótese contra a evidência (alguém acreditaria nisto?)
+- [ ] Nenhum nome de especialista na saída (só ideias e raciocínio)
 
-## Guardrails (Non-Negotiable)
+## Limites inegociáveis
 
-1. **Zero invented data.** If you don't have a source, say so. Don't guess market share, pricing, or customer counts.
-2. **Every claim tiered.** Verified sources are primary (URLs). Reported sources cite a named source. Hypothesis is inference. UNVERIFIED is "I don't know."
-3. **UNVERIFIED is a tier, not a failure.** It's honest to say "Competitor X claims 10M users (UNVERIFIED: Crunchbase, no primary source found)."
-4. **Implications only from verified claims.** If a competitor's market share is UNVERIFIED, don't use it to build your positioning.
-5. **Category first, then products.** Start by understanding what organizing principle each alternative is betting on. Products are examples of that principle.
-6. **No citations of experts by name.** This is your thinking, grounded in evidence. Not "According to X's framework."
+1. **Zero dado inventado.** Sem fonte, diga. Não chute participação, preço nem número de clientes.
+2. **Toda afirmação com nível.** Verified é fonte primária (URL). Reported cita uma fonte nomeada. Hypothesis é inferência. UNVERIFIED é "não sei".
+3. **UNVERIFIED é um nível, não uma falha.** É honesto dizer "o concorrente X diz ter 10 milhões de usuários (UNVERIFIED: sem fonte primária)".
+4. **Implicações só a partir de afirmações verificadas.** Se a participação do concorrente é UNVERIFIED, não a use para construir posicionamento.
+5. **Primeiro a categoria, depois os produtos.** Comece entendendo que princípio organizador cada alternativa aposta. Produtos são exemplos desse princípio.
+6. **Sem citar especialistas por nome.** É o seu raciocínio, ancorado em evidência. Não "segundo o framework de fulano".
 
----
+## Quando usar esta skill em detalhe
 
-## When To Use This Skill
+- **Você está em discovery** e precisa entender o conjunto competitivo real antes de fechar o segmento-alvo.
+- **Você está posicionando** e precisa de evidência de que a sua categoria importa.
+- **Você avalia um mercado novo** e precisa entender como quem compra decide, pela análise de alternativas.
+- **Você testa uma hipótese** sobre que categorias o mercado vai sustentar.
 
-- **You're in discovery** and need to understand the true competitive set before narrowing target segment
-- **You're positioning** and need evidence for why your category matters
-- **You're evaluating a new market** and need to understand buyer decision process through alternative analysis
-- **You're testing a hypothesis** about what categories the market will support
+**Quando NÃO usar:**
 
-**When NOT to use this:**
-- You need a feature comparison checklist (use a simpler matrix)
-- You're in a crowded market and just need a battlecard (this goes deeper)
-- You have <3 alternatives (too early to position; do customer interviews first)
+- Você precisa de uma lista de comparação de funções (use uma matriz mais simples).
+- Você está num mercado lotado e só precisa de um battlecard (aqui é mais fundo).
+- Você tem menos de 3 alternativas (cedo para posicionar; faça entrevistas antes).
+
+## Exemplo
+
+**Entrada:** "Vamos lançar um app de marcação de consultas para clínicas pequenas. Quem são nossos concorrentes?"
+
+**Saída (resumo):**
+
+- Categorias: (1) sistemas de gestão de clínica completos (direto, princípio: tudo num lugar só); (2) agendas genéricas online (indireto, princípio: simples e barato); (3) caderno e mensageiro da recepção (status quo, princípio: controle e zero custo); (4) secretária terceirizada (informal, princípio: alguém resolve por mim).
+- Evidência: preço do sistema completo, Verified (página de preço); "clínicas pequenas usam o mensageiro" , Hypothesis (3 conversas); preço da secretária terceirizada, UNVERIFIED.
+- Implicação: contra o sistema completo, trocamos amplitude por instalação em 1 dia, para clínicas com até 3 profissionais. Contra o caderno, trocamos controle total por menos faltas de pacientes.
+- Teste: perguntar a 5 recepcionistas o que fariam no dia em que o mensageiro parasse de funcionar.
 
 ## Referências
 

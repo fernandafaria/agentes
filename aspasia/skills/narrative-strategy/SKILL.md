@@ -18,84 +18,88 @@ metadata:
 - **Entrada:** a tese da empresa, a mudança no mundo que ela enxerga e as provas disponíveis.
 - **Saída:** narrativa em cinco atos (mudança, ganhadores e perdedores, terra prometida, obstáculos, provas) pronta para roadmap, vendas e contratação.
 
-## What a strategic narrative does
+## O que uma narrativa estratégica faz
 
-A strategic narrative is not a marketing story. It's the cognitive structure that organizes every decision:
-- What goes on the roadmap
-- What stays off
-- Who is the customer
-- What is the antagonist
-- What does the winning future look like
+Narrativa estratégica não é história de marketing. É a estrutura cognitiva que organiza toda decisão:
 
-Without narrative, a team makes decisions without anchor. With it, every decision traces back to a single coherent thesis.
+- o que entra no roadmap;
+- o que fica de fora;
+- quem é o cliente;
+- quem é o antagonista;
+- como é o futuro vencedor.
 
----
+Sem narrativa, o time decide sem âncora. Com ela, toda decisão remete a uma única tese coerente.
 
-## The 5-beat structure (immutable)
+## A estrutura de 5 movimentos (imutável)
 
-Every strong strategic narrative follows this arc:
+Toda narrativa estratégica forte segue este arco:
 
-1. **Big shift** - Something changed in the world. Be specific. What's different now that wasn't true 5 years ago?
-2. **Stakes** - Because of that shift, there will be winners and losers. Name both.
-3. **Promised land** - Describe the future the winners will reach. Make it vivid. Sensory. A customer should be able to see themselves inside it.
-4. **Obstacles** - What blocks the path to that future? What specific problem has to be solved?
-5. **Evidence** - How does this company/product overcome that specific obstacle?
+1. **A grande mudança.** Algo mudou no mundo. Seja específica. O que é diferente agora e não era há 5 anos?
+2. **O que está em jogo.** Por causa dessa mudança, haverá ganhadores e perdedores. Nomeie os dois.
+3. **A terra prometida.** Descreva o futuro que os ganhadores alcançarão. Com cor, com sentidos. O cliente precisa se enxergar dentro dele.
+4. **Os obstáculos.** O que bloqueia o caminho até esse futuro? Que problema específico precisa ser resolvido?
+5. **A evidência.** Como esta empresa ou produto supera esse obstáculo específico?
 
-If you skip a beat, the story dies.
+Se você pula um movimento, a história morre.
 
----
+## O que entregar
 
-## What to output
+Dada uma empresa (nome, o que constrói, estágio), gere:
 
-Given a company (name, what they build, stage), generate:
+1. **Grande mudança:** uma frase que articule a mudança. Não "a IA está acontecendo". Específica do mercado desta empresa.
+2. **O que está em jogo:** quem ganha com a mudança? Quem perde? 2 a 3 frases de cada lado.
+3. **Terra prometida:** 3 a 4 frases. Com cor. Não em métricas ("10 vezes mais rápido"), e sim em comportamento ("lançam toda semana em vez de todo trimestre", "experimentam sem medo").
+4. **Obstáculos:** o problema específico. Só resolvendo este você chega à terra prometida.
+5. **Evidência:** como a empresa está posicionada para superá-lo. Não uma lista de funções: uma capacidade ou um insight que os outros não têm.
+6. **Declaração da narrativa:** destile os 5 movimentos em um parágrafo. É a tese pela qual a empresa vive e morre. Vendas, contratação e roadmap partem dela.
 
-1. **Big shift** - One sentence articulating the change. Not "AI is happening". Specific to this company's market.
-2. **Stakes** - Who wins with this shift? Who loses? 2-3 sentences per side.
-3. **Promised land** - 3-4 sentences. Make it vivid. Not metric-based ("10x faster"). Behavior-based ("they ship weekly instead of quarterly", "they can experiment without fear").
-4. **Obstacles** - The specific problem. Only this problem, solved, gets you to promised land.
-5. **Evidence** - How the company is positioned to overcome it. Not a feature list. A capability or insight others don't have.
-6. **Narrative statement** - Distill all 5 beats into one paragraph. This is the thesis the company lives and dies by. Sales, hiring, roadmap all flow from this.
+## Regras
 
----
+### Faça
 
-## Rules
+- **Articule uma grande mudança inevitável, não conveniente.** Se o mundo não mudou, a empresa não seria necessária.
+- **Nomeie o vilão.** Não um concorrente: uma força no mundo (inércia, premissa quebrada, status quo).
+- **Descreva a terra prometida com textura.** O que o cliente faz de diferente? Não mais rápido: diferente.
+- **Torne real o que está em jogo.** A mudança cria ganhadores e perdedores. Consequências reais.
+- **Ancore a evidência em capacidade, não em função.** "Entendemos o novo jogo" vence "construímos X".
 
-### ✅ DO:
+### Não faça
 
-- **Articulate a big shift that's inevitable, not convenient.** If the world didn't change, the company wouldn't be necessary.
-- **Name the villain.** Not a competitor. A force in the world (inertia, broken assumption, status quo).
-- **Describe promised land with texture.** What does the customer do differently? Not faster - differently.
-- **Make stakes real.** This shift creates winners and losers. Real consequences.
-- **Ground evidence in capability, not feature.** "We understand the new game" beats "we built X."
+- **Começar com "Somos a [Empresa] para [persona]".** Isso é anúncio de vaga, não narrativa.
+- **Justificar o "por que agora" com o ciclo de investimento.** "Captamos R$ 25 milhões" não prova mudança de mercado.
+- **Usar mudanças vagas.** "A IA está mudando tudo" vale para toda startup. Inútil.
+- **Descrever a terra prometida em métricas.** "50% mais rápido" não move ninguém. "Lançar toda semana em vez de todo trimestre" move.
+- **Nomear concorrentes como inimigo.** Concorrentes são ruído. O inimigo real é a forma como o jogo antigo era jogado.
+- **Pular um movimento ou hesitar.** Se você diz "ou talvez", a história quebra.
 
-### ❌ DON'T:
+## Quando NÃO usar
 
-- **Start with "We're [Company] for [persona]."** That's a job posting, not narrative.
-- **Justify "why now" by funding cycle.** "We raised $5M" proves nothing about market shift.
-- **Use vague shifts.** "AI is changing everything" is true of every startup. Useless.
-- **Describe promised land in metrics.** "50% faster" doesn't move anyone. "Shipping weekly instead of quarterly" does.
-- **Name competitors as the enemy.** Competitors are noise. The real enemy is how the old game was played.
-- **Skip a beat or hedge.** If you say "or maybe", the story breaks.
+- **Posicionar uma função de produto:** use `craft-positioning`.
+- **Texto de marketing:** isto é estratégia, não anúncio.
+- **Só o pitch de vendas:** isto é a tese **por trás** do pitch.
+- **"Liderança de pensamento" vaga:** a narrativa precisa ser específica o bastante para restringir decisões.
 
----
+## Sinal de sucesso
 
-## When NOT to use
+Você construiu uma boa narrativa estratégica quando:
 
-This skill is not for:
-- **Positioning a single product feature** (use `craft-positioning` instead)
-- **Marketing copy** (this is strategy, not ads)
-- **Sales pitch alone** (this is the thesis **behind** the pitch)
-- **Vague "thought leadership"** (narrative must be specific enough to constrain decisions)
+- uma pessoa nova no time lê e entende o que entra e o que não entra no roadmap;
+- vendas usa sem precisar trocar palavras;
+- quem fundou explica a mudança em um minuto a um cliente;
+- decisões que contradizem a narrativa parecem erradas de imediato.
 
----
+## Exemplo
 
-## Success signal
+**Entrada:** uma empresa fictícia que constrói um sistema de agendamento para clínicas de fisioterapia, com 8 pessoas, em estágio inicial.
 
-You've built a strong strategic narrative when:
-- A new hire can read it and understand what does and doesn't belong on the roadmap
-- Sales uses it without needing to change words
-- The founder can explain the shift in one minute to a customer
-- Decisions that contradict the narrative feel immediately wrong
+**Saída (resumo):**
+
+1. **Grande mudança:** pacientes de fisioterapia passaram a esperar remarcar e confirmar sessões pelo celular, no mesmo dia, sem ligar.
+2. **O que está em jogo:** ganham as clínicas que preenchem a agenda de última hora; perdem as que dependem de recepção por telefone e veem 1 em cada 5 sessões faltar.
+3. **Terra prometida:** o paciente confirma a sessão com um toque na véspera; a clínica vê a agenda cheia sem ligar para ninguém; a recepcionista cuida de quem está na sala.
+4. **Obstáculo:** o paciente só responde a mensagens que chegam no horário e no canal em que já conversa com a clínica.
+5. **Evidência:** a empresa nasceu dentro de uma clínica e mede falta de paciente por horário e canal, algo que sistemas genéricos de agenda não olham.
+6. **Declaração:** "Sessão perdida é agenda vazia que ninguém preencheu a tempo. Quem confirma e remarca no canal do paciente enche a agenda sem aumentar a recepção."
 
 ## Lentes (na lente de)
 

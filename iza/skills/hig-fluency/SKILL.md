@@ -23,13 +23,13 @@ Identifique qual dos três o pedido exige. Se o pedido não traz tela, fluxo nem
 
 ### 1. Escolher o componente certo
 
-Input: uma necessidade de UI ("escolher entre 3 períodos", "confirmar exclusão", "ligar notificações").
+Entrada: uma necessidade de UI ("escolher entre 3 períodos", "confirmar exclusão", "ligar notificações").
 
-Output: o componente nativo correto, o que **não** usar (e por que é padrão de outra plataforma), e o comportamento que vem grátis com a escolha certa - dismissal, dark mode, Dynamic Type, VoiceOver. A tabela de decisão está em `references/components.md`; a resposta nomeia componente e critério ("segmented control, porque são 2–5 opções visíveis de escolha única"), nunca "usa algo nativo".
+Saída: o componente nativo correto, o que **não** usar (e por que é padrão de outra plataforma), e o comportamento que vem grátis com a escolha certa - dismissal, dark mode, Dynamic Type, VoiceOver. A tabela de decisão está em `references/components.md`; a resposta nomeia componente e critério ("segmented control, porque são 2–5 opções visíveis de escolha única"), nunca "usa algo nativo".
 
 ### 2. Auditar contra as convenções da plataforma
 
-Input: telas, protótipo ou descrição de um app iOS.
+Entrada: telas, protótipo ou descrição de um app iOS.
 
 Percorra nesta ordem:
 
@@ -85,7 +85,18 @@ Três sims = desvie com convicção e documente o trade-off na entrega. Qualquer
 - **Modo 2**: achados na ordem da auditoria (navegação → modalidade → visual → toque → háptica), cada um com as quatro partes; checklist final respondido.
 - **Modo 3**: as 3 perguntas respondidas uma a uma + veredito + trade-off documentado.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada (Modo 1, escolher o componente):** "No app iOS, a pessoa escolhe o período do relatório: semana, mês ou ano."
+
+**Saída (resumo):**
+
+- **Componente certo:** controle segmentado (segmented control), porque são de 2 a 5 opções visíveis de escolha única.
+- **O que não usar:** seletor em roleta (picker) com três itens (esconde as opções), e botão de menu suspenso de outra plataforma (padrão de web e Android).
+- **Comportamento que vem grátis:** tamanho de texto dinâmico (Dynamic Type), modo escuro, leitura por VoiceOver como grupo com o item selecionado anunciado.
+- **Checklist rápido:** alvo de toque de pelo menos 44 pt; rótulos curtos; sem alterar a cor do item selecionado fora do padrão do sistema.
 
 ## Referências
 

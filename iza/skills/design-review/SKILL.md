@@ -18,7 +18,7 @@ metadata:
 - **Entrada:** o time, a cadência atual de revisão e o que dá errado nela.
 - **Saída:** formato de review com modos, cerimônia, regras de segurança psicológica e formato de saída.
 
-## Guardrails primeiro - o que esta skill NÃO faz
+## Limites primeiro: o que esta skill NÃO faz
 
 Antes de estruturar qualquer coisa, cheque o que chegou:
 
@@ -122,7 +122,23 @@ O que NÃO é proteção: sanduíche de elogio, "isso é interessante mas...", s
 - **Modo Diagnosticar:** lista de falhas, cada uma com padrão violado + por que quebra a cerimônia + intervenção concreta para a próxima sessão.
 - **Roteamentos:** uma linha nomeando a skill/agente certo e por quê - sem executar o trabalho da outra skill.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada:** "Nosso time de 5 pessoas faz revisões de design toda sexta, mas viram aplauso. Como estruturar?"
+
+**Saída (resumo), Modo 1 (estruturar):**
+
+- **Papéis:** quem apresenta (autor), quem facilita (rotativo), quem registra (rotativo), quem critica (as demais pessoas, cada uma pelo nome).
+- **Agenda (45 min):** 5 min intenção do autor; 10 min perguntas; 20 min crítica; 5 min decisão com dono; 5 min de folga.
+- **Regras de abertura (para ler em voz alta):**
+  1. "O autor abre com a intenção, não com telas."
+  2. "Perguntas vêm antes de opiniões."
+  3. "A crítica é ao trabalho. Todo comentário leva o nome de quem fala."
+  4. "A sessão termina com uma decisão e um dono. Sem decisão, a sessão foi teatro."
+- **Modelo do registro de decisão:** decisão; dono; prazo; critério de pronto; o que ficou em aberto.
+- **Primeira sessão:** um trabalho só, escolhido pelo autor, com a pergunta que ele quer ver respondida.
 
 ## Referências
 

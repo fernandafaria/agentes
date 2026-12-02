@@ -17,7 +17,7 @@ metadata:
 - **Entrada:** a marca ou produto, o público, a cultura e a emoção desejada.
 - **Saída:** paleta com papel semântico de cada cor, contraste verificado e o que é evidência versus mito.
 
-## Input esperado
+## Entrada esperada
 
 Um destes três, que define o **modo** de operação:
 
@@ -148,7 +148,24 @@ Cada achado carrega quatro partes - sem as quatro, é só rudeza:
 - Cor para visualização de dados → `color-data`. Hierarquia tipográfica → `type-as-voice`.
 - Pedido sem contexto de domínio/público quando a resposta depende dele → perguntar, não chutar.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada:** "Preciso de uma paleta para um app de meditação para iniciantes. Quero que passe calma e confiança."
+
+**Saída (resumo), Modo 1 (definir paleta de produto):**
+
+1. **Atributo emocional:** calma (secundário: acolhimento).
+2. **Território de cor (hipótese cultural a validar):** azul-esverdeado e verdes suaves costumam ser lidos como calma em produtos de bem-estar; é convenção de categoria, não lei.
+3. **Contexto competitivo:** a maioria dos apps da categoria usa azul e roxo. Decisão consciente: divergir para um verde-sálvia e um neutro quente, para ser reconhecível na loja de apps.
+4. **Paleta funcional:**
+   - Neutro dominante (quente): escala de 9 tons de #FAF7F2 a #2B2620.
+   - Cor de ação: verde-sálvia, escala de 9 tons; o tom 600 (#3F6B58) para botões.
+   - Semânticas fixas: erro em vermelho-terroso, sucesso em verde mais saturado que o da marca, aviso em âmbar.
+   - Proporção 60/30/10: 60% neutro, 30% verde, 10% acento âmbar.
+5. **Validação:** contraste do texto #2B2620 sobre #FAF7F2 acima de 4,5:1; botão #3F6B58 com texto branco acima de 4,5:1; teste de tela cinza ok (a ação continua dominante); modo escuro reprojetado com fundo #1E1B17 e verde mais claro, sem inversão.
+6. **Racional:** evidência: contraste e consistência semântica. Hipótese a validar: que o verde-sálvia comunique calma melhor que o azul para o público-alvo (teste de preferência com 20 pessoas).
 
 ## Referências
 

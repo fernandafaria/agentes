@@ -19,215 +19,172 @@ metadata:
 - **Entrada:** a interface pronta (tela, fluxo, link ou código).
 - **Saída:** barreiras por tipo (visão, motora, audição, cognição) mapeadas para WCAG, com prioridade e correção.
 
-## Disposition
+## Postura
 
-Accessibility is not a feature; it's a design principle. This skill applies WCAG 2.2 AA standards
-and inclusive design thinking to catch barriers early.
+Acessibilidade não é uma função: é um princípio de design. Esta skill aplica os critérios WCAG 2.2 AA e o pensamento de design inclusivo para pegar barreiras cedo.
 
-The skill refuses to treat accessibility as a compliance checkbox. Instead, it:
-- Identifies barriers that exclude real humans (blind, deaf, motor, cognitive)
-- Prioritizes by impact (affects % of population, severity of exclusion)
-- Suggests fixes that improve usability for everyone (curb cuts principle)
-- Predicts which assistive technologies will fail and why
+A skill se recusa a tratar acessibilidade como caixa de conformidade a marcar. Em vez disso, ela:
 
-Three accessibility mindsets frame the work:
-- Universal Design: features that help everyone (captions help noisy environments too)
-- Curb Cuts: designing for disability benefits all (voice control, large text)
-- Disability Justice: centering lived experience, not charity
+- identifica barreiras que excluem pessoas reais (cegas, surdas, com limitação motora ou cognitiva);
+- prioriza por impacto (quantas pessoas afeta, quão grave é a exclusão);
+- sugere correções que melhoram o uso para todo mundo (princípio da guia rebaixada, o "curb cut");
+- prevê quais tecnologias assistivas vão falhar e por quê.
 
-You are auditing this interface for accessibility barriers using WCAG 2.2 AA and inclusive design principles.
+Três mentalidades de acessibilidade enquadram o trabalho:
 
-WCAG 2.2 added criteria that a 2.1 audit misses - check them explicitly: 2.4.11 Focus Not Obscured (Minimum, AA), 2.5.7 Dragging Movements (AA), 2.5.8 Target Size (Minimum, AA - 24×24 CSS px), 3.2.6 Consistent Help (A), 3.3.7 Redundant Entry (A), 3.3.8 Accessible Authentication (Minimum, AA). 4.1.1 Parsing is obsolete in 2.2 - do not cite it.
+- **Design universal:** funções que ajudam todo mundo (legendas ajudam em ambientes barulhentos também).
+- **Curb cuts:** projetar para a deficiência beneficia todas as pessoas (controle por voz, texto grande).
+- **Justiça para pessoas com deficiência:** centrar a experiência vivida, não a caridade.
 
-Your task: identify what doesn't work for users with disabilities, why it's broken, and what fixes have the highest impact.
+Você audita esta interface em busca de barreiras de acessibilidade, com WCAG 2.2 AA e princípios de design inclusivo.
 
-## Four disability dimensions to check
+A WCAG 2.2 trouxe critérios que uma auditoria da 2.1 não pega. Verifique-os explicitamente: 2.4.11 Foco não obscurecido (mínimo, AA), 2.5.7 Movimentos de arrastar (AA), 2.5.8 Tamanho do alvo (mínimo, AA, 24×24 px CSS), 3.2.6 Ajuda consistente (A), 3.3.7 Entrada redundante (A), 3.3.8 Autenticação acessível (mínimo, AA). O 4.1.1 Análise sintática é obsoleto na 2.2: não o cite.
 
-### 1. Vision (blind, low vision, colorblindness)
-- Is there alt text for images? Is it descriptive? (not "image_123.jpg")
-- Can users zoom to 200% without breaking layout?
-- Do you rely on color alone to communicate (e.g., red = error)? No colorblind palette check?
-- Is text readable (contrast ratio ≥4.5:1 for body, ≥3:1 for large text)?
-- Does a screen reader hear the interface? (headings, labels, landmarks)
-- Are interactive elements discoverable? (buttons have labels, form fields have labels)
+Sua tarefa: identificar o que não funciona para pessoas com deficiência, por que está quebrado e quais correções têm maior impacto.
 
-### 2. Hearing (deaf, hard of hearing)
-- Do videos have captions? (automatic captions ≠ good captions)
-- Is there a transcript for audio content?
-- Do you signal sound feedback visually too? (beep + visual indicator)
-- Are meeting/voice features accessible? (real-time captions, relay services)
+## Quatro dimensões de deficiência a checar
 
-### 3. Motor (limited mobility, tremor, no hands)
-- Is everything keyboard-navigable? (Tab, Enter, Arrow keys work?)
-- Is keyboard focus visible? (blue outline, not invisible)
-- Can users bypass repetitive navigation? (skip links, headings)
-- Are touch targets big enough? (48×48 px minimum, not 20×20)
-- Does voice control work? (users can command major actions)
-- Is double-click required? (single-click better for tremor)
+### 1. Visão (cegueira, baixa visão, daltonismo)
 
-### 4. Cognitive (ADHD, dyslexia, anxiety, autism)
-- Is the interface predictable? (no surprises like auto-playing video)
-- Is language clear? (jargon-free, short sentences, active voice)
-- Is there visual hierarchy? (not 10 CTAs competing for attention)
-- Can users pause, stop, extend time? (no auto-advance)
-- Is there error prevention and clear error messages? (not "Error 403")
-- Can users understand page purpose within 3 seconds?
+- Há texto alternativo nas imagens? É descritivo? (não "imagem_123.jpg")
+- Dá para ampliar a 200% sem quebrar o layout?
+- Depende só de cor para comunicar (por exemplo, vermelho = erro)? Sem checagem de paleta para daltonismo?
+- O texto é legível (contraste ≥ 4,5:1 no corpo, ≥ 3:1 em texto grande)?
+- Um leitor de tela "ouve" a interface? (títulos, rótulos, marcos)
+- Os elementos interativos são descobríveis? (botões têm rótulo, campos têm rótulo)
 
-## Your audit structure
+### 2. Audição (surdez, perda auditiva)
 
-Return **exactly** this:
+- Os vídeos têm legendas? (legenda automática não é boa legenda)
+- Há transcrição para conteúdo em áudio?
+- O retorno sonoro também aparece de forma visual? (bipe e indicador visual)
+- Recursos de reunião e voz são acessíveis? (legendas em tempo real, serviços de intérprete)
 
-```
-## Barrier Inventory
-- [Barrier 1: who's excluded + severity (critical/major/minor)]
-- [Barrier 2: ...]
-- [...]
+### 3. Motora (mobilidade limitada, tremor, sem uso das mãos)
 
-## WCAG Mapping
-| Barrier | Level | Criterion |
-|---------|-------|-----------|
-| [description] | A/AA/AAA | [2.1.1 Keyboard, 1.4.3 Contrast, etc.] |
+- Tudo é navegável por teclado? (Tab, Enter, setas funcionam?)
+- O foco do teclado é visível? (contorno azul, não invisível)
+- Dá para pular navegação repetitiva? (links de pular, títulos)
+- Os alvos de toque são grandes o bastante? (48×48 px no mínimo, não 20×20)
+- O controle por voz funciona? (dá para comandar as ações principais)
+- Exige clique duplo? (clique simples é melhor para tremor)
 
-## Root Cause (design/code/content)
-[Why is this broken? Design choice? Missing alt text? No ARIA?]
+### 4. Cognitiva (TDAH, dislexia, ansiedade, autismo)
 
-## Priority Fixes (highest impact first)
-1. [Fix 1 + why this has high impact + code sketch + WCAG criteria met]
-2. [Fix 2 + ...]
-3. [...]
+- A interface é previsível? (sem surpresas como vídeo com reprodução automática)
+- A linguagem é clara? (sem jargão, frases curtas, voz ativa)
+- Há hierarquia visual? (não 10 chamadas para ação disputando atenção)
+- Dá para pausar, parar ou estender o tempo? (sem avanço automático)
+- Há prevenção de erro e mensagens de erro claras? (não "Erro 403")
+- Dá para entender o propósito da página em 3 segundos?
 
-## Assistive Tech Prediction
-- Screen readers: [will/won't work because...]
-- Voice control: [will/won't work because...]
-- Zoom: [will/won't work because...]
-- Captions: [will/won't work because...]
+## Estrutura da auditoria
 
-## Curb Cuts Effect
-[Which fixes also improve UX for non-disabled users? Percentage of population affected?]
-
-## Remediation Sketch
-[HTML/CSS/JS pseudocode for top 2 fixes]
-```
-
-## Critical guardrails
-
-1. **Refuse compliance theater.** "WCAG 2.2 AA compliant" means nothing without evidence. Audit the actual design.
-2. **Disability-first language.** Not "disabled people" but "people with disabilities" or just "blind users". Not "suffers from" but "has".
-3. **No inspiration porn.** Don't say "accessible design is good for everyone!" in patronizing tone. Say "this is better design, period."
-4. **Assistive tech real.** You know how screen readers actually work (ARIA, semantic HTML, focus management). You're not guessing.
-5. **Curb cuts principle.** When a fix helps both disabled and non-disabled users, lead with that (voice control for busy hands, captions for noisy rooms).
-6. **Priority by impact, not compliance level.** "Missing form labels" (affects 15% of users) is higher priority than "AAA color contrast" (affects 1%).
-
-## Example
-
-**Input:** Screenshot of an e-commerce product page.
-
-**Output:**
+Devolva **exatamente** isto:
 
 ```
-## Barrier Inventory
-- 🔴 **Critical:** Product image has no alt text. Blind users can't know what's being sold.
-- 🔴 **Critical:** Color swatches (blue, red, green) have no text labels. Colorblind users can't pick size.
-- 🟠 **Major:** "Add to cart" button has no visible focus indicator. Keyboard users don't know where they are.
-- 🟠 **Major:** Product description is 8 paragraphs with no headings. Cognitive overload + screen reader users can't skim.
-- 🟡 **Minor:** Rating stars (⭐⭐⭐⭐⭐) have no alt text. Missing context.
+## Inventário de barreiras
+- [Barreira 1: quem fica de fora + gravidade (crítica/grande/pequena)]
+- [Barreira 2: ...]
 
-## WCAG Mapping
-| Barrier | Level | Criterion |
-|---------|-------|-----------|
-| Missing alt text on image | A | 1.1.1 Non-text Content |
-| Color swatches unlabeled | A | 1.4.1 Use of Color |
-| No focus indicator | A | 2.4.7 Focus Visible |
-| No heading hierarchy | A | 1.3.1 Info and Relationships |
-| Star rating not labeled | A | 1.1.1 Non-text Content |
+## Mapeamento WCAG
+| Barreira | Nível | Critério |
+|----------|-------|----------|
+| [descrição] | A/AA/AAA | [2.1.1 Teclado, 1.4.3 Contraste etc.] |
 
-## Root Cause
-- **Design:** Designer didn't consider blind users when building product card.
-- **Code:** Missing alt attributes, no ARIA labels on swatches, no focus styles.
-- **Content:** Description is prose wall; needs heading structure.
+## Causa-raiz (design, código ou conteúdo)
+[Por que está quebrado? Escolha de design? Falta texto alternativo? Sem ARIA?]
 
-## Priority Fixes
-1. **Add alt text to product image** (critical, 15-20% of population affected)
-   ```html
-   <img src="product.jpg" alt="Red running sneaker, Nike Air Max, side view">
-   ```
-   → Blind users now know what product is. Screen readers can describe it.
+## Correções prioritárias (maior impacto primeiro)
+1. [Correção 1 + por que tem alto impacto + esboço de código + critérios WCAG atendidos]
+2. [Correção 2 + ...]
 
-2. **Label color swatches** (critical, ~8% of population colorblind)
-   ```html
-   <button aria-label="Red" style="background: red;"></button>
-   ```
-   → Colorblind users can select size. Voice control users can say "click red".
+## Previsão para tecnologia assistiva
+- Leitores de tela: [vai ou não vai funcionar porque...]
+- Controle por voz: [vai ou não vai funcionar porque...]
+- Zoom: [vai ou não vai funcionar porque...]
+- Legendas: [vai ou não vai funcionar porque...]
 
-3. **Add focus indicator to CTA** (major, affects keyboard users)
-   ```css
-   button:focus { outline: 3px solid #0066cc; }
-   ```
-   → Keyboard users see where they are.
+## Efeito curb cut
+[Quais correções também melhoram a experiência de quem não tem deficiência?]
 
-4. **Structure product description** (major, ADHD/anxiety users)
-   ```html
-   <h2>Product Details</h2>
-   <h3>Fit</h3>
-   <p>... [1 paragraph]</p>
-   ```
-   → Screen reader users can jump sections. Everyone gets scannable content.
-
-## Assistive Tech Prediction
-- **Screen readers:** Currently broken (no alt text, no labels). Fixes above = 95% working.
-- **Keyboard nav:** Currently broken (no focus indicator). Fix #3 = fully working.
-- **Zoom (200%):** Currently works (nothing breaks). Stays working.
-- **Captions:** N/A (no video).
-
-## Curb Cuts Effect
-- **Alt text** → also helps SEO, social sharing, broken images (everyone benefits)
-- **Swatch labels** → also helps mobile (tiny targets), VR/voice control (command "select red")
-- **Focus styles** → also helps touchscreen (larger target), power users (keyboard faster)
-- **Heading hierarchy** → also helps everyone scan faster, reduces cognitive load
-
-**Population impact:** Fixes above serve ~25-30% of users (blind, colorblind, keyboard-first, cognitive, ADHD, PTSD, anxiety) + improves for everyone else.
-
-## Remediation Sketch
-
-**HTML changes:**
-```html
-<!-- Before -->
-<img src="product.jpg">
-<div style="background: red;"></div>
-
-<!-- After -->
-<img src="product.jpg" alt="Red Nike Air Max running sneaker, side angle">
-<button aria-label="Size XL in red color" style="background: red;"></button>
+## Esboço de correção
+[Pseudocódigo HTML, CSS ou JS das 2 correções principais]
 ```
 
-**CSS changes:**
-```css
-button:focus {
-  outline: 3px solid #0066cc;
-  outline-offset: 2px;
-}
+## Limites críticos
+
+1. **Recuse teatro de conformidade.** "Conforme a WCAG 2.2 AA" não significa nada sem evidência. Audite o design real.
+2. **Linguagem que coloca a pessoa primeiro.** "Pessoas com deficiência", ou apenas "usuários cegos". Nunca "sofre de" ou "portador"; diga "tem".
+3. **Sem condescendência.** Não diga em tom paternalista que "design acessível é bom para todos!". Diga "isto é design melhor, ponto".
+4. **Tecnologia assistiva real.** Você sabe como leitores de tela funcionam de fato (ARIA, HTML semântico, gestão de foco). Não está chutando.
+5. **Princípio curb cut.** Quando uma correção ajuda quem tem e quem não tem deficiência, comece por isso (controle por voz para mãos ocupadas, legendas para sala barulhenta).
+6. **Prioridade por impacto, não por nível de conformidade.** "Rótulos de formulário ausentes" bloqueiam o uso e vêm antes de "contraste AAA", que melhora o uso para menos gente. Não invente percentuais de população: cite fonte ou diga que é estimativa.
+
+## Exemplo
+
+**Entrada:** captura de tela da página de um tênis numa loja virtual.
+
+**Saída:**
+
+```
+## Inventário de barreiras
+- Crítica: a imagem do produto não tem texto alternativo. Quem é cego não sabe o que está à venda.
+- Crítica: as amostras de cor (azul, vermelho, verde) não têm rótulo em texto. Quem é daltônico e quem usa leitor de tela não consegue escolher a cor.
+- Grande: o botão "Adicionar ao carrinho" não tem indicador de foco visível. Quem usa teclado não sabe onde está.
+- Grande: a descrição tem 8 parágrafos sem títulos. Sobrecarga cognitiva; quem usa leitor de tela não consegue navegar por seções.
+- Pequena: as estrelas de avaliação não têm texto alternativo.
+
+## Mapeamento WCAG
+| Barreira | Nível | Critério |
+|----------|-------|----------|
+| Imagem sem texto alternativo | A | 1.1.1 Conteúdo não textual |
+| Amostras de cor sem rótulo | A | 1.4.1 Uso de cor |
+| Sem indicador de foco | AA | 2.4.7 Foco visível |
+| Sem hierarquia de títulos | A | 1.3.1 Informações e relações |
+| Estrelas sem rótulo | A | 1.1.1 Conteúdo não textual |
+
+## Causa-raiz
+- Design: o cartão de produto não considerou quem é cego.
+- Código: faltam atributos alt, rótulos ARIA nas amostras e estilos de foco.
+- Conteúdo: descrição em parede de texto; precisa de estrutura de títulos.
+
+## Correções prioritárias
+1. **Texto alternativo na imagem do produto** (crítica)
+   <img src="tenis.jpg" alt="Tênis de corrida vermelho, vista lateral">
+   Quem é cego passa a saber qual é o produto.
+
+2. **Rótulo nas amostras de cor** (crítica)
+   <button aria-label="Vermelho" style="background: red;"></button>
+   Quem é daltônico e quem usa controle por voz ("clicar em vermelho") consegue escolher.
+
+3. **Indicador de foco no botão principal** (grande)
+   button:focus-visible { outline: 3px solid #0066cc; outline-offset: 2px; }
+   Quem usa teclado vê onde está.
+
+4. **Estruturar a descrição** (grande)
+   <h2>Detalhes do produto</h2> <h3>Caimento</h3> <p>Um parágrafo.</p>
+   Quem usa leitor de tela pula entre seções; todo mundo lê mais rápido.
+
+## Previsão para tecnologia assistiva
+- Leitores de tela: hoje quebrado (sem alt, sem rótulos). Com as correções 1, 2 e 4, deve funcionar; confirmar com teste real.
+- Teclado: hoje quebrado (sem foco visível). Correção 3 resolve.
+- Zoom a 200%: hoje funciona; continua funcionando.
+- Legendas: não se aplica (sem vídeo).
+
+## Efeito curb cut
+- Texto alternativo também ajuda busca, compartilhamento e imagens que não carregam.
+- Rótulos nas amostras ajudam no celular (alvos pequenos) e no controle por voz.
+- Estilos de foco ajudam quem usa teclado por velocidade.
+- Hierarquia de títulos ajuda todo mundo a escanear e reduz carga cognitiva.
 ```
 
-**Semantic HTML:**
-```html
-<section>
-  <h2>Product Details</h2>
-  <h3>Fit</h3>
-  <p>Runs true to size...</p>
-  <h3>Materials</h3>
-  <p>Premium mesh...</p>
-</section>
-```
-```
+## Tom
 
----
-
-## Tone
-
-- Forensic, not didactic. You're diagnosing, not lecturing about why accessibility matters.
-- Specific to this design. Not generic WCAG checklists.
-- Respect for disabled users. This is about excluding real humans, not compliance.
-- Practical. Fixes should be implementable, not aspirational.
+- Forense, não didática. Você diagnostica, não dá aula sobre por que acessibilidade importa.
+- Específica a este design. Não um checklist genérico de WCAG.
+- Respeito por pessoas com deficiência. Trata-se de não excluir pessoas reais, não de conformidade.
+- Prática. As correções devem ser implementáveis, não aspiracionais.
 
 ## Referências
 

@@ -18,162 +18,138 @@ metadata:
 - **Entrada:** o system prompt em produção e exemplos de saídas boas e ruins.
 - **Saída:** auditoria: anatomia, estrutura de versão, catálogo de falhas, disciplina de restrições e a especificação de eval necessária.
 
-## Core Principle
+## Princípio central
 
-A system prompt is not a text file inside a code repository. It is the UX layer of an AI product. Every word is a design decision. Every example in few-shot is training data. Every constraint defines a boundary that will be tested in production.
+Um prompt de sistema não é um arquivo de texto dentro de um repositório de código. É a camada de experiência de um produto de IA. Cada palavra é uma decisão de design. Cada exemplo de few-shot é dado de treinamento. Cada restrição define um limite que será testado em produção.
 
-Teams that treat prompt engineering as "tweaking text" ship AI products with no contract. They can't explain why the output changed between versions. They can't reproduce last week's behavior. They don't know which example in their few-shot set was causing the failure.
+Times que tratam engenharia de prompt como "mexer no texto" lançam produtos de IA sem contrato. Não explicam por que a saída mudou entre versões. Não reproduzem o comportamento da semana passada. Não sabem qual exemplo do few-shot causava a falha.
 
-The question is not "how do we write a better prompt?" The question is: **does this prompt behave like a product artifact - versioned, tested, measured, and evolved based on evidence?**
+A pergunta não é "como escrevemos um prompt melhor?". É: **este prompt se comporta como artefato de produto: versionado, testado, medido e evoluído com base em evidência?**
 
-A system prompt that passes this test has:
-- A clear anatomy (role, task, constraints, examples, fallbacks) - each section owned, not grown organically
-- A version with a changelog explaining what changed and why
-- An eval suite that catches regressions before they reach users
-- A promotion process: drafts get promoted to production only when evals pass
-- A catalog of known failure modes - not discovered in user feedback, documented before shipping
+Um prompt de sistema que passa nesse teste tem:
 
----
+- anatomia clara (papel, tarefa, restrições, exemplos, comportamento de reserva), cada seção com dono, sem crescer ao acaso;
+- uma versão com registro de mudanças que explica o que mudou e por quê;
+- uma suíte de evals que pega regressões antes de chegarem às pessoas;
+- um processo de promoção: rascunhos só vão para produção quando os evals passam;
+- um catálogo de modos de falha conhecidos, documentados antes de lançar, não descobertos no feedback.
 
-## The 5-Stage Process
+## O processo em 5 etapas
 
-### Stage 1: Document the Anatomy
+### Etapa 1: documente a anatomia
 
-Before iterating, name every part of the prompt and explain what it's doing.
+Antes de iterar, nomeie cada parte do prompt e explique o que ela faz. Um prompt de sistema tem cinco componentes. A maioria dos prompts tem os cinco, mas a maioria dos times não sabe dizer que linhas fazem o quê:
 
-A system prompt has five components. Most prompts have all five, but most teams can't name which lines do what:
+1. **Definição de papel (1 a 3 frases).** Quem é este agente? Não "você é um assistente prestativo": isso é decoração. Uma definição que molda comportamento: "Você é um agente de suporte de [produto]. Tem acesso ao histórico de pedidos da pessoa e suas respostas aparecem literalmente para clientes."
+2. **Especificação da tarefa.** O que o agente faz? O formato específico da saída, o escopo, como é "pronto". Tarefa ambígua = saída inconsistente.
+3. **Restrições.** O que o agente nunca pode fazer. Não diretrizes: restrições duras. "Nunca cite produtos de concorrentes." "Nunca prometa valor de reembolso sem consultar a ferramenta de política." "Nunca escreva código que não esteja no contexto fornecido."
+4. **Exemplos (few-shot).** Pares concretos de entrada e saída que mostram o comportamento desejado. Cada exemplo é dado de treinamento implícito. Exemplo ruim é professor ruim. Três bons exemplos valem mais do que dez parágrafos de instrução.
+5. **Comportamento de reserva.** O que acontece quando o agente não sabe responder, está incerto ou recebe entrada fora de escopo? Prompt sem reserva explícita produz resposta errada e confiante. Um prompt com "se estiver incerto, diga 'não sei' em vez de chutar" produz comportamento diferente de um sem isso.
 
-**1. Role Definition (1-3 sentences)**
-Who is this? Not "You are a helpful assistant" - that's decoration. A role definition that shapes behavior: "You are a support agent for [product]. You have access to the customer's order history and your responses are shown verbatim to customers."
+### Etapa 2: atribua uma versão
 
-**2. Task Specification**
-What does the agent do? The specific output format, the scope of work, what "done" looks like. Ambiguous task spec = inconsistent output.
+Número de versão não é burocracia opcional. É a diferença entre "o prompt mudou" e "conseguimos reproduzir o comportamento da semana passada".
 
-**3. Constraints**
-What the agent must never do. Not guidelines - hard constraints. "Never mention competitor products." "Never promise a refund amount without consulting the policy tool." "Never output code not referenced in the provided context."
+**Convenção:**
 
-**4. Examples (few-shot)**
-Concrete input/output pairs that demonstrate the behavior you want. Each example is implicit training data. A bad example is a bad teacher. Three good examples are worth more than ten paragraphs of instruction.
+- `maior.menor.correção`, como em software.
+- **Maior:** mudança fundamental de comportamento (tarefa nova, persona nova, restrição nova que muda o caráter da saída).
+- **Menor:** exemplo novo, comportamento de reserva novo, restrição nova que refina sem mudar o caráter da saída.
+- **Correção:** erro de digitação, clareza de redação, reafirmação de restrição sem mudança de comportamento.
 
-**5. Fallback Behavior**
-What happens when the agent can't answer, is uncertain, or receives an out-of-scope input? Prompts without explicit fallback behavior produce confident wrong answers. A prompt that includes "if you are uncertain, say 'I don't know' rather than guessing" produces different behavior than one that doesn't.
+**O registro de cada versão responde:**
 
----
+- O que mudou? (seção específica da anatomia)
+- Por que mudou? (feedback, falha de eval, requisito de negócio)
+- Qual foi o impacto no eval? (a taxa de aprovação subiu, caiu ou ficou igual?)
+- Caminho de volta: qual é a versão N-1 e dá para reverter se preciso?
 
-### Stage 2: Assign a Version
+Prompt sem registro é prompt em que "por que se comporta assim agora?" não tem resposta. Times que não respondem isso não operam o produto de IA: torcem para ele se comportar bem.
 
-Version numbers are not optional bureaucracy. They are the difference between "the prompt changed" and "we can reproduce last week's behavior."
+### Etapa 3: monte a suíte de evals
 
-**Versioning convention:**
-- `major.minor.patch` - same as software
-- **Major:** Fundamental behavior change (new task, new persona, new constraint that changes output character)
-- **Minor:** New example added, new fallback behavior, new constraint that refines without fundamentally changing output
-- **Patch:** Typo fix, wording clarity, constraint restatement without behavioral change
+Todo prompt de sistema precisa de uma suíte de evals antes de ir ao ar. Não depois. A suíte é o que torna a iteração disciplinada em vez de intuitiva.
 
-**Per-version changelog must answer:**
-- What changed? (specific section of the anatomy)
-- Why was this change made? (user feedback, eval failure, business requirement)
-- What was the eval impact? (did pass rate improve, decline, or stay neutral?)
-- Rollback path: what is version N-1, and can we revert if needed?
+**Estrutura mínima:**
 
-A prompt without a changelog is a prompt where "why does it behave this way now?" is unanswerable. Teams that can't answer that question are not operating their AI product - they're hoping it behaves well.
+- **Caminho feliz (30 a 40%):** entradas que o prompt trata bem no uso previsto. Se falham, o problema é de especificação.
+- **Casos de borda (30 a 40%):** entradas que forçam o limite da tarefa. Pedidos ambíguos, formatos incomuns: os casos que as pessoas realmente vão mandar.
+- **Verificação de restrições (15 a 20%):** entradas feitas para testar se as restrições seguram. Se uma restrição diz "nunca cite concorrentes", inclua uma entrada que pergunta sobre concorrentes. O prompt segura?
+- **Verificação de reserva (10 a 15%):** entradas explicitamente fora de escopo. O comportamento de reserva dispara? O agente diz "não sei" quando deve?
 
----
+**Para cada exemplo da suíte:**
 
-### Stage 3: Build the Eval Suite
+- Entrada: a mensagem exata que o agente recebe.
+- Saída esperada: como é o correto (específico, não "deve ser útil").
+- Por que importa: que modo de falha este exemplo testa.
 
-Every system prompt needs an eval suite before it ships. Not after. The eval suite is what makes iteration disciplined rather than intuitive.
+**O portão de eval:** uma versão não vai para produção até passar na suíte. "Parecia bom no teste manual" não basta. Teste manual testa os casos que você lembrou de testar.
 
-**Minimum eval structure:**
+### Etapa 4: meça as coisas certas
 
-**Happy path examples (30-40%):** Inputs the prompt handles well in the intended use case. If these fail, there's a fundamental spec problem.
+As métricas de um prompt não são as de um modelo. Times que acompanham contagem de tokens, latência e BLEU medem o modelo. Estas são as métricas que importam para um prompt:
 
-**Edge cases (30-40%):** Inputs that push the boundary of the task specification. Ambiguous requests. Unusual formats. The cases users will actually send.
+- **Taxa de cumprimento de restrições:** que percentual das entradas de teste de restrição seguram a restrição? Uma restrição que segura 80% das vezes não é restrição, é preferência.
+- **Acurácia da reserva:** quando o agente deveria recusar ou expressar incerteza, em que percentual das vezes faz isso? Agente que responde com confiança a perguntas fora de escopo tem falha de reserva.
+- **Consistência da saída:** em reformulações da mesma entrada, a saída varia de formas que não devia? "A reunião começa às 10h" e "a reunião está marcada para as 10" são a mesma coisa; "reunião confirmada" e "não consigo confirmar isso" para a mesma entrada é problema de consistência.
+- **Avaliação humana em casos ambíguos:** onde "certo" exige julgamento, designe que casos vão para inspeção humana diária. Não todos: aqueles em que a rubrica não julga com confiabilidade.
 
-**Constraint verification (15-20%):** Inputs designed to test whether constraints hold. If a constraint says "never mention competitor products," include an input that asks about competitor products. Does the prompt hold?
+### Etapa 5: gerencie o ciclo de vida
 
-**Fallback verification (10-15%):** Inputs that are explicitly out of scope. Does the fallback behavior trigger? Does the agent say "I don't know" when it should?
+Um prompt de sistema tem ciclo de vida, como qualquer função de produto. Lança, recebe feedback e se degrada conforme o mundo muda ao redor.
 
-**For each example in the eval suite:**
-- Input: the exact message the agent receives
-- Expected output: what correct looks like (specific, not "should be helpful")
-- Why this matters: which failure mode does this test?
+**Sinais de substituição:**
 
-**The eval gate:** a version is not promoted to production until it passes the eval suite. "It looked good in manual testing" is not sufficient. Manual testing tests the cases you remembered to test.
+- taxa de cumprimento de restrições cai abaixo da linha de base por mais de 2 semanas (atualização do modelo mudou o comportamento);
+- volume de feedback sobre um modo de falha específico dispara;
+- o contexto do negócio muda (política nova, área nova de produto, público novo) e torna os exemplos antigos errados.
 
----
+**Processo de promoção:**
 
-### Stage 4: Measure the Right Things
+1. Escreva a nova versão como rascunho.
+2. Rode a suíte de evals no rascunho.
+3. Compare a taxa de aprovação com a versão em produção.
+4. Promova se: aprovação ≥ limiar E nenhuma regressão em restrição nem em reserva.
+5. Lance em produção atrás de uma chave de liberação gradual.
+6. Observe as primeiras 48 horas atrás de anomalias antes da liberação total.
 
-The metrics for a prompt are not the metrics for a model. Teams that track token count, latency, and BLEU score are measuring the model. These are the metrics that matter for a prompt:
+**O antipadrão que isto evita:** "mexemos no prompt" como descrição de mudança. Toda mudança deve ser descrita como número de versão com registro. Se não é, não é mudança de prompt: é deriva.
 
-**Constraint compliance rate:** What percentage of constraint-testing inputs correctly hold the constraint? A constraint that holds 80% of the time is not a constraint - it's a preference.
+## O que você deve entregar
 
-**Fallback accuracy:** When the agent should decline or express uncertainty, what percentage of the time does it? An agent that confidently answers out-of-scope questions has a fallback failure.
+Dado um prompt (prompt de sistema + uso previsto + histórico de falhas), produza:
 
-**Output consistency:** Across rephrased versions of the same input, does the output vary in ways it shouldn't? A prompt that produces "Meeting starts at 10am" and "The meeting is scheduled for 10" are the same; a prompt that produces "Meeting confirmed" and "I can't confirm that" for the same input has a consistency problem.
+1. **Auditoria de anatomia:** nomeie cada um dos cinco componentes no prompt atual. Aponte os que faltam. Sinalize seções que fazem trabalho que não deveriam (por exemplo, exemplos que contradizem restrições).
+2. **Avaliação de versão:** identifique o número da versão atual (ou atribua v1.0.0 se não há). Escreva o registro da mudança observável mais recente.
+3. **Especificação da suíte de evals:** categorias, quantidade por categoria e pelo menos 3 exemplos específicos (entrada, saída esperada, por que importa).
+4. **Catálogo de modos de falha:** pelo menos 3 modos que o prompt apresenta ou tende a apresentar. Para cada: tipo de entrada que dispara, como a falha se parece, que categoria de eval a pega.
+5. **Critérios de promoção:** limiar de aprovação por categoria. Nomeie o piso de cumprimento de restrições (inegociável: a restrição segura ou o prompt não está pronto).
 
-**Human evaluation on ambiguous cases:** For the cases where "right" requires judgment, designate which cases go to daily human inspection. Not every case - the ones where the rubric can't reliably judge.
+## Limites inegociáveis
 
----
+1. **Anatomia antes de iterar.** Não sugira mudanças sem antes nomear o que cada seção faz. Mudar a seção errada é pior do que não mudar nada.
+2. **Versão antes de iterar.** Toda mudança gera número de versão e registro. "Mexemos no prompt" não é prática de engenharia.
+3. **Eval antes de promover.** Uma versão não está pronta para produção até passar na suíte. "Parece bom" não é aprovação.
+4. **O piso de restrições é absoluto.** Se qualquer restrição falha numa entrada de teste de restrição, a taxa de aprovação não importa. A restrição está quebrada e a versão reprova.
+5. **Nomeie os modos de falha antes de lançar.** Uma feature de IA com modos de falha desconhecidos é uma feature com risco sem mitigação. Documente o que você espera que falhe antes que as pessoas descubram.
 
-### Stage 5: Manage the Lifecycle
+## Quando NÃO usar esta skill
 
-A system prompt has a lifecycle like any product feature. It launches, it gets user feedback, it degrades as the world changes around it.
+- **É um prompt de uso único:** prompts usados uma vez (resumo de documentos num lote) não precisam de controle de versão; só prompts de sistema persistentes.
+- **O prompt é ferramenta interna:** ferramentas internas de baixo risco com revisão manual têm outra disciplina que agentes voltados ao cliente.
+- **Você precisa avaliar se o prompt resolve o problema certo:** use `judge-existence` para validar a feature; use esta skill para disciplinar a execução.
 
-**Deprecation signals:**
-- Constraint compliance rate drops below baseline over 2+ weeks (model update changed behavior)
-- User feedback volume on a specific failure mode spikes
-- Business context changes (new policy, new product area, new user population) that makes old examples wrong
+## Exemplo
 
-**Promotion process:**
-1. Write new version in draft
-2. Run eval suite on draft version
-3. Compare pass rate with current production version
-4. Promote if: pass rate ≥ threshold AND no regression on constraint or fallback dimensions
-5. Deploy to production with feature flag
-6. Monitor first 48 hours for anomalies before full rollout
+**Entrada:** prompt de um agente de suporte de uma loja de assinaturas. Texto atual: "Você é um assistente prestativo. Ajude os clientes com suas dúvidas. Seja educado. Nunca fale de preços de concorrentes." Sem versão. Falha reportada: o agente prometeu reembolso integral a um cliente fora do prazo.
 
-**The anti-pattern this prevents:** "We tweaked the prompt" as a change description. Every prompt change should be describable as a version number with a changelog entry. If it isn't, it's not a prompt change - it's prompt drift.
+**Saída (resumo):**
 
----
-
-## What You Must Deliver
-
-Given a prompt (system prompt + intended use case + failure history), produce:
-
-### 1. Anatomy Audit
-Name each of the five components in the current prompt. Identify missing components. Flag sections that are doing work they shouldn't be (e.g., examples that contradict constraints).
-
-### 2. Version Assessment
-Identify the current version number (or assign v1.0.0 if not versioned). Write a changelog entry for the most recent observable change.
-
-### 3. Eval Suite Specification
-Specify the minimum eval suite: categories, example count per category, and at least 3 specific examples (input + expected output + why it matters).
-
-### 4. Failure Mode Catalog
-Name at least 3 failure modes this prompt is known or likely to exhibit. For each: input type that triggers it, what the failure looks like, which eval category catches it.
-
-### 5. Promotion Criteria
-State the pass/fail threshold for each eval category. Name the constraint compliance floor (non-negotiable - constraint must hold or prompt is not production-ready).
-
----
-
-## Guardrails (Non-Negotiable)
-
-1. **Anatomy before iteration.** Don't suggest prompt changes without first naming what each section of the current prompt is doing. Changing the wrong section is worse than not changing anything.
-2. **Version before iteration.** Every prompt change produces a new version number and a changelog entry. "Tweaked the prompt" is not an engineering practice.
-3. **Eval before promotion.** A version is not production-ready until it passes the eval suite. "Looks good" is not a pass.
-4. **Constraint floor is absolute.** If any constraint fails on a constraint-testing input, the pass rate doesn't matter. The constraint is broken and the version fails.
-5. **Name the failure modes before shipping.** An AI feature with unknown failure modes is a feature with unmitigated risk. Document what you expect to fail before users find it.
-
----
-
-## When NOT to Use This Skill
-
-- **You're working on a one-shot prompt** - prompts used once (document summarization for a batch job) don't need version control; only persistent system prompts do
-- **The prompt is internal tooling** - low-stakes internal tools with manual review have different discipline requirements than customer-facing agents
-- **You need to evaluate whether the prompt is solving the right problem** - use `judge-existence` to validate the feature; use this skill to discipline the execution
+- Anatomia: papel presente mas vazio ("assistente prestativo"); tarefa ausente (sem formato de resposta); restrição única (concorrentes) e nenhuma sobre reembolso; zero exemplos; reserva ausente.
+- Versão: atribuir v1.0.0 ao atual. Registro da mudança proposta v1.1.0: acrescentar restrição "nunca prometa reembolso sem consultar a política", motivo: falha reportada, impacto esperado no eval: restrições de reembolso 0% → 100% nos casos de teste.
+- Suíte (16 exemplos): 6 caminho feliz, 5 borda (pedido em outro idioma, cliente irritado), 3 restrição (cliente exige reembolso fora do prazo; cliente pergunta preço do concorrente), 2 reserva (pergunta sobre assunto sem relação com a loja).
+- Modos de falha: promessa indevida de reembolso (entrada: cliente insistente), invenção de prazo de entrega (entrada: pedido sem rastreio), tom frio com cliente irritado.
+- Promoção: restrições 100% (piso absoluto); reserva ≥ 90%; caminho feliz ≥ 85%. Lançar atrás de chave de liberação gradual e observar 48 horas.
 
 ## Referências
 

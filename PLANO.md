@@ -20,11 +20,12 @@
 - Servidor MCP para expor as skills a clientes que não leem `SKILL.md`.
 
 ## Status
-- Publicado em https://github.com/fernandafaria/agentes (commit inicial 59ff004).
-- v0.3.0 (revisão de qualidade e sistemas multiagentes) em commit local, aguardando revisão antes do envio.
+- Publicado em https://github.com/fernandafaria/agentes (histórico reescrito; main = b5684de).
+- v0.3.0 (revisão de qualidade e sistemas multiagentes) publicado no commit b5684de, com o histórico reescrito.
+- v0.4.0 (exemplos em todas as skills próprias e corpo em português) em commit local, aguardando revisão antes do envio.
 
 ## Em aberto
-1. Aprovar o envio da v0.3.0.
-2. Decidir se reescreve o histórico público para tirar os nomes que ficaram no commit 59ff004.
-3. Decidir o idioma único dos corpos das skills (ou manter os dois).
+1. Aprovar o envio da v0.4.0.
+2. Enviar (ou não) o pedido de limpeza do commit antigo 59ff004 ao suporte do GitHub (texto pronto em `github-purge-request.md`).
+3. Decidir se os arquivos de `references/` também passam para português.
 4. Template do Grok Bot e servidor MCP: versão futura.

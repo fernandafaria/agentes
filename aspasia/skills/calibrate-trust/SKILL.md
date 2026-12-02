@@ -18,165 +18,162 @@ metadata:
 - **Entrada:** o que o agente vai fazer em nome da pessoa e o custo de cada erro.
 - **Saída:** taxonomia de ações por reversibilidade e alcance, nível de autonomia por ação, rampa de confiança, gatilhos de escalada e pisos inegociáveis.
 
-## Core Principle
+## Princípio central
 
-Autonomy is not a binary. Every agent action lives somewhere on a gradient from "agent decides silently" to "agent refuses and hands to human." The design failure isn't too much autonomy or too little - it's applying the wrong level to the wrong action.
+Autonomia não é binária. Toda ação de um agente vive em algum ponto de um gradiente que vai de "o agente decide em silêncio" a "o agente recusa e passa para um humano". A falha de design não é autonomia demais nem de menos: é aplicar o nível errado à ação errada.
 
-The question is never "is this an agent?" The question is: **for each action this agent takes, where on the autonomy gradient should it live - and what evidence unlocks a higher level?**
+A pergunta nunca é "isto é um agente?". A pergunta é: **para cada ação que este agente toma, onde no gradiente ela deve viver, e que evidência libera um nível mais alto?**
 
-Reversibility is the primary signal. An irreversible action that was wrong cannot be corrected. An autonomous agent issuing a refund the customer didn't ask for, deleting a file the user still needed, or sending an email with the wrong recipient - these are errors the user experiences directly, without recourse.
+Reversibilidade é o sinal principal. Uma ação irreversível que estava errada não se corrige. Um agente autônomo que faz um reembolso que o cliente não pediu, apaga um arquivo de que a pessoa ainda precisava ou manda um e-mail para o destinatário errado: são erros que a pessoa sente diretamente, sem recurso.
 
-The trust matrix is the product answer to "where does this agent live on the gradient?" It is not a technical artifact. It is a product decision, made explicitly, with rationale.
+A matriz de confiança é a resposta de produto a "onde este agente vive no gradiente?". Não é um artefato técnico. É uma decisão de produto, tomada de forma explícita, com justificativa.
 
----
+## O processo em 5 etapas
 
-## The 5-Stage Process
+### Etapa 1: inventarie cada ação
 
-### Stage 1: Inventory Every Action
+Antes de atribuir níveis, nomeie cada ação discreta que o agente pode tomar. Não categorias: ações específicas.
 
-Before assigning autonomy levels, name every discrete action the agent can take. Not categories - specific actions.
+**Não:** "o agente gerencia e-mails".
+**Sim:** "o agente redige resposta", "o agente arquiva", "o agente marca como urgente", "o agente apaga", "o agente encaminha para endereço externo".
 
-**Not:** "the agent manages emails"
-**Yes:** "the agent drafts reply," "the agent archives," "the agent marks urgent," "the agent deletes," "the agent forwards to external address"
+Inventário incompleto produz calibração incompleta. A ação que ficou de fora costuma ser a que causa o incidente.
 
-Incomplete action inventory produces incomplete trust calibration. The action that gets left out is usually the one that causes the incident.
+Para cada ação, documente:
 
-For each action, document:
-- `action_name` - specific verb + object
-- `description` - when this action triggers
-- `reversibility` - 1-5 (1 = permanent, 5 = trivially undoable)
-- `blast_radius` - who else is affected? (user-only, team-visible, external, financial, legal)
-- `frequency` - how often does this action occur?
+- `action_name`: verbo + objeto específicos;
+- `description`: quando a ação dispara;
+- `reversibility`: de 1 a 5 (1 = permanente, 5 = trivialmente desfeita);
+- `blast_radius`: quem mais é afetado (só a pessoa, equipe, externo, financeiro, legal);
+- `frequency`: com que frequência ocorre.
 
-**Reversibility scale:**
-- 5: Trivially undoable (toggle a preference, reorder a list, draft a message not sent)
-- 4: Undoable with effort (moved file → restore from history, reformatted doc → undo)
-- 3: Recoverable with external help (deleted calendar event → recreate manually, sent internal Slack → correct with follow-up)
-- 2: Recoverable with significant cost (external email sent → damage done but can follow up, refund issued → reversible but friction)
-- 1: Permanent or near-permanent (account deletion, published public content, legal filing, external financial transfer)
+**Escala de reversibilidade:**
 
-**Blast radius scale:**
-- User-only: only the user sees the effect
-- Team-visible: teammates or collaborators see the effect
-- External: outside the organization sees the effect (customers, partners)
-- Financial: money moves
-- Legal: creates legal obligations, records, or liability
+- 5: trivialmente desfeita (alternar uma preferência, reordenar uma lista, rascunho não enviado).
+- 4: desfeita com esforço (arquivo movido → restaurar do histórico, documento reformatado → desfazer).
+- 3: recuperável com ajuda externa (evento de agenda apagado → recriar à mão, mensagem interna enviada → corrigir em seguida).
+- 2: recuperável com custo significativo (e-mail externo enviado → o dano está feito, dá para acompanhar; reembolso emitido → reversível, mas com atrito).
+- 1: permanente ou quase (exclusão de conta, conteúdo público publicado, protocolo legal, transferência financeira externa).
 
----
+**Escala de alcance do dano:**
 
-### Stage 2: Assign Autonomy Levels
+- Só a pessoa: apenas ela vê o efeito.
+- Visível à equipe: colegas ou colaboradores veem.
+- Externo: gente de fora da organização vê (clientes, parceiros).
+- Financeiro: dinheiro se move.
+- Legal: cria obrigação, registro ou responsabilidade legal.
 
-For each action, assign a default autonomy level based on reversibility and blast radius:
+### Etapa 2: atribua níveis de autonomia
 
-**AUTO** - Agent executes without confirmation. User notified after (if at all).
-Use when: reversibility ≥ 4, blast radius = user-only or team-visible, and frequency is high enough that friction costs exceed risk.
+Para cada ação, atribua um nível padrão com base em reversibilidade e alcance.
 
-**CONFIRM** - Agent proposes, user approves with one click/tap before execution.
-Use when: reversibility 3-4, blast radius = team-visible or external-low-stakes, or when frequency is moderate enough that approval cadence is tolerable.
+**AUTO.** O agente executa sem confirmação. A pessoa é avisada depois (se for).
+Use quando: reversibilidade ≥ 4, alcance só da pessoa ou visível à equipe, e frequência alta o bastante para que o custo do atrito supere o risco.
 
-**ASK** - Agent asks before proposing. User provides guidance, then agent acts (or confirms again).
-Use when: reversibility 1-2, blast radius = external or financial or legal, or action is ambiguous enough that wrong interpretation causes irreversible harm.
+**CONFIRM.** O agente propõe; a pessoa aprova com um toque antes da execução.
+Use quando: reversibilidade 3 ou 4, alcance visível à equipe ou externo de baixo risco, ou frequência moderada o bastante para a cadência de aprovação ser tolerável.
 
-**SURRENDER** - Agent does not act. Hands to human with context.
-Use when: reversibility = 1, blast radius = legal/financial/reputational with no recovery path, or action requires judgment that exceeds agent's reliable operating range.
+**ASK.** O agente pergunta antes de propor. A pessoa orienta, e então o agente age (ou confirma de novo).
+Use quando: reversibilidade 1 ou 2, alcance externo, financeiro ou legal, ou a ação é ambígua o bastante para que uma leitura errada cause dano irreversível.
 
-**The non-negotiable rule:** No action with reversibility = 1 and blast radius = financial/legal/external should be AUTO. Ever. Not for new users, not for power users, not "with appropriate logging." The cost of one wrong autonomous execution in this category exceeds the UX benefit of removing confirmation.
+**SURRENDER.** O agente não age. Passa para um humano com contexto.
+Use quando: reversibilidade = 1, alcance legal, financeiro ou de reputação sem caminho de recuperação, ou a ação exige julgamento além da faixa em que o agente opera com confiabilidade.
 
----
+**A regra inegociável:** nenhuma ação com reversibilidade = 1 e alcance financeiro, legal ou externo pode ser AUTO. Nunca. Nem para pessoa nova, nem para pessoa avançada, nem "com registro adequado". O custo de uma execução autônoma errada nessa categoria supera o ganho de UX de tirar a confirmação.
 
-### Stage 3: Design Trust Ramping
+### Etapa 3: desenhe a rampa de confiança
 
-A trust matrix for a new user is not the trust matrix for a user 90 days in. Trust should escalate based on **evidence of competence**, not time elapsed.
+A matriz de uma pessoa nova não é a de quem usa há 90 dias. A confiança deve subir por **evidência de competência**, não por tempo decorrido.
 
-Evidence types that unlock higher autonomy:
-- **Usage volume:** N actions of type X completed without intervention signals the action type is well-understood
-- **Correction rate:** User rarely reverses or undoes this action type → lower default friction warranted
-- **Explicit delegation:** User explicitly says "handle all X automatically" - creates auditable permission record
-- **Error recovery behavior:** User did receive a wrong output and resolved it gracefully → agent saw how to recover
+Evidências que liberam mais autonomia:
 
-**Three trust stages:**
+- **Volume de uso:** N ações do tipo X concluídas sem sinal de intervenção indicam que o tipo está bem entendido.
+- **Taxa de correção:** a pessoa raramente desfaz esse tipo de ação → atrito padrão menor se justifica.
+- **Delegação explícita:** a pessoa diz "cuide de todo X automaticamente": cria um registro auditável de permissão.
+- **Comportamento de recuperação:** a pessoa recebeu uma saída errada e resolveu com tranquilidade → o agente viu como recuperar.
 
-**Stage 1 (New User):** Default levels as assigned in Stage 2. Maximum friction on medium-risk actions. Agent asks more than strictly necessary - better to be annoying than wrong.
+**Três estágios de confiança:**
 
-**Stage 2 (Established, 30-90 days):** CONFIRM → AUTO for high-frequency, low-blast-radius actions with low correction rate. ASK → CONFIRM for medium-risk actions where user has demonstrated handling. Nothing changes on reversibility-1 actions.
+- **Estágio 1 (pessoa nova):** níveis padrão da etapa 2. Atrito máximo em ações de risco médio. O agente pergunta mais do que o estritamente necessário: melhor ser chato do que errar.
+- **Estágio 2 (estabelecida, 30 a 90 dias):** CONFIRM → AUTO para ações de alta frequência, baixo alcance e baixa taxa de correção. ASK → CONFIRM para ações de risco médio em que a pessoa demonstrou saber lidar. Nada muda nas ações de reversibilidade 1.
+- **Estágio 3 (avançada ou com delegação explícita):** AUTO para a maioria das ações com reversibilidade ≥ 3. CONFIRM segue ativo em ações de alcance externo, independente da taxa de correção. O piso de SURRENDER permanece fixo em todas as ações legais ou financeiras de reversibilidade 1.
 
-**Stage 3 (Power User / Explicit Delegation):** AUTO for most actions where reversibility ≥ 3. CONFIRM still active on external-blast-radius actions regardless of correction rate. SURRENDER floor stays fixed on all reversibility-1 legal/financial actions.
+**Não suba por tempo apenas.** Quem ficou 60 dias inativa e volta não é pessoa avançada. Confiança se baseia em evidência, não em antiguidade.
 
-**Do not ramp based on time alone.** A user who has been inactive for 60 days and returns is not a power user. Trust is evidence-based, not tenure-based.
+### Etapa 4: defina os gatilhos de escalada
 
----
+A rampa de confiança sobe a autonomia. Os gatilhos de escalada a descem, ou a pausam, quando os sinais indicam risco maior.
 
-### Stage 4: Define Escalation Triggers
+**Gatilhos imediatos (vão para SURRENDER temporariamente):**
 
-Trust ramping moves autonomy up. Escalation triggers move it down - or pause it - when signals indicate higher risk.
+- confiança do agente abaixo do limiar numa ação de alto risco;
+- a ação envolve um padrão que o agente nunca viu neste contexto;
+- a pessoa expressa incerteza, contradição ou frustração na sessão;
+- a taxa de erro nesse tipo de ação sobe acima da linha de base nas últimas N execuções;
+- a ação afetaria um novo destinatário ou destino com o qual a pessoa nunca trabalhou.
 
-**Immediate escalation triggers (move to SURRENDER temporarily):**
-- Agent confidence below threshold on a high-stakes action
-- Action involves a pattern the agent hasn't seen before in this context
-- User expresses uncertainty, contradiction, or frustration in the session
-- Error rate on this action type spikes above baseline in last N executions
-- Action would affect a new recipient/destination the user has never worked with
+**Volta ao normal depois de:**
 
-**De-escalation back to normal after:**
-- User confirms they want agent to proceed and acknowledges the risk
-- One successful execution with user monitoring
-- User explicitly re-grants autonomy for this action
+- a pessoa confirmar que quer que o agente prossiga e reconhecer o risco;
+- uma execução bem-sucedida com a pessoa acompanhando;
+- a pessoa devolver explicitamente a autonomia para essa ação.
 
-**The 3-strike rule:** Three consecutive errors on the same action type → that action type drops to SURRENDER until user explicitly re-grants permission. No automatic recovery. The user must actively unlock it.
+**A regra das 3 falhas:** três erros consecutivos no mesmo tipo de ação → esse tipo cai para SURRENDER até a pessoa devolver a permissão explicitamente. Sem recuperação automática. A pessoa precisa destravar de forma ativa.
 
----
+### Etapa 5: declare os pisos inegociáveis
 
-### Stage 5: Declare the Non-Negotiable Floors
+Algumas ações nunca devem ser AUTO, qualquer que seja o estágio, a maturidade da pessoa ou a delegação explícita:
 
-Some actions should never be AUTO regardless of trust stage, user maturity, or explicit delegation:
+1. **Comunicações externas irreversíveis:** primeiro e-mail para um contato externo novo, publicação de conteúdo público, correspondência legal.
+2. **Transações financeiras acima de um limite:** defina o limite de forma explícita (por exemplo, acima de R$ 250 sem confirmação, acima de R$ 2.500 exige ASK, acima de R$ 25.000 exige SURRENDER).
+3. **Mudanças de conta:** redefinir senha, excluir conta, conceder permissão a novas pessoas.
+4. **Atos ou acordos legais:** qualquer ação que crie obrigação legal.
+5. **Ações que tocam populações vulneráveis:** contexto de saúde, menores de idade, sinais de dificuldade financeira.
 
-1. **Irreversible external communications** - first email to a new external contact, public content publishing, legal correspondence
-2. **Financial transactions above threshold** - define the threshold explicitly (e.g., > $50 without confirmation, > $500 requires ASK, > $5000 requires SURRENDER)
-3. **Account-level changes** - password reset, account deletion, permission grants to new users
-4. **Legal filings or agreements** - any action that creates legal obligation
-5. **Actions that touch vulnerable populations** - healthcare context, minors, financial distress signals
+Documente os pisos de forma explícita. Não como lista do que "parece arriscado", e sim como categorias nomeadas com justificativa. A justificativa é o que impede o piso de ser corroído por "mas este caso específico é diferente".
 
-Document the floors explicitly. Not as a list of things that "feel risky" but as named categories with rationale. The rationale is what prevents the floor from being eroded by "but this specific case is different."
+## O que você deve entregar
 
----
+Dada uma especificação (descrição do agente, lista de ações, contexto, domínio), produza:
 
-## What You Must Deliver
+1. **Taxonomia de ações:** inventário completo das ações do agente com reversibilidade (1 a 5), alcance e frequência.
+2. **Matriz de confiança:** nível de autonomia por ação para cada estágio (nova / estabelecida / avançada). Em tabela. Toda ação presente.
+3. **Plano de rampa:** critérios de evidência específicos para ir do estágio 1 ao 2 e ao 3. Sem gatilho só de tempo.
+4. **Protocolo de escalada:** pelo menos 3 gatilhos específicos. A regra das 3 falhas. Caminho de recuperação.
+5. **Pisos inegociáveis:** lista nomeada de ações que ficam em ASK ou SURRENDER qualquer que seja o estágio. Justificativa por item.
 
-Given a feature spec (agent description, action list, user context, product domain), produce:
+## Limites inegociáveis
 
-### 1. Action Taxonomy
-Complete inventory of agent actions with reversibility (1-5), blast radius, and frequency.
+1. **Sem inventário incompleto.** Se você não nomeia a ação de forma específica, não calibra o nível dela. "Gerenciar e-mails" não é uma ação.
+2. **Reversibilidade = 1 + alcance externo, financeiro ou legal → nunca AUTO.** Sem exceção para pessoa avançada, delegação explícita ou "com registro".
+3. **A rampa exige evidência, não tempo.** 90 dias de inatividade não são 90 dias de competência demonstrada.
+4. **Os pisos precisam ser nomeados.** "Ações de alto risco" vago não é piso. Tipos de ação nomeados com justificativa são pisos.
+5. **A regra das 3 falhas é obrigatória.** Um agente que não degrada com elegância depois de falhas repetidas é um agente esperando para causar um incidente.
 
-### 2. Trust Matrix
-Autonomy level per action for each trust stage (New / Established / Power User). Table format. Every action present.
+## Quando NÃO usar esta skill
 
-### 3. Trust Ramping Plan
-Specific evidence criteria to move from Stage 1 → 2 → 3. No time-only triggers.
+- **A feature não tem ações do agente:** se a IA é só leitura (resumo, classificação sem ação seguinte), não há problema de calibração de confiança.
+- **Todas as ações têm reversibilidade 5:** um assistente criativo que só redige, sem enviar nem publicar, não precisa de matriz de confiança.
+- **A feature é um protótipo:** calibrar confiança é artefato de prontidão para produção; fazê-lo antes de o conjunto de ações estabilizar é prematuro.
+- **Você precisa decidir se um agente de IA é a solução certa:** use `judge-existence` primeiro.
 
-### 4. Escalation Protocol
-At least 3 specific escalation triggers. The 3-strike rule. Recovery path.
+## Exemplo
 
-### 5. Non-Negotiable Floors
-Named list of actions that stay at ASK or SURRENDER regardless of trust stage. Rationale per item.
+**Entrada:** assistente que cuida da agenda de uma pessoa: lê convites, responde, cria e cancela reuniões.
 
----
+**Saída (resumo):**
 
-## Guardrails (Non-Negotiable)
+| Ação | Reversibilidade | Alcance | Estágio 1 | Estágio 2 | Estágio 3 |
+|---|---|---|---|---|---|
+| Sugerir horário livre | 5 | só a pessoa | AUTO | AUTO | AUTO |
+| Aceitar convite de colega | 4 | equipe | CONFIRM | AUTO | AUTO |
+| Recusar convite de cliente | 2 | externo | ASK | CONFIRM | CONFIRM |
+| Cancelar reunião com convidados externos | 2 | externo | ASK | ASK | CONFIRM |
+| Responder convite de pessoa nova de fora | 1 | externo | SURRENDER | ASK | ASK |
 
-1. **No incomplete action inventory.** If you can't name the action specifically, you can't calibrate its trust level. "Manage emails" is not an action.
-2. **Reversibility = 1 + blast radius = external/financial/legal → never AUTO.** No exceptions for power users, explicit delegation, or "with logging."
-3. **Trust ramping requires evidence, not time.** 90 days of inactivity is not 90 days of demonstrated competence.
-4. **Floors must be named.** Vague "high-risk actions" is not a floor. Named action types with rationale are floors.
-5. **3-strike rule is mandatory.** An agent that doesn't degrade gracefully after repeated failure is an agent waiting to cause an incident.
-
----
-
-## When NOT to Use This Skill
-
-- **Feature has no agent actions** - if the AI is read-only (summarization, classification with no downstream action), there is no trust calibration problem
-- **Actions are all reversibility-5** - a creative assistant that only drafts content with no send/publish doesn't need a trust matrix
-- **Feature is a prototype** - trust calibration is a production-readiness artifact; calibrating trust before the action set is stable is premature
-- **You need to decide if an AI agent is the right solution** - use `judge-existence` first
+- Rampa: do estágio 1 para o 2, 20 aceites de colegas sem desfazer; do 2 para o 3, delegação explícita "cuide dos convites internos".
+- Escalada: pedido de reunião de contato nunca visto, ou pessoa escrevendo "cancela tudo hoje" em tom de pressa, vai para ASK.
+- Piso: primeira resposta a contato externo novo nunca é AUTO, pelo risco de reputação.
 
 ## Referências
 

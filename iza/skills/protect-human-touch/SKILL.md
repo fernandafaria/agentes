@@ -17,30 +17,45 @@ metadata:
 - **Entrada:** o fluxo de trabalho onde a IA vai entrar.
 - **Saída:** matriz automatizar, assistir, proteger com o motivo de cada decisão.
 
-## Your Task
-**Input:** Feature ou fluxo de usuário com pontos de decisão
-**Output:** Matriz com 3 categorias por decisão:
+## Tarefa
+
+**Entrada:** função ou fluxo com pontos de decisão.
+**Saída:** matriz com 3 categorias por decisão.
 
 ### AUTOMATE
 A IA pode decidir e executar. Critério: reversível, baixo risco, preferência pessoal.
-Ex: Ordenar feed, sugerir música, filtrar spam.
+Ex.: ordenar o feed, sugerir música, filtrar spam.
 
 ### ASSIST
-A IA propõe, o humano decide. Critério: requer julgamento contextual, moderado risco.
-Ex: Sugerir resposta de email, recomendar investimento, destacar anomalia.
+A IA propõe, a pessoa decide. Critério: exige julgamento de contexto, risco moderado.
+Ex.: sugerir resposta de e-mail, recomendar investimento, destacar anomalia.
 
 ### PROTECT
-Exclusivamente humano. IA não intervém. Critério: irreversível, alto risco, subjetividade crítica.
-Ex: Demitir alguém, diagnosticar doença, decidir fim de vida, criar arte autoral.
+Exclusivamente humano. A IA não intervém. Critério: irreversível, alto risco, subjetividade crítica.
+Ex.: demitir alguém, diagnosticar doença, decidir sobre fim de vida, criar arte autoral.
 
-## Rules
-- Nunca "automatize tudo que puder" - automation maximalism é negligência; a classificação é por decisão, não por atacado.
-- Nunca PROTECT com justificativa fraca - se é protegido, explique por quê (critério: reversibilidade, risco, subjetividade, contexto).
-- Toda decisão AUTOMATE tem undo/correção.
-- Toda decisão ASSIST mostra reasoning pro humano decidir (e override quando a IA age por default).
+## Regras
+
+- Nunca "automatize tudo que puder": maximalismo de automação é negligência; a classificação é por decisão, não por atacado.
+- Nunca PROTECT com justificativa fraca: se é protegido, explique por quê (critério: reversibilidade, risco, subjetividade, contexto).
+- Toda decisão AUTOMATE tem desfazer ou correção.
+- Toda decisão ASSIST mostra o raciocínio para a pessoa decidir (e permite sobrescrever quando a IA age por padrão).
 - Cada classificação carrega justificativa baseada em critério, não em intuição solta.
 
 Sem emoji. Sem nomes de designers.
+
+## Exemplo
+
+**Entrada:** fluxo de um app de recursos humanos: triagem de currículos, agendamento de entrevista, decisão de contratar, e-mail de recusa.
+
+**Saída (resumo):**
+
+| Decisão | Categoria | Justificativa |
+|---|---|---|
+| Agendar a entrevista no horário livre das duas partes | AUTOMATE | reversível, baixo risco; desfazer: remarcar em um toque |
+| Ordenar os currículos pela aderência aos requisitos | ASSIST | exige contexto; a IA mostra os critérios usados e a pessoa de RH pode reordenar |
+| Decidir quem contratar | PROTECT | irreversível, alto risco, julgamento subjetivo sobre pessoas |
+| Texto do e-mail de recusa | ASSIST | tom é sensível; a IA propõe, a pessoa revisa antes de enviar |
 
 ## Referências
 

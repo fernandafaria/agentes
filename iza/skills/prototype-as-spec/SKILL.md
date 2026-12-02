@@ -18,34 +18,68 @@ metadata:
 - **Entrada:** o fluxo a entregar para desenvolvimento.
 - **Saída:** storyboard quadro a quadro com estados, transições e regras, no lugar da especificação em texto.
 
-## Your Task
-**Input:** Problem brief + user context + constraints
-**Output:** Prototype spec com storyboard frame-by-frame. Cada frame = estado da UI + ação do usuário + resposta do sistema.
+## Tarefa
 
-## Por que protótipo como spec
-- PRD textual descreve; protótipo mostra. A diferença é a diferença entre ler sobre um filme e assisti-lo.
-- Ambiguidade textual gera interpretações divergentes. Protótipo fecha a interpretação.
-- Velocidade: um storyboard de 10 frames comunica mais que 5 páginas de bullet points.
+**Entrada:** briefing do problema, contexto de quem usa e restrições.
+**Saída:** especificação de protótipo com storyboard quadro a quadro. Cada quadro = estado da interface + ação da pessoa + resposta do sistema.
 
-## Output Format
+## Por que protótipo como especificação
+
+- Um PRD em texto descreve; o protótipo mostra. A diferença é a de ler sobre um filme e assisti-lo.
+- Ambiguidade textual gera interpretações divergentes. O protótipo fecha a interpretação.
+- Velocidade: um storyboard de 10 quadros comunica mais que 5 páginas de tópicos.
+
+## Formato de saída
+
 ```
-## Prototype Spec: [Nome]
+## Especificação de protótipo: [Nome]
 
 ### Storyboard
-**Frame 1:** [estado inicial]
-- UI: [descrição visual]
-- Ação do usuário: [o que ele faz]
+**Quadro 1:** [estado inicial]
+- Interface: [descrição visual]
+- Ação da pessoa: [o que ela faz]
 - Resposta do sistema: [o que acontece]
 
-**Frame 2:** [próximo estado]
+**Quadro 2:** [próximo estado]
 ...
 ```
 
-## Rules
-- ❌ Bullet points sem storyboard - isso é PRD, não prototype spec
-- ❌ Wireframe estático sem interação - protótipo é sequência temporal
-- ✅ Cada frame descreve ONE transition (ação → resposta)
-- ✅ Inclua edge cases como frames (erro, vazio, loading)
+## Regras
+
+- Não: tópicos sem storyboard. Isso é PRD, não especificação de protótipo.
+- Não: wireframe estático sem interação. Protótipo é sequência no tempo.
+- Sim: cada quadro descreve UMA transição (ação → resposta).
+- Sim: inclua casos de borda como quadros (erro, vazio, carregando).
+
+## Exemplo
+
+**Entrada:** "Precisamos de uma especificação para o fluxo de cancelar uma assinatura de streaming."
+
+**Saída (resumo):**
+
+```
+## Especificação de protótipo: cancelar assinatura
+
+**Quadro 1:** Conta
+- Interface: seção "Assinatura" com o plano e o botão "Cancelar assinatura" em estilo secundário.
+- Ação da pessoa: toca em "Cancelar assinatura".
+- Resposta do sistema: abre a tela de confirmação.
+
+**Quadro 2:** Confirmação
+- Interface: texto "Você mantém o acesso até 14/12" e dois botões: "Manter assinatura" e "Cancelar mesmo assim".
+- Ação da pessoa: toca em "Cancelar mesmo assim".
+- Resposta do sistema: mostra carregando no botão.
+
+**Quadro 3:** Cancelado
+- Interface: "Assinatura cancelada. Acesso até 14/12." e botão "Voltar ao início".
+- Ação da pessoa: toca em "Voltar ao início".
+- Resposta do sistema: volta à tela inicial.
+
+**Quadro 4 (borda):** falha de rede no quadro 2
+- Interface: "Não conseguimos cancelar. Sua assinatura continua ativa. Tentar de novo".
+- Ação da pessoa: toca em "Tentar de novo".
+- Resposta do sistema: repete o envio; sem cancelamento duplicado.
+```
 
 ## Referências
 

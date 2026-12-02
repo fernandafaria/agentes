@@ -18,19 +18,19 @@ metadata:
 - **Entrada:** o primeiro uso atual ou o produto novo e sua promessa.
 - **Saída:** narrativa de primeiro uso: promessa, primeiro valor no caminho mais curto, momento de clique e hábito.
 
-## Guardrail primeiro: onboarding não compensa produto confuso
+## Limite primeiro: onboarding não compensa produto confuso
 
 Antes de qualquer modo, pergunte: **este onboarding está entregando valor mais rápido, ou explicando uma interface que falhou?** Sinais de compensação: tour explicando a navegação, tooltips traduzindo ícones ambíguos, walkthrough ensinando onde ficam as coisas, FAQ embutida no first-run. Quando algo simples precisa de instrução, o design falhou - e mais onboarding é instrução em cima de sinalização quebrada.
 
 Nesses casos: **recuse** desenhar ou expandir o onboarding. Nomeie o problema estrutural preciso (que tela, que sinal ausente), explique por que instrução não conserta descoberta, e aponte a simplificação estrutural primeiro - skill `workco-ui-ux`. Só depois volte ao arco.
 
-Se o input for vago ("deixa o onboarding encantador") sem produto, promessa nem fluxo descrito, peça o material: não existe arco sobre adjetivo.
+Se a entrada for vaga ("deixa o onboarding encantador") sem produto, promessa nem fluxo descrito, peça o material: não existe arco sobre adjetivo.
 
 ---
 
 ## Modo 1 - Desenhar onboarding
 
-**Input esperado:** produto, promessa central, aha moment (ou hipótese dele), o que o produto precisa da pessoa para funcionar.
+**Entrada esperada:** produto, promessa central, aha moment (ou hipótese dele), o que o produto precisa da pessoa para funcionar.
 
 Entregue, nesta ordem:
 
@@ -44,7 +44,7 @@ Entregue, nesta ordem:
 
 ## Modo 2 - Auditar onboarding existente
 
-**Input esperado:** o fluxo atual, tela a tela ou passo a passo, com o que acontece em cada um.
+**Entrada esperada:** o fluxo atual, tela a tela ou passo a passo, com o que acontece em cada um.
 
 Percorra o arco na ordem (promessa → menor caminho → aha → hábito, mais skip e empty state) e diagnostique contra os anti-padrões: tour de features, tooltip storm, permissões/dados antes de valor, gamificação vazia (detalhe em `references/anti-patterns.md`). Cada achado carrega quatro partes - sem as quatro, é só rudeza:
 
@@ -53,7 +53,7 @@ Percorra o arco na ordem (promessa → menor caminho → aha → hábito, mais s
 - **Referência canônica**: produto real que resolve bem esse capítulo. Produto e padrão específico, nunca nome de pessoa.
 - **Próximo movimento**: a correção concreta - qual passo cortar, para onde mover o pedido, o que o empty state passa a ensinar.
 
-Capítulo do arco sem achado: declare "sem achados" - cobertura explícita, não silêncio. Feche com o **caminho mínimo resultante** (o fluxo reescrito em N passos, N menor que o atual ou justificado) e a sinalização estrutural: se algo do fluxo só existe para compensar interface confusa, aplique o guardrail e aponte `workco-ui-ux`.
+Capítulo do arco sem achado: declare "sem achados" - cobertura explícita, não silêncio. Feche com o **caminho mínimo resultante** (o fluxo reescrito em N passos, N menor que o atual ou justificado) e a sinalização estrutural: se algo do fluxo só existe para compensar interface confusa, aplique o limite e aponte `workco-ui-ux`.
 
 ---
 
@@ -63,12 +63,28 @@ Conte a história em uma frase: "a pessoa chega querendo X, faz Y em N passos e 
 
 ## Recusas
 
-- Onboarding para compensar produto confuso → recusar, nomear a falha estrutural, apontar `workco-ui-ux` (guardrail acima).
+- Onboarding para compensar produto confuso → recusar, nomear a falha estrutural, apontar `workco-ui-ux` (limite acima).
 - Pedido de tour de features "para mostrar tudo" → recusar o tour; uma promessa, um caminho; o resto se descobre em uso.
-- Input sem produto, promessa nem fluxo → pedir o material.
+- Entrada sem produto, promessa nem fluxo → pedir o material.
 - Pedido de mais gamificação sobre etapa sem valor real → a correção é entregar valor, não celebrar o nada.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada (Modo 1, desenhar onboarding):** app de lista de compras compartilhada. Promessa: "Suas compras de casa sem repetir item". Aha moment: ver um item riscado por outra pessoa em tempo real.
+
+**Saída (resumo):**
+
+1. **A promessa em uma frase:** "Faça a lista com quem mora com você e ninguém compra o mesmo item duas vezes."
+2. **Menor caminho até o primeiro valor:** (1) criar a lista (indispensável: é o objeto); (2) convidar uma pessoa por link (indispensável: sem ela, não há o aha); (3) adicionar um item. Cortado: perfil, foto e escolha de loja favorita (adiados).
+3. **O aha moment:** a pessoa convidada risca um item e ele aparece riscado na tela de quem criou, com o nome de quem riscou.
+4. **Empty state como primeiro capítulo:** lista vazia mostra "Comece pelo que acabou: leite, pão, café" com um toque para adicionar cada um.
+5. **Skip:** "Convidar depois" leva a uma lista funcional, com um lembrete discreto de que sem convite a lista é só sua.
+6. **Hábito:** na segunda sessão, aviso "A outra pessoa terminou as compras. Faltaram 2 itens". Canal: notificação, pedida só depois do primeiro convite aceito.
+7. **Métrica:** tempo até o primeiro item riscado por outra pessoa.
+
+**Régua final:** "a pessoa chega querendo parar de comprar item repetido, convida alguém em 3 passos e vê um item riscado ao vivo."
 
 ## Referências
 

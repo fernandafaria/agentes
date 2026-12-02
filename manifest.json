@@ -1,6 +1,6 @@
 {
-  "version": "0.3.0",
-  "status": "public; v0.3.0 under review (local commit, not pushed)",
+  "version": "0.4.0",
+  "status": "public v0.3.0; v0.4.0 local commit, not pushed",
   "public_repo": "fernandafaria/agentes",
   "repo_url": "https://github.com/fernandafaria/agentes",
   "license": "MIT",

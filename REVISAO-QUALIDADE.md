@@ -1,8 +1,22 @@
-# Revisão de qualidade (v0.3.0)
+# Revisão de qualidade (v0.3.0 e v0.4.0)
 
 Revisão feita em 02/12/2026 sobre o commit público 59ff004. Passei por todas as 75 skills, as 43 lentes, o README, os manifestos de plugin e as instruções de instalação. Abaixo: o que encontrei, o que mudei e o que ainda fica.
 
-## Resumo
+## v0.4.0: exemplos e idioma único (02/12/2026)
+
+Segunda rodada, em cima do commit b5684de (histórico já reescrito). Mexi no corpo das skills; as descrições em inglês, os nomes das skills, os links e os rótulos de veredito ficaram como estavam.
+
+| Tema | O que fiz |
+|---|---|
+| Exemplos | Toda skill própria tem agora uma seção `## Exemplo` com entrada e saída fictícias e genéricas (clínica veterinária, padaria, app de bicicletas, app de notas, coworking). 63 skills ganharam exemplo; 8 já tinham e foram normalizadas para o mesmo título (4 estavam como "Exemplo curto"). Nenhum exemplo usa nome de pessoa real, marca de cliente ou citação atribuída a alguém. Falas de entrevistas nos exemplos vêm marcadas como fictícias |
+| Idioma | O corpo de todas as 71 skills próprias está em português do Brasil, com os títulos também. A descrição de cada `SKILL.md` segue em inglês, porque é ela que dispara a skill. 52 corpos foram reescritos do inglês (20 da Aspasia, 32 da Iza); os demais só tiveram títulos e termos soltos traduzidos. Mantive em inglês termos de ofício que se dizem assim (hover, focus, easing, mise en place, painkiller, vitamin) e os rótulos de veredito que os contratos e os links usam (por exemplo `WELL_SHAPED`, `CHOSEN`, `LEFTOVER`, `AUTOMATE`) |
+| Voz | "IA" em vez de "AI" nos corpos; sem travessão longo; sem "ex-"; sem palavras de moda. Nomes próprios de personas de exemplo foram trocados por papéis (por exemplo "gerente de marketing, 34 anos") |
+| Conteúdo corrigido na tradução | `craft-positioning` dizia "5 movimentos" e listava 4: agora lista 5. `assumption-map` não tinha corpo (só lentes e referências): escrevi o método completo a partir de `references/method.md`. `accessibility-first` citava "2.4.7 Foco visível" como nível A (é AA), tinha percentuais de população sem fonte e uma amostra de cor ligada a "escolher tamanho": corrigi. `color-data` dava "1% de daltonismo": troquei por cerca de 8% dos homens e 0,5% das mulheres. Números de efeito esperado (+60% de insight, taxa de conclusão de 72 a 77%, retorno estimado) viraram hipóteses a medir em `color-data`, `psychology-applied-design` e `prototype-to-learn`. Marcas de institutos de pesquisa em exemplos de `benchmark-competitive` viraram "Instituto Alfa/Gama" |
+| Terceiros | `baseline-ui`, `design-tokens`, `fixing-accessibility` e `fixing-motion-performance` não receberam exemplo: o `ORIGIN.md` de cada uma diz "importado sem modificação" e a licença MIT pede que o texto de origem siga intacto. O texto original em inglês está em `UPSTREAM-SKILL.md` |
+| Versão | Plugins, `manifest.json` e `marketplace.json` em 0.4.0 (os quatro formatos de manifesto de cada agente) |
+| Auditoria | As checagens rodaram de novo depois das mudanças: 0 ocorrências em pessoas reais, nomes por heurística, marcas vetadas, código interno, segredos, e-mail, telefone e travessão. Links relativos: 0 quebrados |
+
+## v0.3.0: resumo
 
 | Tema | Achado | O que fiz |
 |---|---|---|
@@ -43,14 +57,16 @@ Revisão feita em 02/12/2026 sobre o commit público 59ff004. Passei por todas a
 
 ## O que ainda fica
 
-1. **Idioma misturado.** As descrições estão em inglês (para os clientes acharem a skill) e o "Quando usar" em português. O corpo de muitas skills ainda é em inglês, de outras em português. Decidir se padronizo tudo em um idioma ou mantenho os dois.
-2. **Exemplos.** Cerca de 40 skills ainda não têm exemplo de entrada e saída. Próximo passo: um exemplo curto por skill, começando pelas mais usadas.
+1. **Referências ainda em inglês.** O corpo das skills está todo em português, mas os arquivos de `references/` (155 arquivos, cerca de 16 mil linhas) seguem em inglês ou misturados. Traduzir tudo é um trabalho à parte. As skills se leem sozinhas sem eles.
+2. **Terceiros.** As 4 skills de terceiros têm `SKILL.md` já adaptado para português, embora o `ORIGIN.md` diga "importado sem modificação". Vale acertar o `ORIGIN.md` ou voltar ao texto original, e então decidir se um exemplo entra num arquivo separado.
 3. **Plugins separados.** Links entre agentes (`../../../iza/...`) só funcionam com os dois instalados lado a lado. No Claude Code, instalar os dois plugins resolve na maior parte dos casos, mas não testei o caminho em cache de plugins.
 4. **Instalação não testada de ponta a ponta** no Grok Bot e no Cursor via plugin. O caminho de cópia para `~/.cursor/skills/` segue a documentação atual do Cursor.
 5. **Leis com nome de pessoa.** Mantive nomes de conceitos consagrados (lei de Fitts, lei de Hick, por exemplo) porque são nomes de conceito, não citações nem aval. Se preferir, troco por descrições.
 6. **Lentes duplicadas.** Cinco lentes existem nos dois agentes com o mesmo texto, para cada plugin funcionar sozinho. Se uma mudar, a outra precisa mudar junto.
-7. **Histórico público.** O commit público anterior ainda contém os nomes que tirei agora. Limpar exige reescrever o histórico do repositório.
+7. **Commit antigo em cache.** O histórico foi reescrito (main = b5684de), mas o commit 59ff004 pode seguir acessível pelo SHA completo no GitHub. O pedido de limpeza ao suporte está redigido em `github-purge-request.md` (fora do repositório, não enviado).
 
-## Auditoria
+## Auditoria (v0.3.0)
 
 Rodei de novo as checagens (pessoas reais, nomes por heurística, marcas proibidas, código interno, segredos, e-mail, telefone, travessão longo) em 312 arquivos: 0 ocorrências. Links relativos: 0 quebrados.
+
+Na v0.4.0, mesmas checagens depois de acrescentar os exemplos e traduzir os corpos: 0 ocorrências; links relativos: 0 quebrados.

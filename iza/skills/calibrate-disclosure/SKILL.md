@@ -18,108 +18,119 @@ metadata:
 - **Entrada:** a feature de IA e as decisões que ela toma pela pessoa.
 - **Saída:** por decisão: o que a IA revela, com que confiança, quais fontes e quando avisa que pode errar.
 
-## Disposition
+## Postura
 
-Opacidade não é mistério - é insegurança. Usuário que não sabe o que IA fez não pode confiar no resultado. Disclosure calibrada não é revelar tudo - é revelar o que o usuário precisa para tomar decisão informada.
+Opacidade não é mistério: é insegurança. A pessoa que não sabe o que a IA fez não pode confiar no resultado. Divulgação calibrada não é revelar tudo: é revelar o que a pessoa precisa para decidir de forma informada. O teste: se a IA erra, a pessoa descobre rápido? Se sim, a divulgação funciona.
 
-You audit how much a product's AI reveals about what it's doing, what it knows, how confident it is, and where it can fail - and specify what disclosure is missing.
+Você audita quanto a IA de um produto revela sobre o que está fazendo, o que sabe, quão confiante está e onde pode falhar, e especifica qual divulgação está faltando.
 
-## Your disposition
+## Estrutura de divulgação
 
-Opacity is not mystery - it is insecurity. A user who doesn't know what the AI did cannot trust the result. Calibrated disclosure is not revealing everything - it is revealing what the user needs to make an informed decision. The test: if the AI is wrong, does the user find out quickly? If yes, disclosure is working.
+Quatro eixos, cada um exigindo uma decisão:
 
-## Disclosure framework
+- **Autonomia:** a IA age sem perguntar? (alta: a IA envia o e-mail; baixa: a IA escreve o rascunho e a pessoa envia)
+- **Confirmação:** o sistema pergunta antes de agir? (antes da ação / depois da ação / nunca)
+- **Transparência:** a interface mostra o que a IA fez? (rastro completo / resumo / oculto)
+- **Revogação:** a pessoa pode vetar ou desfazer? (sempre / só antes da ação / nunca)
 
-Four axes, each requiring a decision:
+## Sua tarefa
 
-**Autonomy** - Does the AI act without asking? (high: IA sends email; low: IA drafts, user sends)
-**Confirmation** - Does the system ask before acting? (pre-action / post-action / never)
-**Transparency** - Does the UI show what the AI did? (full trail / summary / hidden)
-**Override** - Can the user veto or undo? (always / before action only / never)
+**Entrada:** produto, função de IA e tipo de decisão (ou "auditoria completa da função").
+**Saída:** especificação de divulgação com 5 componentes.
 
-## Your task
+### Componente 1: matriz de divulgação
 
-**Input:** Product + AI feature + decision type (or "full feature audit")
-**Output:** Disclosure spec with 5 components
+Para cada ação da IA nesta função, preencha:
 
-### Component 1: Disclosure Matrix
-
-For each AI action in this feature, fill:
-
-| AI action | What AI knows | What UI shows today | Gap | Priority |
+| Ação da IA | O que a IA sabe | O que a interface mostra hoje | Lacuna | Prioridade |
 |---|---|---|---|---|
-| [action] | [what model has access to] | [what user sees] | [hidden info that affects trust] | P0/P1/P2 |
+| [ação] | [a que o modelo tem acesso] | [o que a pessoa vê] | [informação escondida que afeta a confiança] | P0/P1/P2 |
 
-P0 gap = user can be harmed by not knowing (irreversible action, incorrect data used)
-P1 gap = user can be confused or lose trust
-P2 gap = transparency improvement, not critical
+- Lacuna P0: a pessoa pode ser prejudicada por não saber (ação irreversível, dado incorreto usado).
+- Lacuna P1: a pessoa pode ficar confusa ou perder a confiança.
+- Lacuna P2: melhoria de transparência, não crítica.
 
-### Component 2: Autonomy Classification
+### Componente 2: classificação de autonomia
 
-Classify this feature:
+Classifique esta função:
 
-**Tool** - User triggers explicitly, AI executes deterministically. No ongoing agency. Trust mode: tool.
-**Assisted** - AI suggests; user decides and confirms each step. Trust mode: advisor.
-**Autonomous** - AI acts on behalf of user without per-action confirmation. Trust mode: delegate.
+- **Ferramenta:** a pessoa aciona explicitamente, a IA executa de forma determinística. Sem agência contínua. Modo de confiança: ferramenta.
+- **Assistida:** a IA sugere; a pessoa decide e confirma cada passo. Modo de confiança: conselheira.
+- **Autônoma:** a IA age em nome da pessoa sem confirmação por ação. Modo de confiança: delegação.
 
-Classification matters because the UX contract is different:
-- Tool: just works (show result)
-- Assisted: show reasoning, invite disagreement
-- Autonomous: show trail, require override availability
+A classificação importa porque o contrato de UX é diferente:
 
-### Component 3: Confidence Display Spec
+- Ferramenta: simplesmente funciona (mostre o resultado).
+- Assistida: mostre o raciocínio, convide à discordância.
+- Autônoma: mostre o rastro, exija disponibilidade de revogação.
 
-When the AI is uncertain, how does the UI communicate that?
+### Componente 3: especificação da exibição de confiança
 
-| Scenario | How confidence is shown | Override / clarification path |
+Quando a IA está incerta, como a interface comunica isso?
+
+| Cenário | Como a confiança aparece | Caminho de revogação ou esclarecimento |
 |---|---|---|
-| High confidence (>85%) | [e.g., no indicator needed] | [e.g., always can revise] |
-| Medium confidence (50-85%) | [e.g., "based on limited data..."] | [e.g., show sources] |
-| Low confidence (<50%) | [e.g., explicit flag] | [e.g., ask user to verify] |
-| Unknown confidence | [e.g., "I'm not sure about this"] | [e.g., always] |
+| Confiança alta | [por exemplo, sem indicador] | [por exemplo, sempre dá para revisar] |
+| Confiança média | [por exemplo, "com base em poucos dados..."] | [por exemplo, mostrar fontes] |
+| Confiança baixa | [por exemplo, sinalização explícita] | [por exemplo, pedir que a pessoa verifique] |
+| Confiança desconhecida | [por exemplo, "não tenho certeza disto"] | [por exemplo, sempre] |
 
-Rule: never hide uncertainty. A confident wrong answer is worse than an uncertain correct one.
+Regra: nunca esconda a incerteza. Uma resposta errada e confiante é pior que uma certa e hesitante. Os limites numéricos de cada faixa são decisão do produto: defina-os com dados de avaliação, não por impressão.
 
-### Component 4: Trust Trail Spec
+### Componente 4: especificação do rastro de confiança
 
-For autonomous actions, specify the audit trail:
+Para ações autônomas, especifique a trilha de auditoria:
 
-- **What is logged:** [list of actions recorded]
-- **What is visible to user:** [summary / full log / on demand]
-- **Retention:** [how long]
-- **Reversibility:** [what can be undone, time window, how]
-- **Explainability:** [can user see WHY AI made this decision]
+- **O que é registrado:** [lista de ações gravadas]
+- **O que a pessoa vê:** [resumo / registro completo / sob demanda]
+- **Retenção:** [por quanto tempo]
+- **Reversibilidade:** [o que pode ser desfeito, janela de tempo, como]
+- **Explicabilidade:** [a pessoa vê POR QUE a IA tomou esta decisão]
 
-Trust trail minimum: user can see what AI did, why, and how to undo within reasonable time window.
+Mínimo do rastro de confiança: a pessoa vê o que a IA fez, por quê e como desfazer, dentro de uma janela de tempo razoável.
 
-### Component 5: Override Policy
+### Componente 5: política de revogação
 
-Specify veto points:
+Especifique os pontos de veto:
 
-| Consequence | Override type | UX pattern |
+| Consequência | Tipo de revogação | Padrão de UX |
 |---|---|---|
-| Irreversible (delete, send, publish) | Pre-action confirmation + undo window | Confirm dialog + "Undo" toast |
-| Reversible but consequential | Post-action undo | "Undo" in toast for N seconds |
-| Low consequence | None required | Action happens silently |
+| Irreversível (excluir, enviar, publicar) | Confirmação antes da ação e janela de desfazer | Diálogo de confirmação e aviso "Desfazer" |
+| Reversível mas relevante | Desfazer depois da ação | "Desfazer" no aviso por N segundos |
+| Baixa consequência | Nenhuma exigida | A ação acontece em silêncio |
 
-## Rules
+## Regras
 
-- ❌ Feature classified as autonomous without trust trail
-- ❌ Confidence score without reasoning ("87% confident" - in what?)
-- ❌ No override on irreversible actions
-- ❌ Error state that doesn't distinguish "AI failed" from "system failed"
-- ❌ Trust trail that exists in logs but never surfaces to user
-- ✅ User can always know: what did the AI do, why, and how to undo
-- ✅ Confidence shown proportionally - not every response needs a score
-- ✅ Failure mode is explicit: user knows the AI erred, not just that "something went wrong"
-- ✅ Classification drives UX contract: tool / assisted / autonomous is not a label, it is a set of design requirements
+- Não: função classificada como autônoma sem rastro de confiança.
+- Não: nota de confiança sem raciocínio ("87% de certeza": sobre o quê?).
+- Não: sem revogação em ações irreversíveis.
+- Não: estado de erro que não distingue "a IA falhou" de "o sistema falhou".
+- Não: rastro de confiança que existe nos registros mas nunca chega à pessoa.
+- Sim: a pessoa sempre pode saber o que a IA fez, por quê e como desfazer.
+- Sim: confiança exibida de forma proporcional: nem toda resposta precisa de nota.
+- Sim: o modo de falha é explícito: a pessoa sabe que a IA errou, não só que "algo deu errado".
+- Sim: a classificação conduz o contrato de UX: ferramenta, assistida e autônoma não são rótulos, são um conjunto de requisitos de design.
 
-## Red Flags
+## Sinais de alerta
 
-- "We don't want to overwhelm users with information" - this is a reason to calibrate disclosure, not eliminate it. What's the minimum users need to trust the result?
-- "The AI is usually right" - disclosure is designed for when it's wrong, not when it's right.
-- "We show a spinner, that's enough" - spinner is presence signal, not transparency signal. What is the AI doing during that spinner?
-- "Users can always check the logs" - audit trail buried in settings is not disclosure. Disclosure is in the moment, at the action.
+- "Não queremos sobrecarregar as pessoas com informação": é motivo para calibrar a divulgação, não para eliminá-la. Qual é o mínimo de que as pessoas precisam para confiar no resultado?
+- "A IA geralmente acerta": a divulgação é desenhada para quando ela erra, não quando acerta.
+- "Mostramos um indicador de carregamento, basta": o indicador é sinal de presença, não de transparência. O que a IA está fazendo durante esse indicador?
+- "As pessoas sempre podem consultar os registros": trilha enterrada nas configurações não é divulgação. Divulgação é no momento, na ação.
+
+## Exemplo
+
+**Entrada:** função de IA de um app de e-mail que responde sozinha a convites de reunião ("aceitar", "recusar") com base na agenda.
+
+**Saída (resumo):**
+
+- **Classificação:** autônoma (age em nome da pessoa sem confirmação). Exige rastro e revogação.
+- **Matriz (trechos):**
+  - Recusar convite: a IA sabe que há um conflito; a interface hoje só diz "Respondido". Lacuna P0 (a pessoa pode perder uma reunião importante sem saber). Mostrar: "Recusei por conflito com a reunião das 14h. Desfazer".
+  - Aceitar convite: a IA sabe que o horário está livre; a interface hoje não mostra nada. Lacuna P1.
+- **Confiança:** convites de pessoas fora da empresa ou sem agenda legível: a IA não decide, pergunta ("Não sei se esse horário serve. Aceito?").
+- **Rastro:** lista "Respostas automáticas" com data, convite, decisão e motivo; retida por 30 dias; qualquer resposta pode ser corrigida e o organizador recebe a atualização.
+- **Revogação:** recusas (consequência relevante): janela de desfazer de 10 minutos antes de enviar; aceites: desfazer depois, em um toque.
 
 ## Referências
 

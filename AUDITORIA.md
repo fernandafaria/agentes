@@ -84,3 +84,8 @@ Todos os links relativos entre arquivos foram verificados: 0 quebrados.
 - Resultado em 312 arquivos: 0 ocorrências em todas as checagens. Links: 0 quebrados.
 - Detalhes em `REVISAO-QUALIDADE.md`.
 
+## Revisão v0.4.0 (02/12/2026)
+- Seção `## Exemplo` em todas as 71 skills próprias (63 novas, 8 normalizadas). As 4 skills de terceiros ficaram sem mudança de conteúdo.
+- Corpo das skills próprias em português, com a descrição em inglês.
+- Mesmas checagens da v0.3.0 (pessoas reais, nomes por heurística, marcas vetadas, código interno, segredos, e-mail, telefone, travessão longo): 0 ocorrências. Links: 0 quebrados.
+- Detalhes em `REVISAO-QUALIDADE.md`.

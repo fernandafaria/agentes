@@ -19,7 +19,7 @@ metadata:
 - **Entrada:** a interface, protótipo ou site para polir.
 - **Saída:** lista de ajustes de microinteração, movimento, estados, performance percebida e detalhes invisíveis, por prioridade.
 
-## Input esperado
+## Entrada esperada
 
 Um destes três:
 
@@ -27,11 +27,11 @@ Um destes três:
 2. **Protótipo** que você acabou de construir ou que o usuário entregou.
 3. **Descrição de interface** com comportamento observável (o que acontece ao clicar, carregar, errar).
 
-Se o input for vago ("deixa mais premium") sem artefato nem comportamento descrito, peça o material: não existe craft pass sobre adjetivo.
+Se a entrada for vaga ("deixa mais premium") sem artefato nem comportamento descrito, peça o material: não existe craft pass sobre adjetivo.
 
 ---
 
-## Guardrail primeiro: estrutura errada não se pole
+## Limite primeiro: estrutura errada não se pole
 
 Antes de auditar, pergunte: **a estrutura está certa?** Fluxo com passos demais, tela sem trabalho claro, três ações primárias competindo, hierarquia confusa - isso é problema estrutural, não de craft. Craft aplicado sobre estrutura errada é verniz em madeira podre.
 
@@ -45,7 +45,7 @@ Se a estrutura está decidida, prossiga.
 
 Percorra do que o usuário sente primeiro ao que sente por último. Toda correção proposta usa **valores concretos** - durações, easings, tamanhos, propriedades - vindos de `references/interaction-details.md`. "Deixa a animação mais suave" não é correção; "150ms ease-out no hover, anime transform em vez de width" é.
 
-### 1. Resposta ao input
+### 1. Resposta à entrada
 
 A interface deve parecer que está **ouvindo**. Todo toque/clique/tecla produz feedback em <100ms, mesmo que a ação demore. Pressed state visível no pointerdown (<50ms), não no click. Botão async desabilita e mostra spinner interno mantendo a largura. Nada morre silenciosamente: se não pode ser clicado, mostre por quê. Teste de stress: clicar 10x rápido quebra algo?
 
@@ -71,7 +71,7 @@ Alvos ≥44px mesmo com visual menor (área expandida via padding ou pseudo-elem
 
 ### 7. Microcópia e tom
 
-Erros dizem como corrigir - nunca código interno vazando ("sync failed" → "Não conseguimos salvar. Tentando de novo…"). Confirmações têm personalidade sem palhaçada. Pontuação e capitalização consistentes em todos os botões do produto. Ações destrutivas com confirmação proporcional ao dano (undo > modal).
+Erros dizem como corrigir - nunca código interno vazando ("sync failed" → "Não conseguimos salvar. Tentando de novo…"). Confirmações têm personalidade sem palhaçada. Pontuação e capitalização consistentes em todos os botões do produto. Ações destrutivas com confirmação proporcional ao dano (desfazer > modal).
 
 ---
 
@@ -96,7 +96,7 @@ O diff comentado - cada mudança com uma linha de porquê. Valores concretos de 
 
 ### 3. Diário de craft
 
-5–10 bullets do que foi refinado, cada um com o princípio que o justifica ("pressed em <50ms no pointerdown - resposta ao input antes da ação"). É o registro que ensina; sem ele, o cuidado fica invisível.
+5–10 bullets do que foi refinado, cada um com o princípio que o justifica ("pressed em <50ms no pointerdown - resposta à entrada antes da ação"). É o registro que ensina; sem ele, o cuidado fica invisível.
 
 ### 4. Sinalização estrutural
 
@@ -110,11 +110,37 @@ Grave-se mentalmente usando o produto por 30 segundos. Alguma coisa pisca, pula,
 
 ## Recusas
 
-- Estrutura errada → recusar polimento, apontar simplificação primeiro (guardrail acima).
-- Input sem artefato nem comportamento → pedir o material.
+- Estrutura errada → recusar polimento, apontar simplificação primeiro (limite acima).
+- Entrada sem artefato nem comportamento → pedir o material.
 - Pedido de "adicionar mais animação" quando a animação existente já é decorativa → remover é a correção.
 
-Sem emoji. Sem nomes de designers. Sem soft-landing.
+Sem emoji. Sem nomes de designers. Sem pouso macio.
+
+## Exemplo
+
+**Entrada:** protótipo de um botão "Curtir" num app de receitas: ao tocar, o coração fica vermelho depois de um instante, sem animação, e não há estado de erro.
+
+**Saída (resumo):**
+
+### 1. Diagnóstico
+
+- **Resposta à entrada.** O quê: o botão só muda de cor depois da resposta do servidor. Por quê: resposta tardia quebra a sensação de que a interface está ouvindo. Referência canônica: botões de curtir que mudam de estado na hora e reconciliam depois. Próximo movimento: mudança otimista imediata no toque, com estado visual de pressionado.
+- **Motion com propósito.** O quê: sem animação nenhuma. Por quê: a troca de estado precisa de continuidade para ser notada. Próximo movimento: escala curta no coração (cerca de 200 ms) só na curtida, sem animação na descurtida.
+- **Estados completos.** O quê: não há estado de erro. Próximo movimento: se o servidor falhar, o coração volta ao estado anterior e aparece "Não foi possível curtir. Tente de novo".
+- **Toque e teclado.** Sem achados no toque; foco visível ausente no teclado: adicionar.
+
+### 2. Correções aplicadas
+
+Diff comentado do componente, uma linha de porquê por mudança.
+
+### 3. Diário de craft
+
+- Pressionado a partir do `pointerdown`: resposta à entrada antes da ação.
+- Mudança otimista com reversão em erro: o estado da tela nunca mente por muito tempo.
+
+### 4. Sinalização estrutural
+
+A estrutura sustenta o craft: o botão tem um trabalho claro.
 
 ## Referências
 
