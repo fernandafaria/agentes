@@ -8,8 +8,12 @@
 
 ## Modificações
 
-Ajuste de layout apenas - conteúdo dos arquivos importado sem modificação de substância:
+O `SKILL.md` desta pasta foi traduzido e adaptado para português (bloco "Quando usar", títulos e corpo). O texto original em inglês do upstream está em `UPSTREAM-SKILL.md`, sem alteração.
 
-- `reference/` (singular, upstream) renomeado para `references/` (plural, convenção das skills da Iza), com os 8 links internos do `SKILL.md` atualizados de `reference/*.md` para `references/*.md`.
+Além da tradução, o layout da pasta foi ajustado (sem mudança de substância nos arquivos de referência):
+
+- `reference/` (singular, upstream) renomeado para `references/` (plural, convenção das skills da Iza), com os links internos do `SKILL.md` e do `UPSTREAM-SKILL.md` atualizados de `reference/*.md` para `references/*.md`.
 - `examples/`, `fixtures/`, `evaluations/` preservados como no upstream (nenhum arquivo desses diretórios referencia o path antigo).
 - `README.md` do repo upstream não foi copiado (meta do repo, não da skill).
+
+A licença MIT e o crédito ao autor original permanecem neste diretório (`LICENSE`).

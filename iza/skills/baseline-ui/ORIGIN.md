@@ -8,4 +8,6 @@
 
 ## Modificações
 
-Importado **sem modificação**.
+O `SKILL.md` desta pasta foi traduzido e adaptado para português (bloco "Quando usar", títulos e corpo). O texto original em inglês do upstream está em `UPSTREAM-SKILL.md`, sem alteração.
+
+A licença MIT e o crédito ao autor original permanecem neste diretório (`LICENSE`).

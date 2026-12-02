@@ -58,7 +58,7 @@ Segunda rodada, em cima do commit b5684de (histórico já reescrito). Mexi no co
 ## O que ainda fica
 
 1. **Referências ainda em inglês.** O corpo das skills está todo em português, mas os arquivos de `references/` (155 arquivos, cerca de 16 mil linhas) seguem em inglês ou misturados. Traduzir tudo é um trabalho à parte. As skills se leem sozinhas sem eles.
-2. **Terceiros.** As 4 skills de terceiros têm `SKILL.md` já adaptado para português, embora o `ORIGIN.md` diga "importado sem modificação". Vale acertar o `ORIGIN.md` ou voltar ao texto original, e então decidir se um exemplo entra num arquivo separado.
+2. **Terceiros.** O `ORIGIN.md` das 4 skills de terceiros agora descreve a tradução e a adaptação do `SKILL.md` para português, com o texto original em inglês em `UPSTREAM-SKILL.md`. Licença MIT e créditos ao autor original seguem intactos. Continua em aberto se um exemplo entra num arquivo separado, sem mexer no texto do upstream.
 3. **Plugins separados.** Links entre agentes (`../../../iza/...`) só funcionam com os dois instalados lado a lado. No Claude Code, instalar os dois plugins resolve na maior parte dos casos, mas não testei o caminho em cache de plugins.
 4. **Instalação não testada de ponta a ponta** no Grok Bot e no Cursor via plugin. O caminho de cópia para `~/.cursor/skills/` segue a documentação atual do Cursor.
 5. **Leis com nome de pessoa.** Mantive nomes de conceitos consagrados (lei de Fitts, lei de Hick, por exemplo) porque são nomes de conceito, não citações nem aval. Se preferir, troco por descrições.
