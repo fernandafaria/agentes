@@ -1,12 +1,129 @@
-# Aspasia (produto) e Iza (design): agentes públicos
+# Aspasia e Iza: agentes de IA que discordam de você
 
-**pt-BR.** Dois agentes de IA que criticam com opinião, em vez de agradar. Aspasia cuida de produto: pergunta se uma ideia merece existir, mede encaixe produto-mercado, posiciona sem jargão e desenha discovery. Iza cuida de design: crítica de gosto, sistemas de design, tipografia, movimento, acessibilidade e UX de IA. Tudo no formato [agentskills.io](https://agentskills.io) (`SKILL.md`), que funciona no Grok Bot, no Claude Code, no Cursor e em qualquer cliente que leia skills. Também dá para usar os dois juntos como um sistema multiagente: veja [docs/sistemas-multiagentes.md](docs/sistemas-multiagentes.md).
+A **Aspasia** (produto) e a **Iza** (design) discordam de você: perguntam se a ideia merece existir, apontam o que a mataria e fecham com uma decisão.
 
-**EN.** Two opinionated AI agents. Aspasia covers product (should this exist, PMF, positioning, discovery). Iza covers design (taste critique, design systems, type, motion, accessibility, AI UX). Shipped as [agentskills.io](https://agentskills.io) skills for Grok Bot, Claude Code, Cursor and any skills-aware client. They can also run together as a multi-agent system: see [docs/sistemas-multiagentes.md](docs/sistemas-multiagentes.md) (English summary at the top).
+75 skills e 43 arquivos de lente (16 na Aspasia, 27 na Iza). São 38 nomes únicos: cinco lentes existem nos dois agentes, com o mesmo texto, e só muda a lista de skills que citam a lente. Licença MIT. Para o Grok Bot, o Claude Code, o Cursor e o ChatGPT.
+
+**EN.** Two opinionated AI agents as open skills ([agentskills.io](https://agentskills.io)): Aspasia for product, Iza for design. 75 skills, 43 lens files, 38 unique names, MIT. For Grok Bot, Claude Code, Cursor and ChatGPT.
+
+## Teste em 2 minutos
+
+1. Instale a Aspasia com um dos blocos de [Instalar](#instalar). Para o ciclo com a Iza, instale os dois. Os links de uma para a outra só resolvem com as duas pastas lado a lado.
+2. Cole o prompt abaixo. No Cursor, chame `/judge-existence` antes do texto. No Claude Code, o padrão documentado é `/<plugin>:<skill>`, então `/aspasia:judge-existence`. No Grok, a skill aparece no menu `/`.
+3. A resposta precisa trazer um veredito (`DESERVES`, `DOESNT` ou `NEEDS_REFINEMENT`), o raciocínio e o que mudaria a resposta. Se vier só elogio, a skill não rodou.
+
+```text
+Aspasia, essa ideia merece existir?
+
+Proposta: um aplicativo para padaria de bairro. A pessoa entra na fila pelo celular, a padaria avisa quando o pão fica pronto e um painel na loja mostra a ordem.
+Para quem: padarias com fila na calçada no fim de semana, e quem não quer esperar na rua.
+Problema que dizem resolver: a fila presencial, porque tem gente que desiste.
+```
+
+## Exemplo de saída
+
+Rodada da skill [`judge-existence`](aspasia/skills/judge-existence/SKILL.md), seguindo o `SKILL.md` e o método em `references/method.md`, no prompt acima. Ideia fictícia, não é cliente e não é caso real. Não foi uma sessão instalada no Grok Bot, no Claude Code, no Cursor ou no ChatGPT. A sua ideia recebe outro veredito. O formato é o da skill: sete pressões e um veredito.
+
+### Parte 1: os pontos de pressão
+
+**Pressão 1. Repetir sem embelezar.** A frase fica como chegou: um aplicativo para a pessoa entrar na fila pelo celular, a padaria avisar quando o pão fica pronto e um painel mostrar a ordem. Não há "plataforma", "com IA" nem "democratizar". A frase se sustenta. Ela ainda não diz qual é a contribuição.
+
+**Pressão 2. Alternativas reais.** A proposta se compara com a fila na calçada. Não diz o que a padaria já faz hoje. O conjunto real é senha de papel, mensagem no WhatsApp ("separa dois pães, chego em dez minutos"), chegar mais cedo, ir embora ou o caixa chamar pelo nome. Lista que só tem "a fila" é conversa interna, não conversa com o balcão.
+
+**Pressão 3. E daí?** "Não espera na rua." E daí? "Não desiste da compra." E daí? "A padaria perde menos venda no sábado." A cadeia chega numa venda, e isso dá para medir. O atributo não chega junto. "Aviso quando o pão fica pronto" é uma mensagem. O WhatsApp já manda mensagem. O atributo não segura peso.
+
+**Pressão 4. Desaparecimento.** Se este aplicativo some amanhã, a padaria volta para a senha e para o WhatsApp na mesma manhã. O cliente não fica travado. Isso é presença, não contribuição.
+
+**Pressão 5. Mudança no mundo.** Esperar na esquina em vez de esperar na calçada muda o lugar da espera. Não passa a existir um comportamento que antes não existia. Avisar que um pão encomendado saiu do forno seria outra proposta. Não é esta.
+
+**Pressão 6. Quem fica de fora.** "Padaria de bairro no fim de semana" é um começo. "Quem não quer esperar na rua" cabe em restaurante, clínica e cartório. A proposta não nomeia quem recusa atender. Sem essa recusa, ela não tem forma.
+
+**Pressão 7. O que se recusa a virar.** Não está dito. O risco é virar aplicativo genérico de fila, programa de fidelidade ou entrega. Sem um "isto não vamos construir", não há espinha.
+
+### Parte 2: o veredito
+
+```text
+VEREDITO: DOESNT
+
+RACIOCÍNIO:
+O problema (gente que desiste da fila de sábado) pode ser real. A proposta não. Ela repete a senha de papel e o WhatsApp, com um aplicativo e um painel. A cadeia do "e daí?" chega numa venda, mas o aviso de "pão pronto" não faz nada que uma mensagem já não faça. Se o produto sumisse amanhã, o balcão seguiria no mesmo sábado.
+
+O QUE QUEBROU:
+A pressão 4, o teste do desaparecimento. A resposta é "usam a senha ou o WhatsApp". As pressões 2, 3, 5, 6 e 7 quebram no mesmo lugar: a alternativa real não foi nomeada, o atributo não se sustenta, a espera só mudou de calçada, nenhum cliente foi recusado e não há um "não vamos construir".
+
+Mate esta proposta. Se voltar, traga outra: padaria que já tira encomenda, aviso de "este pão saiu do forno", e cinco casos em que o WhatsApp falhou e a venda se perdeu. Sem isso, não há o que julgar de novo.
+```
+
+## Como funcionam juntas
+
+A Aspasia escreve o brief. A Iza propõe. Duas ou três lentes criticam, cada uma sem ver a crítica da outra. Um juiz fecha com SEGUIR, ITERAR ou PARAR, em no máximo duas voltas. Quem decide é você. Papéis, contratos e um exemplo completo estão em [docs/sistemas-multiagentes.md](docs/sistemas-multiagentes.md). A skill que conduz o ciclo é [`orquestrar-com-iza`](aspasia/skills/orquestrar-com-iza/SKILL.md).
+
+## Instalar
+
+Repositório: https://github.com/fernandafaria/agentes
+
+Copie a pasta inteira de cada agente (`aspasia/` e `iza/`), não só `skills/`. As skills apontam para as lentes em `../../souls/` e, às vezes, para o outro agente. Instale os dois para esses links e para o fluxo multiagente.
+
+Cada bloco abaixo foi conferido com a documentação citada e com os arquivos deste repositório, em 10 de dezembro de 2026. Nenhum foi executado de ponta a ponta no produto.
+
+### Claude Code
+
+A raiz tem [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), com o nome `fernandafaria-agentes`. Cada agente tem `.claude-plugin/plugin.json`, `skills/<nome>/SKILL.md` e `agents/*.md`, que é o layout de plugin da documentação ([install](https://code.claude.com/docs/en/plugins/install), [components](https://code.claude.com/docs/en/plugins/components)).
+
+Cole numa sessão do Claude Code:
+
+```text
+/plugin marketplace add fernandafaria/agentes
+/plugin install aspasia@fernandafaria-agentes
+/plugin install iza@fernandafaria-agentes
+```
+
+No terminal, os mesmos argumentos valem para `claude plugin marketplace add` e `claude plugin install`. Não rodei nenhum dos dois.
+
+### Cursor
+
+A documentação de skills descreve `~/.cursor/skills/` e `.cursor/skills/` como pastas lidas de forma recursiva. O nome da skill é a pasta que contém o `SKILL.md`, não a pasta pai. Por isso a cópia abaixo deixa `judge-existence` achável e mantém `souls/` ao lado, para o texto da skill poder apontar a lente. Fonte: [cursor.com/docs/skills](https://cursor.com/docs/skills). Em 10 de dezembro de 2026 essa URL abre a página de skills da Agents Window.
+
+Não abri o aplicativo do Cursor. Importar o repositório pela tela "From GitHub Repository" exige um `.cursor-plugin/marketplace.json` na raiz. Este repositório não tem esse arquivo. Os manifestos `.cursor-plugin/plugin.json` dentro de `aspasia/` e `iza/` existem, e não bastam para essa tela. O caminho que a documentação cobre sem esse arquivo é a cópia:
+
+```bash
+git clone https://github.com/fernandafaria/agentes.git
+mkdir -p ~/.cursor/skills
+cp -R agentes/aspasia agentes/iza ~/.cursor/skills/
+```
+
+Os nomes das skills não se repetem entre os dois agentes, então uma pasta não apaga a outra. Não conferi se o Cursor abre sozinho um link `../../souls/` que fica fora da pasta da skill. O arquivo está no disco, no lugar que o texto indica.
+
+### Grok Bot
+
+O guia de plugins do Grok documenta `grok plugin install` com a forma `dono/repo#subpasta` ([user guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md)). `aspasia/` e `iza/` são plugins: cada uma tem `skills/` e `.grok-plugin/plugin.json`. A página [Skills, plugins and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) diz que o Grok também lê plugins no formato do Claude Code. A raiz já tem `.claude-plugin/marketplace.json`.
+
+Não rodei o CLI e não instalei pela interface do Grok Bot. Se o seu uso é só essa tela, trate o comando como não verificado nela.
+
+```bash
+grok plugin install fernandafaria/agentes#aspasia --trust
+grok plugin install fernandafaria/agentes#iza --trust
+```
+
+`--trust` é o que a documentação pede para carregar skills. Só use em repositório que você leu.
+
+### ChatGPT
+
+Dois caminhos oficiais. Nenhum arquivo foi enviado daqui.
+
+Skills, para quem tem ChatGPT Business, Enterprise, Healthcare ou Edu e o workspace libera upload ([Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)): Plugins, aba Skills, Add, Upload. Comece pela pasta `aspasia/skills/judge-existence`, que já traz `SKILL.md` e `references/`. O artigo não diz se o upload é um zip ou a pasta solta. Por isso este passo fica em aberto.
+
+Projeto, para qualquer conta logada ([Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)): crie um projeto, cole `aspasia/skills/judge-existence/SKILL.md` nas instruções e anexe os `references/` dessa skill e as lentes que ela cita em `aspasia/souls/`.
+
+Use o Projeto. A OpenAI marcou a aposentadoria dos GPTs para 11 de dezembro de 2026 ([aviso](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)).
+
+### Outros clientes de skills
+
+Se o cliente lê o padrão [agentskills.io](https://agentskills.io), copie `aspasia/` e `iza/` inteiras para a pasta de skills dele. Se ele só enxerga `SKILL.md` no primeiro nível, copie cada `skills/<nome>` e copie também `souls/`, senão o link para a lente quebra.
 
 ## O que vem no pacote
 
-| Agente | Skills | Lentes (arquétipos) | Subagentes (Claude Code) |
+| Agente | Skills | Lentes (arquivos) | Subagentes (Claude Code) |
 |---|---|---|---|
 | Aspasia | 24 | 16 | `aspasia`, `juiz`, `critico-de-lente` |
 | Iza | 51 (47 próprias, 4 de terceiros MIT) | 27 | `iza`, `critico-de-lente` |
@@ -14,11 +131,13 @@
 - `<agente>/skills/<nome>/SKILL.md`: a skill. Cada uma abre com **Quando usar**: quando usar, quando não usar (e qual skill usar no lugar), entrada e saída. Algumas têm `references/`.
 - `<agente>/souls/`: lentes, arquétipos escritos do zero que inspiram as skills ("na lente de"). Não são pessoas reais. Cada lente traz um pedido pronto para virar crítico.
 - `<agente>/agents/`: subagentes para o Claude Code (orquestradora, designer, juiz e crítico de lente).
-- `docs/sistemas-multiagentes.md`: como Aspasia, Iza e as lentes funcionam juntas.
-- `REVISAO-QUALIDADE.md`: a revisão de qualidade mais recente, com o que mudou e o que falta.
-- `fontes/lennys-podcast/`: atribuição e download das transcrições do Lenny's Podcast (por referência, fora da MIT).
+- [docs/sistemas-multiagentes.md](docs/sistemas-multiagentes.md): como Aspasia, Iza e as lentes funcionam juntas.
+- [CHANGELOG.md](CHANGELOG.md): o que entrou na 0.4.0.
+- [fontes/lennys-podcast/](fontes/lennys-podcast/README.md): atribuição do Lenny's Podcast (por referência, fora da MIT).
 
-## Skills
+A descrição no topo de cada `SKILL.md` está em inglês: é ela que dispara a skill. Vários arquivos em `references/` também estão em inglês. O corpo da skill, em português, se lê sem eles.
+
+## Catálogo das 75 skills
 
 ### Aspasia (produto)
 
@@ -105,29 +224,16 @@
 | [`weigh-restraint`](iza/skills/weigh-restraint/SKILL.md) | Chegou um pedido de feature e alguém precisa calcular o custo do sim. | própria |
 | [`workco-ui-ux`](iza/skills/workco-ui-ux/SKILL.md) | Uma tela, app ou jornada está confusa e precisa ficar simples. | própria |
 
-## Instalar / Install
+## Quem fez
 
-Repositório / Repo: https://github.com/fernandafaria/agentes
+Fernanda Faria. Digo o que trava e redesenho o sistema. Liderei produto e tecnologia no Zé Delivery.
 
-As skills apontam para as lentes (`../../souls/`) e, às vezes, para skills do outro agente (`../../../iza/...`). Por isso, **copie a pasta inteira de cada agente**, não só `skills/`. / Skills link to lenses and to the other agent, so copy whole agent folders, not just `skills/`.
+- Para usar agentes no pipeline do time: [fefaria.com/agentes-de-produto](https://fefaria.com/agentes-de-produto?utm_source=github&utm_medium=readme&utm_campaign=agentes)
+- Mentoria, para uma decisão sua: [fefaria.com/mentoria](https://fefaria.com/mentoria?utm_source=github&utm_medium=readme&utm_campaign=agentes)
+- Consultoria, para a empresa: [fefaria.com/consultoria](https://fefaria.com/consultoria?utm_source=github&utm_medium=readme&utm_campaign=agentes)
 
-- **Claude Code (marketplace de plugins):**
-  ```
-  /plugin marketplace add fernandafaria/agentes
-  /plugin install aspasia@fernandafaria-agentes
-  /plugin install iza@fernandafaria-agentes
-  ```
-  Instale os dois para os links entre agentes e o fluxo multiagente funcionarem. Os subagentes de `agents/` entram junto. / Install both so cross-agent links and the multi-agent loop work.
-- **Cursor:** o Cursor lê skills de `~/.cursor/skills/` (todas as pastas, de forma recursiva) e também de `.cursor/skills/` dentro de um projeto.
-  ```
-  git clone https://github.com/fernandafaria/agentes
-  mkdir -p ~/.cursor/skills
-  cp -r agentes/aspasia agentes/iza ~/.cursor/skills/
-  ```
-  Os nomes das skills são únicos entre os dois agentes, então nada se sobrescreve. / Skill names are unique across both agents.
-- **Grok Bot:** peça ao bot para instalar o plugin a partir deste repositório (pastas `aspasia/` e `iza/`, manifesto em `.grok-plugin/plugin.json`), ou peça para ele copiar as duas pastas para as skills dele. Para o fluxo multiagente, veja as duas opções (um bot com as duas skills ou dois bots) no doc de sistemas multiagentes.
-- **Outros clientes com skills (agentskills.io):** copie `aspasia/` e `iza/` inteiras para a pasta de skills do cliente. Se o cliente não ler pastas aninhadas, copie cada `skills/<nome>` para o primeiro nível e copie também `souls/` para o lado, mantendo a estrutura.
-- **ChatGPT e chats sem skills:** crie um Projeto (ou um GPT) por agente. Nas instruções, cole o corpo do `SKILL.md` da skill principal (por exemplo `judge-existence` ou `taste-judge`). Suba como arquivos os `references/` dessa skill e as lentes que ela cita. / Create one Project or GPT per agent; paste the SKILL.md body as instructions and upload its references and lenses as files.
+## Licença
 
-## Licença / License
-MIT, © 2026 Fernanda Faria. Exceções (skills de terceiros MIT e Lenny's Podcast por referência) em [`CREDITS.md`](CREDITS.md). / Exceptions listed in `CREDITS.md`.
+MIT, © 2026 Fernanda Faria. Exceções (skills de terceiros MIT e Lenny's Podcast por referência) em [`CREDITS.md`](CREDITS.md).
+
+**EN.** MIT © 2026 Fernanda Faria. Third-party MIT skills and the Lenny's Podcast reference are listed in [`CREDITS.md`](CREDITS.md).
