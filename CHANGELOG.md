@@ -2,6 +2,29 @@
 
 Notas do que entra em cada versão. A etiqueta e o release no GitHub ficam para depois do merge.
 
+## 0.5.0 (2026-12-11)
+
+Refino dos laços entre a Aspasia e a Iza: portão com resultado claro, checagem independente e memória em arquivo. O pacote continua sem agendar nada sozinho.
+
+### O que muda
+
+- O `juiz` aplica um portão de passa ou falha. PASSA (SEGUIR) só com zero corte obrigatório aberto, critério de sucesso observável e hipótese mais arriscada com teste que tem dono e data. FALHA vira ITERAR ou PARAR. Não existe mais "seguir com ressalvas": ressalva é corte obrigatório.
+- O veredito diz se a checagem foi independente. Quando o mesmo agente ou a mesma conversa fez a proposta e o veredito, ele marca "checagem não independente".
+- Registro de decisões. Cada ciclo fechado vira uma entrada no arquivo `estado/registro-decisoes.md`, no projeto de quem usa, com "revisar em" e um campo de resultado. É um registro à parte, não um quinto contrato do ciclo. A skill `orquestrar-com-iza` ganhou o contrato `registro-decisao`.
+- O `brief-produto` passou a ter versão, e a `proposta-design` passou a anotar a versão do brief que a Iza leu. A Iza também roda um portão interno antes de entregar; esse portão não substitui o juiz.
+- Novo `docs/lacos.md` com as seis peças de cada laço (gatilho, skill, quem faz, quem confere, portão, memória) e cinco receitas prontas. A estrutura segue o mapa de laços de agente do Aakash Gupta (Product Growth), creditado em `CREDITS.md`.
+- A skill `orquestrar-com-iza` subiu para 0.2.0.
+
+### Limites que continuam
+
+- Nada agenda sozinho. Quem dispara um laço é um pedido, uma rotina da ferramenta onde o pacote roda ou uma data vencida no registro.
+- As lentes são arquétipos que criticam, não clientes simulados. Não substituem falar com gente de verdade.
+- O registro depende de a ferramenta poder gravar arquivo no projeto. Quando não dá, a entrada fica pronta para a pessoa guardar.
+- As mudanças desta versão não foram testadas em execução nas ferramentas.
+- Os subagentes existem só para o Claude Code.
+
+**EN.** 0.5.0 refines the Aspasia/Iza loops: the judge now applies a pass-or-fail gate (no "ship with caveats"), the verdict states whether the check was independent, each closed round is logged to `estado/registro-decisoes.md` in the user's own project, briefs and proposals carry a version, and a new `docs/lacos.md` maps the six pieces of each loop (credit to Aakash Gupta). It still schedules nothing on its own, and nothing here was run end to end in the tools.
+
 ## 0.4.0 (2026-12-10)
 
 Versão de lançamento. As skills já estavam em `main`. Esta nota descreve o pacote inteiro da 0.4.0.
