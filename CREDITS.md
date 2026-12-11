@@ -31,6 +31,9 @@ As skills da Aspasia foram estudadas com apoio das transcrições do **Lenny's P
 
 Conteúdo © 2019-2026 Lenny Rachitsky, todos os direitos reservados. **Não é coberto pela licença MIT deste repositório.** A licença oficial permite uso pessoal e não comercial, mas proíbe redistribuir os arquivos brutos; por isso as transcrições entram por referência (links e instruções de download em `fontes/lennys-podcast/README.md`), sem cópia dos arquivos.
 
+## Estrutura de laços
+O documento `docs/lacos.md` usa as seis peças de um laço de agente descritas por Aakash Gupta (Product Growth) em "How to Run Agentic Product Management": https://news.aakashg.com/p/loops-pms. A adaptação para a Aspasia e a Iza é minha; o texto dele não está copiado aqui.
+
 ## Demais fontes
 Livros, artigos, palestras e entrevistas que inspiraram as skills continuam sendo dos seus autores e não estão incluídos. Nomes de empresas e produtos aparecem só como exemplos de mercado.
 

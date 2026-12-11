@@ -56,7 +56,7 @@ Mate esta proposta. Se voltar, traga outra: padaria que já tira encomenda, avis
 
 ## Como funcionam juntas
 
-A Aspasia escreve o brief. A Iza propõe. Duas ou três lentes criticam, cada uma sem ver a crítica da outra. Um juiz fecha com SEGUIR, ITERAR ou PARAR, em no máximo duas voltas. Quem decide é você. Papéis, contratos e um exemplo completo estão em [docs/sistemas-multiagentes.md](docs/sistemas-multiagentes.md). A skill que conduz o ciclo é [`orquestrar-com-iza`](aspasia/skills/orquestrar-com-iza/SKILL.md).
+A Aspasia escreve o brief. A Iza propõe. Duas ou três lentes criticam, cada uma sem ver a crítica da outra. Um juiz fecha com SEGUIR, ITERAR ou PARAR, em no máximo duas voltas. O portão é passa ou falha, sem meio-termo, e cada ciclo fechado vira uma entrada num registro de decisões no seu projeto, com data de revisão. Quem decide é você. Papéis, contratos e um exemplo completo estão em [docs/sistemas-multiagentes.md](docs/sistemas-multiagentes.md). A skill que conduz o ciclo é [`orquestrar-com-iza`](aspasia/skills/orquestrar-com-iza/SKILL.md).
 
 ## Instalar
 
@@ -132,7 +132,8 @@ Se o cliente lê o padrão [agentskills.io](https://agentskills.io), copie `aspa
 - `<agente>/souls/`: lentes, arquétipos escritos do zero que inspiram as skills ("na lente de"). Não são pessoas reais. Cada lente traz um pedido pronto para virar crítico.
 - `<agente>/agents/`: subagentes para o Claude Code (orquestradora, designer, juiz e crítico de lente).
 - [docs/sistemas-multiagentes.md](docs/sistemas-multiagentes.md): como Aspasia, Iza e as lentes funcionam juntas.
-- [CHANGELOG.md](CHANGELOG.md): o que entrou na 0.4.0.
+- [docs/lacos.md](docs/lacos.md): as seis peças de cada laço (gatilho, skill, quem faz, quem confere, portão, memória) e receitas prontas.
+- [CHANGELOG.md](CHANGELOG.md): o que entrou na 0.5.0.
 - [fontes/lennys-podcast/](fontes/lennys-podcast/README.md): atribuição do Lenny's Podcast (por referência, fora da MIT).
 
 A descrição no topo de cada `SKILL.md` está em inglês: é ela que dispara a skill. Vários arquivos em `references/` também estão em inglês. O corpo da skill, em português, se lê sem eles.
